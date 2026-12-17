@@ -39,6 +39,11 @@ export function docsPage(origin: string): string {
 <li>Paste <code>${esc(origin)}/mcp</code> as the URL. No sign-in is needed.</li>
 <li>In a chat, enable the connector and ask, for example: "Loading dose of levetiracetam for a 90 kg adult in status epilepticus?"</li></ol>
 <p>The connector is read-only. It changes nothing, stores nothing and needs no account.</p>
+<h2>Other AI assistants</h2>
+<ul><li><b>ChatGPT</b> (Plus, Pro, Business, Enterprise, Edu): turn on Developer Mode in Connectors settings, create a connector with URL <code>${esc(origin)}/mcp</code> and no authentication. Or create a custom GPT and import actions from <code>${esc(origin)}/openapi.json</code>.</li>
+<li><b>Gemini CLI</b>: <code>gemini mcp add --transport http openward ${esc(origin)}/mcp</code>. The Gemini app can add custom connectors in some regions; if it needs sign-in, use the REST API.</li>
+<li><b>Grok</b>: add a custom connector at grok.com/connectors with the same URL, or pass it as an <code>mcp</code> tool in the xAI API.</li>
+<li><b>Anything else</b>: REST API at <code>${esc(origin)}/api/v1</code>, described by <a href="/openapi.json">OpenAPI 3.1</a>. Machine-readable index: <a href="/llms.txt">llms.txt</a>.</li></ul>
 <h2>Tools</h2>
 <table><tr><th>Tool</th><th>What it does</th><th>Sources</th></tr>${rows}
 <tr><td><code>list_calculators</code></td><td>Lists every calculator with its inputs, version and sources</td><td></td></tr>

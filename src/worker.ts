@@ -4,4 +4,4 @@
  */
 import { handle } from "./mcp/web.js";
 
-export default { fetch: handle };
+export default { fetch: (req: Request, env: { OPENAI_APPS_CHALLENGE?: string }) => handle(req, env) };

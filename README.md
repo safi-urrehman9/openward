@@ -40,7 +40,7 @@ docs/                    Data model, review workflow, adding a calculator
 
 ## Hosting
 
-Web app: Cloudflare Worker with static assets, free plan, at https://openward.clinicalcalc.workers.dev (docs/app-hosting.md). Connector: Cloudflare Worker `clinicalcalc-mcp` (docs/connector-launch.md).
+Web app: Cloudflare Worker with static assets, free plan, at https://openward.clinicalcalc.workers.dev (docs/app-hosting.md). Connector: Cloudflare Worker `clinicalcalc-mcp` (docs/connector-launch.md). Use it from Claude, ChatGPT, Gemini or Grok: docs/connectors/.
 
 ## Run
 
