@@ -165,6 +165,7 @@ test("tour: missing targets are skipped, present ones walk in order, Done sets t
   await app.render("#/"); await tick();
   doc.getElementById("tour")?.remove(); store.delete("ow.tour");
   const main = doc.getElementById("main")!;
+  doc.querySelectorAll("#main [data-tour]").forEach((n) => n.removeAttribute("data-tour"));
   for (const k of ["search", "practice"]) { const el = doc.createElement("div"); el.setAttribute("data-tour", k); main.append(el); }
   const { startTour } = await import("../app/src/tour.js");
   const ctx = { doc, env: { doc, storage: { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) } }, h: (t: string, a: Record<string, unknown> = {}, ...kids: unknown[]) => { const e = doc.createElement(t); for (const [n, v] of Object.entries(a)) { if (typeof v === "function") e.addEventListener(n.slice(2), v as EventListener); else if (v !== undefined && v !== false) e.setAttribute(n, v === true ? "" : String(v)); } e.append(...kids.filter((x): x is string | Node => typeof x === "string" || x instanceof (doc.defaultView as unknown as { Node: typeof Node }).Node)); return e; } } as never;
