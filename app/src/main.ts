@@ -1,7 +1,6 @@
 /** Browser entry point: wires the screens to the real page, then registers the offline cache. */
 import { mount } from "./ui.js";
 import { showUpdateToast } from "./shell.js";
-import { addFooter, initInstall, keepStorage } from "./install.js";
 
 const root = document.getElementById("app")!;
 let storage: Storage | null = null;
@@ -16,7 +15,10 @@ const app = mount(root, {
 });
 
 /** Moving to a new screen puts focus on its content; the first load leaves it at the top, so Tab meets the skip link and the tabs first. */
-const show = (moveFocus: boolean) => { void app.render(location.hash).then(() => { addFooter(document, h); recheckInstall(); window.scrollTo(0, 0); const m = document.getElementById("main") as HTMLElement | null; if (moveFocus && m && !m.contains(document.activeElement)) m.focus?.(); }); };
+// install.ts loads after the first paint so the start-up download stays inside its budget.
+const installMod = import("./install.js");
+let recheckInstall: () => void = () => {};
+const show = (moveFocus: boolean) => { void app.render(location.hash).then(() => { void installMod.then((m) => { m.addFooter(document, h); recheckInstall(); }); window.scrollTo(0, 0); const m = document.getElementById("main") as HTMLElement | null; if (moveFocus && m && !m.contains(document.activeElement)) m.focus?.(); }); };
 window.addEventListener("hashchange", () => show(true));
 const h = ((tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);
@@ -24,8 +26,7 @@ const h = ((tag, attrs = {}, ...kids) => {
   el.append(...kids.filter((c): c is string | Node => !!c));
   return el;
 }) as Parameters<typeof showUpdateToast>[1];
-const recheckInstall = initInstall({ doc: document, storage, h });
-void keepStorage(navigator);
+void installMod.then((m) => { recheckInstall = m.initInstall({ doc: document, storage, h }); recheckInstall(); void m.keepStorage(navigator); });
 show(false);
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
