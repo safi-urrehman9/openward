@@ -453,6 +453,7 @@ export function mount(root: HTMLElement, env: Env) {
       h("p", {}, "Everything runs on this device. Nothing you type is sent anywhere: there are no accounts, no analytics and no cookies. Favourites, recently opened calculators, bookmarks and study progress are kept on this device only, and patient values are never stored. A share link keeps the inputs after the # sign, which browsers do not send to servers."),
       h("h2", {}, "Clinical review"),
       h("p", {}, `${reviewed} of ${CALCULATORS.length} calculators have been signed off by a clinician. The rest are marked unreviewed on their page.`),
+      h("p", {}, h("a", { href: "#/privacy" }, "Privacy"), " · ", h("a", { href: "#/terms" }, "Terms"), " · ", h("a", { href: "#/disclaimer" }, "Medical disclaimer")),
       h("h2", {}, "Versions"),
       h("p", {}, `App ${APP_VERSION} · data ${DATA_VERSION}`),
       h("p", { class: "disclaimer" }, DISCLAIMER));
@@ -468,16 +469,16 @@ export function mount(root: HTMLElement, env: Env) {
     const route = decodeRoute(hash);
     const mine = ++renderCount;
     pending = [];
-    const TITLES: Record<string, string> = { home: "", calcs: "Calculators", fluids: "Fluids", about: "About", abx: "Antibiotic guide", ecg: "ECG simulator", cases: "Neurology cases", study: "Study", world: "Tour", drugs: "Drugs" };
-    const title = route.view === "calc" ? CALCULATORS.find((c) => c.id === route.id)!.name : route.view === "drugs" && route.mode === "page" ? route.id.replace(/-/g, " ").replace(/^./, (x) => x.toUpperCase()) : TITLES[route.view] ?? "";
+    const TITLES: Record<string, string> = { home: "", calcs: "Calculators", fluids: "Fluids", about: "About", abx: "Antibiotic guide", ecg: "ECG simulator", cases: "Neurology cases", study: "Study", world: "Tour", drugs: "Drugs", legal: "" };
+    const title = route.view === "legal" ? ({ privacy: "Privacy policy", terms: "Terms of use", disclaimer: "Medical disclaimer" })[route.doc] : route.view === "calc" ? CALCULATORS.find((c) => c.id === route.id)!.name : route.view === "drugs" && route.mode === "page" ? route.id.replace(/-/g, " ").replace(/^./, (x) => x.toUpperCase()) : TITLES[route.view] ?? "";
     doc.title = title ? `${title} · ${APP_NAME}` : APP_NAME;
     root.setAttribute("data-view", route.view);
     const frame = (view: HTMLElement) => root.replaceChildren(header(), view, tabBar(route.view));
-    if (route.view === "abx" || route.view === "ecg" || route.view === "cases" || route.view === "study" || route.view === "world" || route.view === "drugs") {
+    if (route.view === "abx" || route.view === "ecg" || route.view === "cases" || route.view === "study" || route.view === "world" || route.view === "drugs" || route.view === "legal") {
       frame(h("main", { id: "main", "aria-busy": "true" }, h("p", { class: "lede" }, "Loading…")));
       let view: HTMLElement;
       try {
-        view = route.view === "drugs" ? (await import("./pages/drugs.js")).drugsPage(ctx, route) : route.view === "world" ? (await import("./pages/world.js")).worldPage(ctx) : route.view === "abx" ? (await import("./pages/abx.js")).abxPage(ctx, route.q) : route.view === "cases" ? (await import("./pages/cases.js")).casesPage(ctx, route.id) : route.view === "study" ? (await import("./pages/study.js")).studyPage(ctx) : (await import("./pages/ecg.js")).ecgPage(ctx, route);
+        view = route.view === "legal" ? (await import("./pages/legal.js")).legalPage(ctx, route.doc) : route.view === "drugs" ? (await import("./pages/drugs.js")).drugsPage(ctx, route) : route.view === "world" ? (await import("./pages/world.js")).worldPage(ctx) : route.view === "abx" ? (await import("./pages/abx.js")).abxPage(ctx, route.q) : route.view === "cases" ? (await import("./pages/cases.js")).casesPage(ctx, route.id) : route.view === "study" ? (await import("./pages/study.js")).studyPage(ctx) : (await import("./pages/ecg.js")).ecgPage(ctx, route);
       } catch {
         view = h("main", { id: "main" }, h("p", { class: "warn caution", role: "alert" }, "This page could not load. Check your connection once, then it works offline."));
       }

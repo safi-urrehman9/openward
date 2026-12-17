@@ -23,6 +23,8 @@ self.addEventListener("fetch", (event) => {
     caches.open(CACHE).then(async (cache) => {
       const hit = await cache.match(req, { ignoreSearch: true });
       if (hit) return hit;
+      const path = new URL(req.url).pathname;
+      if (path.endsWith("/")) { const page = await cache.match(new URL(path + "index.html", self.location.origin)); if (page) return page; } // /privacy/ and friends
       if (req.mode === "navigate") { const shell = await cache.match("./index.html"); if (shell) return shell; }
       return fetch(req);
     }),

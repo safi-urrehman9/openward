@@ -432,3 +432,8 @@ ol.quiz { padding-left: 0; list-style: none; }
   .dose-table td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
   .dose-table td:nth-child(3) { grid-column: 2; grid-row: 1; text-align: right; }
 }
+
+/* Legal pages (#/privacy, #/terms, #/disclaimer and the static /privacy/ etc.) */
+main.legal h2 { margin-top: 1.6rem; }
+main.legal .legal-meta, main.legal .legal-links { color: var(--muted); font-size: .88rem; }
+main.legal .legal-links { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem; }
