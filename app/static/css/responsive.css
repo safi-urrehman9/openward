@@ -34,9 +34,8 @@
 
 /* Laptops and desktops: the calculator's answers and its result side by side, so the bar is not needed */
 @media (min-width: 1024px) {
-  :root { --top-h: 0px; }
   /* Left rail replaces the top bar and the bottom tabs */
-  :root { --tabs-h: 0px; }
+  :root { --tabs-h: 0px; --top-h: 0px; }
   .top, .tabs { display: none; }
   .rail { display: flex; flex-direction: column; position: fixed; z-index: 25; top: 0; bottom: 0; left: 0; width: 15rem; padding: 1rem .75rem; background: var(--bg); border-right: 1px solid var(--line); overflow-y: auto; }
   #app { padding-left: 15rem; }
