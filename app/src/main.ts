@@ -15,7 +15,7 @@ const app = mount(root, {
 });
 
 /** Moving to a new screen puts focus on its content; the first load leaves it at the top, so Tab meets the skip link and the tabs first. */
-const show = (moveFocus: boolean) => { void app.render(location.hash).then(() => { window.scrollTo(0, 0); if (moveFocus) (document.getElementById("main") as HTMLElement | null)?.focus?.(); }); };
+const show = (moveFocus: boolean) => { void app.render(location.hash).then(() => { window.scrollTo(0, 0); const m = document.getElementById("main") as HTMLElement | null; if (moveFocus && m && !m.contains(document.activeElement)) m.focus?.(); }); };
 window.addEventListener("hashchange", () => show(true));
 show(false);
 
