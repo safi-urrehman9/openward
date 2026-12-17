@@ -108,3 +108,6 @@ kbd { font: inherit; font-size: .78rem; padding: .05rem .4rem; border: 1px solid
 /* Visible focus ring on every control, on both themes */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 main:focus, main:focus-visible { outline: none; }
+
+/* A focused or scrolled-to control is never left under the bottom tabs. */
+html { scroll-padding-bottom: calc(var(--tabs-h) + 1.5rem + env(safe-area-inset-bottom)); }

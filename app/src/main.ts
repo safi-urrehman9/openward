@@ -14,9 +14,10 @@ const app = mount(root, {
   copy: (text) => navigator.clipboard.writeText(text),
 });
 
-const show = () => { void app.render(location.hash).then(() => { window.scrollTo(0, 0); (document.getElementById("main") as HTMLElement | null)?.focus?.(); }); };
-window.addEventListener("hashchange", show);
-show();
+/** Moving to a new screen puts focus on its content; the first load leaves it at the top, so Tab meets the skip link and the tabs first. */
+const show = (moveFocus: boolean) => { void app.render(location.hash).then(() => { window.scrollTo(0, 0); if (moveFocus) (document.getElementById("main") as HTMLElement | null)?.focus?.(); }); };
+window.addEventListener("hashchange", () => show(true));
+show(false);
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   const h = ((tag, attrs = {}, ...kids) => {

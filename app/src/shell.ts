@@ -90,7 +90,8 @@ export function createShell({ doc, env, h, icon, openSearch }: Pick<Ctx, "doc" |
     const setOpen = (open: boolean) => { menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
     btn.addEventListener("click", () => setOpen(menu.hasAttribute("hidden")));
     menu.addEventListener("click", (e) => { if ((e.target as HTMLElement).tagName === "A") setOpen(false); });
-    menu.addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Escape") { setOpen(false); btn.focus(); } });
+    const esc = (e: Event) => { if ((e as KeyboardEvent).key === "Escape" && !menu.hasAttribute("hidden")) { setOpen(false); btn.focus(); } };
+    menu.addEventListener("keydown", esc); btn.addEventListener("keydown", esc);
     const find = searchButton("top-search");
     find.classList.add("icon-btn");
     return h("header", { class: "top" },
@@ -116,7 +117,8 @@ export function createShell({ doc, env, h, icon, openSearch }: Pick<Ctx, "doc" |
     const menuBtn = h("button", { type: "button", class: "rail-menu", "aria-expanded": "false", "aria-controls": "rail-more", "data-tour": "menu" }, icon("menu"), h("span", {}, "Menu"));
     menuBtn.addEventListener("click", () => { const open = more.hasAttribute("hidden"); more.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); });
     more.addEventListener("click", (e) => { if ((e.target as HTMLElement).tagName === "A") { more.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); } });
-    more.addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Escape") { more.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus(); } });
+    const esc = (e: Event) => { if ((e as KeyboardEvent).key === "Escape" && !more.hasAttribute("hidden")) { more.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus(); } };
+    more.addEventListener("keydown", esc); menuBtn.addEventListener("keydown", esc);
     return h("div", { class: "rail" },
       h("a", { href: "#/", class: "brand-link", "aria-label": `${APP_NAME} home` },
         h("span", { class: "mark" }, icon("plus")), h("span", { class: "brand" }, APP_NAME)),

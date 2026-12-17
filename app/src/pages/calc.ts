@@ -214,5 +214,7 @@ export function calcPage(ctx: Ctx, id: string, raw: RawForm): HTMLElement {
 
   // A shared link with every required input filled computes straight away.
   if (spec.inputs.some((f) => raw[f.name] !== undefined) && parseForm(spec, raw).errors.length === 0) compute();
+  // A tick list has nothing to answer first, and "nothing ticked" is a real score: show it at once instead of leaving the page blank.
+  else if (required === 0) live(false);
   return view;
 }
