@@ -43,11 +43,22 @@ export function showUpdateToast(doc: Document, h: Ctx["h"], reload: () => void):
 }
 
 export function createShell({ doc, env, h, icon, openSearch }: Pick<Ctx, "doc" | "env" | "h" | "icon"> & { openSearch: (opener: HTMLElement) => void }) {
-  /** Light screens (Daylight) is a choice kept on this device; the default is the Monitor look. */
+  /** Screen look: Day (default paper), Night (warm dark) or Auto (follows the device). Kept on this device.
+   *  Older versions stored "day" (Day) or "monitor" (the dark default); "day" stays Day, anything else is Auto. */
   const THEME_KEY = "ow.theme";
-  let themeNow: boolean | null = null; // this visit's choice, used when storage is blocked
-  const lightOn = () => { if (themeNow !== null) return themeNow; try { return env.storage?.getItem(THEME_KEY) === "day"; } catch { return false; } };
-  const applyTheme = () => { if (lightOn()) doc.documentElement.setAttribute("data-theme", "day"); else doc.documentElement.removeAttribute("data-theme"); };
+  type Look = "day" | "night" | "auto";
+  const THEME_COLOR = { day: "#FAF5EA", night: "#14181A" };
+  let lookNow: Look | null = null; // this visit's choice, used when storage is blocked
+  const readLook = (): Look => {
+    if (lookNow) return lookNow;
+    try { const v = env.storage?.getItem(THEME_KEY); return v === "day" || v === "night" ? v : "auto"; } catch { return "auto"; }
+  };
+  const applyTheme = () => {
+    const look = readLook(), root = doc.documentElement;
+    if (look === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", look);
+    // Browser chrome colour: the chosen look, or one per scheme when Auto (the two tags in index.html).
+    doc.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m, i) => { m.content = look === "auto" ? (i === 0 ? THEME_COLOR.day : THEME_COLOR.night) : THEME_COLOR[look]; });
+  };
   applyTheme();
 
   let installEvt: InstallEvent | null = null;
@@ -56,17 +67,21 @@ export function createShell({ doc, env, h, icon, openSearch }: Pick<Ctx, "doc" |
   win?.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e as InstallEvent; syncInstall(); });
   win?.addEventListener("appinstalled", () => { installEvt = null; syncInstall(); });
 
-  const themeLabel = () => (lightOn() ? "Light screens: on" : "Light screens: off");
+  const LOOKS: Array<[Look, string]> = [["day", "Day"], ["night", "Night"], ["auto", "Auto"]];
+  const syncLook = () => doc.querySelectorAll<HTMLElement>(".theme-opt").forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.look === readLook())));
+  /** Three buttons in one group: exactly one is pressed. */
   const themeButton = (id?: string) => {
-    const b = h("button", { type: "button", class: "theme-btn", id, "aria-pressed": String(lightOn()) }, themeLabel());
-    b.addEventListener("click", () => {
-      const on = !lightOn();
-      themeNow = on;
-      try { env.storage?.setItem(THEME_KEY, on ? "day" : "monitor"); } catch { /* blocked: the choice lasts this visit */ }
-      applyTheme();
-      doc.querySelectorAll<HTMLElement>(".theme-btn").forEach((t) => { t.setAttribute("aria-pressed", String(on)); t.textContent = themeLabel(); });
-    });
-    return b;
+    const group = h("div", { class: "theme-seg", role: "group", "aria-label": "Screen look", id },
+      ...LOOKS.map(([look, label]) => {
+        const b = h("button", { type: "button", class: "theme-opt", "data-look": look, "aria-pressed": String(readLook() === look) }, label);
+        b.addEventListener("click", () => {
+          lookNow = look;
+          try { env.storage?.setItem(THEME_KEY, look); } catch { /* blocked: the choice lasts this visit */ }
+          applyTheme(); syncLook();
+        });
+        return b;
+      }));
+    return h("div", { class: "theme-wrap" }, h("p", { class: "theme-title" }, "Screen look"), group);
   };
   const installButton = () => {
     const b = h("button", { type: "button", class: "install-btn", hidden: !installEvt }, "Install OpenWard");

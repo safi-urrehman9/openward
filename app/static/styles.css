@@ -1,40 +1,58 @@
-/* OpenWard 0.8.0, the "Monitor" look (chosen by the owner on 2026-12-15): a deep navy screen like a ward monitor,
-   a cyan accent, a green trace, and one colour per area. Thumb-sized controls; no colour-only meaning (every
-   warning has a word). "Light screens" in the menu switches to the Daylight tokens. Rules: docs/DESIGN.md. */
+/* OpenWard 1.0, the "Calm Study" look (chosen by the owner, direction D): warm paper, teal accent, serif headings,
+   large soft cards. Day is the default; Night is a warm dark for dim wards and follows the device when the user has
+   not chosen. Thumb-sized controls; no colour-only meaning (every warning has a word). Rules: docs/DESIGN.md. */
 :root {
   --font-text: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-  --font-head: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --font-head: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --r-ctl: 10px; --r-box: 14px; --r-card: 18px;
-  --tabs-h: 64px;
-  /* Monitor */
-  --bg: #0f1c2b; --surface: #152739; --card: #152739; --line: #24405b; --fg: #eaf2f8; --muted: #9db2c6;
-  --accent: #5cc8ec; --accent-hover: #8fdcf5; --accent-soft: #1d3f58; --accent-fg: #06202e; --chip: #1e3650;
-  --stat: #4ade80; --trace: #4ade80;
-  --c-cases: #5cc8ec; --c-ecg: #4ade80; --c-abx: #fbbf24; --c-fluids: #60a5fa; --c-calcs: #2dd4bf; --c-review: #cbd5e1;
-  --bar-bg: #eaf2f8; --bar-fg: #0f1c2b; --bar-btn: #0f1c2b; --bar-btn-fg: #eaf2f8;
-  --danger-bg: #3a1a1c; --danger-line: #ff8a80; --caution-bg: #33290f; --caution-line: #fbbf24; --info-bg: #13324a; --info-line: #8fdcf5;
-  --ok: #4ade80;
-  --ecg-bg: #0b1622; --ecg-minor: #163626; --ecg-major: #1f5233; --ecg-trace: #4ade80; --ecg-ink: #b7f5cd;
-  color-scheme: dark;
-}
-/* Daylight: the same layout on a light screen, for bright wards and printouts. */
-:root[data-theme="day"] {
-  --bg: #f3f6f9; --surface: #ffffff; --card: #ffffff; --line: #dbe3ea; --fg: #14202b; --muted: #5a6977;
-  --accent: #1b5e9e; --accent-hover: #164d82; --accent-soft: #e4eef8; --accent-fg: #ffffff; --chip: #eef3f8;
-  --stat: #0d7d47; --trace: #0d7d47;
-  --c-cases: #1b5e9e; --c-ecg: #0d7d47; --c-abx: #8a5300; --c-fluids: #2563a8; --c-calcs: #0f766e; --c-review: #4b5563;
-  --bar-bg: #14202b; --bar-fg: #f3f6f9; --bar-btn: #f3f6f9; --bar-btn-fg: #14202b;
-  --danger-bg: #fde8e8; --danger-line: #b3261e; --caution-bg: #fff4d6; --caution-line: #8a5300; --info-bg: #e8f1fb; --info-line: #1f5a99;
-  --ok: #12663a;
-  --ecg-bg: #fff7f7; --ecg-minor: #f4c7c7; --ecg-major: #e08a8a; --ecg-trace: #111111; --ecg-ink: #111111;
+  --r-ctl: 14px; --r-box: 18px; --r-card: 22px;
+  --tabs-h: 72px;
+  /* Day (default) */
+  --bg: #FAF5EA; --surface: #FFFDF8; --card: #FFFDF8; --line: #E2D8C0; --ctl: #857D68; --fg: #2A2A26; --muted: #6B665A;
+  --accent: #1E6B66; --accent-hover: #17554F; --accent-soft: #D5E8E4; --accent-fg: #FFFFFF; --chip: #F3EBD8; --sand: #EADFC6;
+  --stat: #1E6B3A; --trace: #1E6B3A;
+  --c-cases: #1E6B66; --c-ecg: #1E6B3A; --c-abx: #8A5300; --c-fluids: #2B5C94; --c-calcs: #5A6B1A; --c-review: #4B5563;
+  --bar-bg: #2A2A26; --bar-fg: #FAF5EA; --bar-btn: #FAF5EA; --bar-btn-fg: #2A2A26;
+  --danger-bg: #FBE9D4; --danger-line: #9A4A12; --caution-bg: #FFF1CC; --caution-line: #8A5300; --info-bg: #E3EEF3; --info-line: #2B5C94;
+  --emerg-bg: #A23E14; --emerg-fg: #FFFFFF;
+  --ok: #1E6B3A;
+  --ecg-bg: #FFF7F7; --ecg-minor: #F4C7C7; --ecg-major: #E08A8A; --ecg-trace: #111111; --ecg-ink: #111111;
+  --scrim: rgba(42, 42, 38, .45); --shadow: 0 10px 28px rgba(42, 42, 38, .18);
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) { :root[data-theme="day"] { color-scheme: light; } }
+/* Night: the same layout on a warm dark screen. Chosen in the menu, or followed from the device when unset. */
+:root[data-theme="night"] {
+  --bg: #14181A; --surface: #1C2224; --card: #1C2224; --line: #2D3639; --ctl: #6A7377; --fg: #EDE8DC; --muted: #A8A395;
+  --accent: #5DBDB5; --accent-hover: #86D2CC; --accent-soft: #1F3A39; --accent-fg: #0B1E1D; --chip: #252D30; --sand: #2D3639;
+  --stat: #7FD39A; --trace: #7FD39A;
+  --c-cases: #5DBDB5; --c-ecg: #7FD39A; --c-abx: #E8B04A; --c-fluids: #7FB2E8; --c-calcs: #B7C97A; --c-review: #C3CAD2;
+  --bar-bg: #EDE8DC; --bar-fg: #14181A; --bar-btn: #14181A; --bar-btn-fg: #EDE8DC;
+  --danger-bg: #3A2418; --danger-line: #F0A070; --caution-bg: #33290F; --caution-line: #E8B04A; --info-bg: #1B2E3C; --info-line: #8FC5EA;
+  --emerg-bg: #E58A5A; --emerg-fg: #1A0E08;
+  --ok: #7FD39A;
+  --ecg-bg: #0F1618; --ecg-minor: #1C3328; --ecg-major: #2A5238; --ecg-trace: #7FD39A; --ecg-ink: #C4F0D2;
+  --scrim: rgba(5, 8, 9, .66); --shadow: 0 12px 32px rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]), :root[data-theme="auto"] {
+    --bg: #14181A; --surface: #1C2224; --card: #1C2224; --line: #2D3639; --ctl: #6A7377; --fg: #EDE8DC; --muted: #A8A395;
+    --accent: #5DBDB5; --accent-hover: #86D2CC; --accent-soft: #1F3A39; --accent-fg: #0B1E1D; --chip: #252D30; --sand: #2D3639;
+    --stat: #7FD39A; --trace: #7FD39A;
+    --c-cases: #5DBDB5; --c-ecg: #7FD39A; --c-abx: #E8B04A; --c-fluids: #7FB2E8; --c-calcs: #B7C97A; --c-review: #C3CAD2;
+    --bar-bg: #EDE8DC; --bar-fg: #14181A; --bar-btn: #14181A; --bar-btn-fg: #EDE8DC;
+    --danger-bg: #3A2418; --danger-line: #F0A070; --caution-bg: #33290F; --caution-line: #E8B04A; --info-bg: #1B2E3C; --info-line: #8FC5EA;
+    --emerg-bg: #E58A5A; --emerg-fg: #1A0E08;
+    --ok: #7FD39A;
+    --ecg-bg: #0F1618; --ecg-minor: #1C3328; --ecg-major: #2A5238; --ecg-trace: #7FD39A; --ecg-ink: #C4F0D2;
+    --scrim: rgba(5, 8, 9, .66); --shadow: 0 12px 32px rgba(0, 0, 0, .5);
+    color-scheme: dark;
+  }
+}
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--bg); }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 var(--font-text); }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 var(--font-text); font-variant-numeric: tabular-nums; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: var(--accent); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

@@ -28,8 +28,8 @@
   ul.abx-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #app[data-view="ecg"] main, #app[data-view="abx"] main, #app[data-view="cases"] main, #app[data-view="study"] main { max-width: 60rem; }
   .ecg-cases { columns: 3; }
-  .tabs { --tabs-h: 64px; justify-content: center; grid-template-columns: repeat(6, minmax(0, 7.5rem)); }
-  .tab { font-size: .76rem; }
+  .tabs { justify-content: center; grid-template-columns: repeat(6, minmax(0, 7.5rem)); }
+  .tab { font-size: .8rem; }
 }
 
 /* Laptops and desktops: the calculator's answers and its result side by side, so the bar is not needed */
@@ -63,7 +63,8 @@
   :root { --tabs-h: 52px; }
   .top { padding-top: .35rem; padding-bottom: .35rem; }
   .tagline { display: none; }
-  .tab svg.icon { height: 22px; }
+  .tab svg.icon { height: 22px; width: 22px; }
+  .tab { min-height: 44px; }
   .world .chap { min-height: 120vh; }
   .world .chap:first-of-type { min-height: 110vh; }
   .world .panel { top: 3.5rem; padding: 1rem 1.25rem; max-width: 46rem; }
