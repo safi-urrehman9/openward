@@ -1,6 +1,6 @@
 // End-to-end journeys for the built app, in real Chromium.
 //   npm run build && node e2e/journeys.mjs        (or: npm run e2e)
-// Runs every journey at 390x844 and 1280x800, in Monitor and Daylight. Exit code is non-zero on any failure.
+// Runs every journey at 390x844 and 1280x800, in Night and Day. Exit code is non-zero on any failure.
 // Screenshots go to /tmp/e2e. Set E2E_ONLY=palette,calcs to run a subset, E2E_FINAL=dir to also save the final shots.
 import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
@@ -26,7 +26,7 @@ const server = spawn("node", ["scripts/serve-app.mjs"], { env: { ...process.env,
 await new Promise((r) => setTimeout(r, 800));
 
 const VIEWPORTS = [{ name: "m390", width: 390, height: 844 }, { name: "d1280", width: 1280, height: 800 }];
-const THEMES = ["monitor", "day"];
+const THEMES = ["night", "day"];
 const results = []; // { journey, combo, ok, notes[] }
 const browser = await chromium.launch();
 
@@ -39,7 +39,7 @@ async function newCtx(vp, theme, { tour = false, offline = false } = {}) {
     try {
       if (sessionStorage.getItem("e2e-init")) return;
       sessionStorage.setItem("e2e-init", "1");
-      if (t === "day") localStorage.setItem("ow.theme", "day");
+      localStorage.setItem("ow.theme", t);
       if (!tourOn) localStorage.setItem("ow.tour", "done");
     } catch { /* about:blank and worker pages have no storage */ }
   }, [theme, tour]);
@@ -61,7 +61,7 @@ const fails = (list, msg) => list.push(msg);
 /** Defines a journey: fn({ page, vp, theme, shot, fail, ctx }) records problems with fail(); thrown errors fail the journey. */
 async function journey(name, fn, opts = {}) {
   if (only && !only.includes(name)) return;
-  const combos = opts.once ? [[VIEWPORTS[0], "monitor"]] : opts.diag ? [[VIEWPORTS[0], "monitor"], [VIEWPORTS[1], "day"]] : VIEWPORTS.flatMap((vp) => THEMES.map((t) => [vp, t]));
+  const combos = opts.once ? [[VIEWPORTS[0], "night"]] : opts.diag ? [[VIEWPORTS[0], "night"], [VIEWPORTS[1], "day"]] : VIEWPORTS.flatMap((vp) => THEMES.map((t) => [vp, t]));
   for (const [vp, theme] of combos) {
     const notes = [];
     const c = await newCtx(vp, theme, opts);
@@ -380,12 +380,15 @@ await journey("cases-study-home", async ({ page, context, shot, fail }) => {
   await go(page, "/cases/tia");
   const steps = await page.locator(".case-step").count();
   for (let i = 0; i < steps; i++) {
-    const step = page.locator(".case-step").nth(i);
-    if (await step.locator("select").count()) await step.locator("select").selectOption({ index: 1 });
-    else if (await step.locator("input").count()) await step.locator("input").fill("6");
-    await step.locator("button").click();
+    const step = page.locator(`#case-q${i}`);
+    await step.waitFor({ state: "visible" });
+    if (await step.locator('input[type="radio"]').count()) await step.locator("label.opt").first().click();
+    else if (await step.locator('input[type="text"]').count()) await step.locator('input[type="text"]').fill("6");
+    await step.locator(`button[data-step="${i}"]`).click();
     await page.waitForTimeout(80);
     if (!(await text(page, `#step-${i}-fb`)).trim()) fail(`case step ${i}: no feedback`);
+    const next = step.locator(`button[data-next="${i}"]`);
+    if (await next.isVisible()) await next.click();
   }
   await page.waitForSelector("#case-result:not([hidden])", { timeout: 3000 }).catch(() => fail("case did not finish"));
   await shot("case-done");
@@ -459,17 +462,33 @@ await journey("menu-theme-about", async ({ page, vp, shot, fail }) => {
   await go(page, "/");
   const wide = vp.width >= 1024;
   await page.click(wide ? ".rail-menu" : ".menu-btn");
-  const btn = page.locator(wide ? "#rail-more .theme-btn" : "#theme-toggle");
-  const start = (await btn.getAttribute("aria-pressed")) === "true";
-  await btn.click();
-  const nowDay = await page.evaluate(() => document.documentElement.getAttribute("data-theme") === "day");
-  if (nowDay === start) fail("theme did not toggle");
+  const group = page.locator(wide ? "#rail-more .theme-seg" : "#theme-toggle");
+  const attr = () => page.evaluate(() => document.documentElement.getAttribute("data-theme"));
+  const bgOf = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const pressed = async () => (await group.locator('[aria-pressed="true"]').allTextContents()).join();
+  const choose = async (label) => { await group.getByRole("button", { name: label, exact: true }).click(); await page.waitForTimeout(80); };
+  await choose("Day");
+  const dayBg = await bgOf();
+  if ((await attr()) !== "day" || (await pressed()) !== "Day") fail(`Day not applied (${await attr()}, ${await pressed()})`);
+  await choose("Night");
+  const nightBg = await bgOf();
+  if ((await attr()) !== "night" || (await pressed()) !== "Night") fail(`Night not applied (${await attr()}, ${await pressed()})`);
+  if (dayBg === nightBg) fail("Day and Night have the same body background");
   await page.reload(); await page.waitForSelector("#main");
-  const after = await page.evaluate(() => document.documentElement.getAttribute("data-theme") === "day");
-  if (after !== nowDay) fail(`theme not kept across reload (${nowDay} -> ${after})`);
-  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  if (nowDay && bg !== "rgb(243, 246, 249)") fail(`Daylight body background ${bg}`);
-  if (!nowDay && bg !== "rgb(15, 28, 43)") fail(`Monitor body background ${bg}`);
+  if ((await attr()) !== "night") fail(`Night not kept across reload (${await attr()})`);
+  if ((await bgOf()) !== nightBg) fail("Night background changed after reload");
+  await page.click(wide ? ".rail-menu" : ".menu-btn");
+  await choose("Day");
+  await page.reload(); await page.waitForSelector("#main");
+  if ((await attr()) !== "day") fail(`Day not kept across reload (${await attr()})`);
+  await page.click(wide ? ".rail-menu" : ".menu-btn");
+  await choose("Auto");
+  if ((await attr()) !== null) fail(`Auto left data-theme set (${await attr()})`);
+  await page.reload(); await page.waitForSelector("#main");
+  if ((await attr()) !== null) fail("Auto not kept across reload");
+  if ((await page.evaluate(() => localStorage.getItem("ow.theme"))) !== "auto") fail("Auto not stored");
+  await page.click(wide ? ".rail-menu" : ".menu-btn");
+  await choose("Night");
   await shot("themed");
   await go(page, "/about");
   const t = await text(page, "#main");
@@ -479,6 +498,44 @@ await journey("menu-theme-about", async ({ page, vp, shot, fail }) => {
   await page.waitForTimeout(150);
   await shot("about");
 });
+
+// ---------------------------------------------------------------- install banner: never on visit 1, shown on visit 2, never on Emergency
+{
+  const name = "install";
+  if (!only || only.includes(name)) {
+    const IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1";
+    for (const kind of ["banner", "ios"]) {
+      const notes = [];
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block", reducedMotion: "reduce", ...(kind === "ios" ? { userAgent: IPHONE_UA, hasTouch: true, isMobile: true } : {}) });
+      await ctx.addInitScript(() => { try { localStorage.setItem("ow.tour", "done"); } catch { /* no storage here */ } });
+      const page = await ctx.newPage(); page.setDefaultTimeout(5000);
+      const offer = () => page.locator("#install-offer").count();
+      const fire = () => kind === "banner" ? page.evaluate(() => window.dispatchEvent(new Event("beforeinstallprompt"))) : Promise.resolve();
+      const settle = async () => { await page.waitForTimeout(400); await fire(); await page.waitForTimeout(150); };
+      try {
+        await go(page, "/"); await settle();
+        if (await offer()) notes.push("offer shown on the first visit");
+        await page.evaluate(() => { const s = JSON.parse(localStorage.getItem("ow.install")); s.last -= 2 * 3600 * 1000; localStorage.setItem("ow.install", JSON.stringify(s)); });
+        await page.reload(); await page.waitForSelector("#main"); await settle();
+        if (!(await offer())) notes.push("offer not shown on the second visit");
+        else if ((await page.locator("#install-offer").getAttribute("data-kind")) !== kind) notes.push("wrong offer kind");
+        await nav(page, "/emergency"); await page.waitForTimeout(150);
+        if (await offer()) notes.push("offer shown on #/emergency");
+        await page.reload(); await page.waitForSelector("#main"); await settle();
+        if (await offer()) notes.push("offer shown after a reload on #/emergency");
+        await nav(page, "/calcs"); await page.waitForTimeout(150);
+        if (!(await offer())) notes.push("offer did not return after leaving #/emergency");
+        await page.click("#install-offer .install-later");
+        if (await offer()) notes.push("Not now did not close the offer");
+        await page.reload(); await page.waitForSelector("#main"); await settle();
+        if (await offer()) notes.push("offer came back right after Not now");
+      } catch (e) { notes.push(`threw: ${String(e.message ?? e).split("\n")[0].slice(0, 300)}`); }
+      await ctx.close();
+      results.push({ journey: name, combo: kind, ok: !notes.length, notes });
+      console.log(`${notes.length ? "FAIL" : "ok  "} ${name} ${kind}${notes.length ? "\n      " + notes.join("\n      ") : ""}`);
+    }
+  }
+}
 
 // ---------------------------------------------------------------- offline
 await journey("offline", async ({ page, context, fail }) => {
@@ -497,6 +554,12 @@ await journey("offline", async ({ page, context, fail }) => {
     await page.waitForTimeout(150);
     const t = await page.locator("#main h1").first().innerText().catch(() => "");
     if (!t) fail(`offline ${h}: empty`);
+  }
+  // A cold reload while offline, on the emergency page, a calculator page and a drug page.
+  for (const h of ["/emergency", "/c/gcs", "/drugs/vancomycin"]) {
+    await page.goto(`${BASE}#${h}`); await page.reload();
+    await page.waitForSelector("#main h1", { timeout: 8000 }).catch(() => fail(`offline reload of ${h} showed no page`));
+    if (!(await page.locator("#main h1").first().innerText().catch(() => ""))) fail(`offline reload of ${h}: empty heading`);
   }
   await page.goto(`${BASE}#/c/nihss`).catch((e) => fail(`offline navigation failed ${e.message.split("\n")[0]}`));
   await page.waitForSelector("[data-calc='nihss']").catch(() => fail("offline NIHSS did not open"));
@@ -582,7 +645,7 @@ if (AXE) {
 // ---------------------------------------------------------------- finals (optional)
 if (process.env.E2E_FINAL) {
   const dir = process.env.E2E_FINAL;
-  const c = await newCtx({ width: 1280, height: 800 }, "monitor");
+  const c = await newCtx({ width: 1280, height: 800 }, "night");
   const shots = [["home", "/"], ["calc", "/c/gcs"], ["drug-page", "/drugs/vancomycin"]];
   for (const [n, r] of shots) { await go(c.page, r); if (n === "calc") { await c.page.locator("input[name]").first().check().catch(() => {}); } await c.page.waitForTimeout(400); await c.page.screenshot({ path: `${dir}/final-${n}.png` }); }
   await go(c.page, "/calcs"); await c.page.keyboard.press("Control+k"); await c.page.keyboard.type("vancomycin"); await c.page.waitForTimeout(200);

@@ -33,6 +33,6 @@ export function aboutPage({ h, env }: Ctx): HTMLElement {
       h("p", { class: "meta" }, "The connector is not this app. Your assistant sends it the values you give; this app never does. Leave out names and other identifiers.")),
     sec("versions", "Versions", h("p", {}, `App ${APP_VERSION} · data ${DATA_VERSION}`)),
     h("p", { class: "disclaimer" }, DISCLAIMER),
-    h("nav", { class: "about-links", "aria-label": "Legal" },
+    h("nav", { class: "about-links", "aria-label": "Legal pages" },
       h("a", { href: "./privacy" }, "Privacy"), h("a", { href: "./terms" }, "Terms"), h("a", { href: "./disclaimer" }, "Medical disclaimer")));
 }

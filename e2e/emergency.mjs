@@ -1,7 +1,14 @@
 // Emergency journeys: tap budgets, target sizes, session-only patient strip. Run: npm run build && node e2e/emergency.mjs
 import { createRequire } from "node:module";
-const { chromium } = createRequire(import.meta.url)("playwright");
-const BASE = process.env.BASE ?? "http://127.0.0.1:8099/";
+import { spawn } from "node:child_process";
+import { resolve } from "node:path";
+const require = createRequire(import.meta.url);
+let chromium;
+try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require(resolve(process.execPath, "../../lib/node_modules/playwright"))); }
+const PORT = Number(process.env.E2E_PORT ?? 4174);
+const BASE = `http://localhost:${PORT}/`;
+const server = spawn("node", ["scripts/serve-app.mjs"], { env: { ...process.env, PORT: String(PORT) }, stdio: "ignore" });
+await new Promise((r) => setTimeout(r, 800));
 const fails = [];
 const ok = (c, m) => { console.log(`${c ? "ok  " : "FAIL"} ${m}`); if (!c) fails.push(m); };
 const b = await chromium.launch();
@@ -37,4 +44,5 @@ for (const [tag, vp] of [["m390", { width: 390, height: 844 }], ["d1280", { widt
   await ctx.close();
 }
 await b.close();
+server.kill();
 if (fails.length) { console.error(`\n${fails.length} failed`); process.exit(1); } console.log("\nall emergency journeys passed");
