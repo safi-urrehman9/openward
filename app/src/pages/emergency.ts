@@ -44,6 +44,30 @@ export function tileBlock(ctx: Ctx, compact = false): HTMLElement {
   }));
 }
 
+/** The six tools Home shows on the ward, in the order a stroke, coma or sepsis call needs them. */
+export const URGENT_IDS = ["nihss", "gcs", "status-epilepticus", "thrombolysis-checklist", "qsofa", "news2"];
+
+/** Home's short list: the urgent tiles that exist, then a link to every emergency tool. */
+export function urgentBlock(ctx: Ctx): HTMLElement {
+  const { h } = ctx;
+  const tiles = URGENT_IDS.flatMap((id) => emergencyTiles().filter((t) => t.href === `#/c/${id}`));
+  return h("div", { class: "em-block compact urgent" },
+    h("h2", { class: "em-group", id: "em-urgent-h" }, "Most urgent"),
+    h("ul", { class: "em-tiles", "aria-labelledby": "em-urgent-h" }, ...tiles.map((t) => h("li", {}, h("a", { href: t.href, class: "em-tile", "data-em": t.href }, h("span", {}, t.label))))),
+    h("a", { href: "#/emergency", class: "em-all", id: "em-all" }, h("span", {}, "All emergency tools"), h("span", { "aria-hidden": "true" }, "\u203a")));
+}
+
+/** The last three tools opened (calculator ids only, from the same list Home and search use). Empty on a first visit. */
+export function lastUsed(ctx: Ctx): HTMLElement {
+  const { h, prefs } = ctx;
+  const items = prefs.recent().slice(0, 3).flatMap((id) => { const c = CALCULATORS.find((x) => x.id === id); return c ? [c] : []; });
+  return h("section", { class: "em-last", id: "em-last", "aria-labelledby": "em-last-h" },
+    h("h2", { class: "em-group", id: "em-last-h" }, "Last used"),
+    items.length
+      ? h("ul", { class: "em-tiles" }, ...items.map((c) => h("li", {}, h("a", { href: `#/c/${c.id}`, class: "em-tile", "data-em": `#/c/${c.id}` }, h("span", {}, c.name.replace(/ \(.*\)$/, ""))))))
+      : h("p", { class: "em-empty" }, "Tools you open appear here. Pick one below to start."));
+}
+
 /** Ward or Study, kept on this device. Study when nothing is saved. */
 export const MODE_KEY = "ow.mode";
 export type Mode = "ward" | "study";
@@ -62,6 +86,7 @@ export function emergencyPage(ctx: Ctx): HTMLElement {
   const { h } = ctx;
   const results = h("div", { id: "em-results", "aria-live": "polite" });
   const tiles = tileBlock(ctx);
+  const last = lastUsed(ctx);
   const box = h("input", { type: "search", id: "em-search", class: "em-search", placeholder: "Search a tool, drug or regimen", "aria-label": "Search tools, drugs and regimens", autocomplete: "off", spellcheck: "false", enterkeyhint: "search" });
   const hits = (q: string) => {
     const found = search(q).slice(0, 8);
@@ -72,7 +97,7 @@ export function emergencyPage(ctx: Ctx): HTMLElement {
   box.addEventListener("input", () => {
     const q = box.value.trim().slice(0, 100);
     const mine = ++seq;
-    tiles.hidden = !!q;
+    tiles.hidden = !!q; last.hidden = !!q;
     if (!q) { results.replaceChildren(); return; }
     results.replaceChildren(hits(q));
     void import("../palette.js").then((m) => {
@@ -83,7 +108,7 @@ export function emergencyPage(ctx: Ctx): HTMLElement {
   });
   return h("main", { id: "main", class: "emergency" },
     h("h1", {}, "On the ward"),
-    box, results, tiles,
+    box, results, last, tiles,
     h("p", { class: "em-note" }, "Nothing you enter here is saved. It clears when you reload."),
     h("p", { class: "disclaimer" }, DISCLAIMER));
 }

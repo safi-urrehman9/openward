@@ -6,10 +6,10 @@ import type { Ctx } from "./dom.js";
 
 export const TOUR_KEY = "ow.tour";
 const STEPS: Array<{ key: string; title: string; text: string }> = [
-  { key: "search", title: "Search", text: "Find a calculator, drug, regimen, case or rhythm. Press / or Ctrl+K from any page." },
-  { key: "today", title: "Today", text: "Your streak, answers and what is due for review." },
-  { key: "practice", title: "Today's practice", text: "A case, a rhythm, a regimen and a drug, new each day." },
-  { key: "menu", title: "Menu", text: "Study, the tour, privacy, the AI connector and the light screen option." },
+  { key: "search", title: "Search", text: "Search calculators, drugs, regimens, cases and rhythms. On a keyboard, press / or Ctrl+K." },
+  { key: "today", title: "Today", text: "Streak, answers and reviews due." },
+  { key: "practice", title: "Today's practice", text: "One case, rhythm, regimen and drug a day." },
+  { key: "menu", title: "Menu", text: "Study, privacy, the AI connector and the light screen option." },
 ];
 
 export const tourSeen = (ctx: Ctx): boolean => { try { return (ctx.env.storage?.getItem(TOUR_KEY) ?? null) !== null; } catch { return true; } };

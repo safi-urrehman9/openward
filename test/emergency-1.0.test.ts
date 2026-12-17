@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 import { mount } from "../app/src/ui.js";
 import { decodeRoute } from "../app/src/model.js";
-import { emergencyTiles, MODE_KEY } from "../app/src/pages/emergency.js";
+import { emergencyTiles, MODE_KEY, URGENT_IDS } from "../app/src/pages/emergency.js";
 import { emptyHits } from "../app/src/palette.js";
 import { CALCULATORS } from "../src/calc.js";
 import { allCss } from "./css-all.js";
@@ -83,7 +83,7 @@ test("tap budget: Emergency is one link from any screen, any tile is one link to
   await app.render("#/");
   (doc.querySelector('[data-mode="ward"]') as HTMLElement).click();
   const hrefs = [...doc.querySelectorAll("#home-list a.em-tile")].map((a) => a.getAttribute("href"));
-  assert.deepEqual(hrefs, emergencyTiles().map((t) => t.href));
+  assert.deepEqual(hrefs, URGENT_IDS.map((id) => `#/c/${id}`));
   for (const a of doc.querySelectorAll("#home-list a.em-tile")) {
     const href = a.getAttribute("href")!;
     await app.render(href);

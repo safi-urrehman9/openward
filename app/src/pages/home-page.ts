@@ -4,7 +4,7 @@ import { APP_NAME, SVG_NS, type Ctx } from "../dom.js";
 import { search } from "../model.js";
 import { calcLink } from "./calc-link.js";
 import { weekStrip } from "../study.js";
-import { tileBlock, getMode, setMode, type Mode } from "./emergency.js";
+import { urgentBlock, getMode, setMode, type Mode } from "./emergency.js";
 
 /** A decorative monitor trace for the greeting card: a fixed shape, not a reading of anything. */
 function traceSvg(doc: Document): SVGSVGElement {
@@ -52,9 +52,9 @@ export function homePage(ctx: Ctx): HTMLElement {
   };
 
   const wardView = (): HTMLElement[] => {
-    const toStudy = h("button", { type: "button", class: "em-study-link", id: "em-to-study" }, "Today's practice and progress");
+    const toStudy = h("button", { type: "button", class: "em-study-link", id: "em-to-study" }, "Go to today's practice");
     toStudy.addEventListener("click", () => switchMode("study"));
-    return [tileBlock(ctx, true), toStudy, h("p", { class: "disclaimer" }, DISCLAIMER)];
+    return [urgentBlock(ctx), toStudy, h("p", { class: "disclaimer" }, DISCLAIMER)];
   };
 
   const dashboard = (): HTMLElement[] => {
@@ -64,6 +64,7 @@ export function homePage(ctx: Ctx): HTMLElement {
       h("section", { class: "today", "aria-label": "Today", "data-tour": "today" },
         h("p", { class: "greet" }, greeting),
         h("p", { class: "date" }, now.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })),
+        h("p", { class: "today-line", id: "today-line" }, st.answers === 0 && !dueCount ? "Nothing answered yet. Open a card below to start. Progress stays on this phone." : dueCount ? `${dueCount} to review today.` : "Nothing due. Practise one more card."),
         traceSvg(doc),
         h("dl", { class: "stats" },
           h("div", {}, h("dt", {}, "day streak"), h("dd", { id: "stat-streak" }, String(st.streak))),
@@ -71,7 +72,7 @@ export function homePage(ctx: Ctx): HTMLElement {
           h("div", {}, h("dt", {}, "accuracy"), h("dd", { id: "stat-accuracy" }, st.accuracy === null ? "–" : `${st.accuracy}%`)),
           h("div", {}, h("dt", {}, "due today"), h("dd", { id: "stat-due" }, String(dueCount))))),
       resume,
-      h("div", { class: "section-head" }, h("h2", {}, "Today's practice"), h("span", { class: "hint" }, "New at midnight")),
+      h("div", { class: "section-head" }, h("h2", {}, "Today's practice"), h("span", { class: "hint" }, "Changes at midnight")),
       practice,
       progressBox,
       weekSection(),
@@ -104,7 +105,7 @@ export function homePage(ctx: Ctx): HTMLElement {
       b.addEventListener("click", () => switchMode(m));
       modeBtns.set(m, b); return b;
     }));
-  const box = h("input", { type: "search", id: "search", "data-tour": "search", placeholder: "Search tools, drugs, antibiotics, cases", "aria-label": "Search everything", autocomplete: "off",
+  const box = h("input", { type: "search", id: "search", "data-tour": "search", placeholder: "Search tools, drugs, antibiotics, cases", enterkeyhint: "search", "aria-label": "Search everything", autocomplete: "off",
     oninput: (e) => fill((e.target as HTMLInputElement).value) });
   fill(""); syncMode();
   return h("main", { id: "main", class: "home" }, h("h1", { class: "visually-hidden" }, `${APP_NAME} home`), modeSwitch, box, h("p", { class: "keyhint" }, "Press / to search"), list);

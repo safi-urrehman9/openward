@@ -2,14 +2,11 @@
 main.home > input[type="search"] { margin-top: .25rem; }
 .today { margin: 1rem 0 0; padding: 1.1rem 1.1rem .9rem; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
 .today .greet { margin: 0; font-size: 1.4rem; font-weight: 700; }
+.today .today-line { margin: 0 0 .5rem; font-size: 1rem; }
 .today .date { margin: .1rem 0 .6rem; color: var(--muted); font-size: .92rem; }
-svg.trace { display: block; width: 100%; height: 48px; }
+svg.trace { display: block; width: 100%; height: 28px; opacity: .8; }
 svg.trace polyline { fill: none; stroke: var(--trace); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 0; }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  svg.trace polyline { animation: sweep 3.2s linear infinite; }
-  @keyframes sweep { from { stroke-dashoffset: 900; } to { stroke-dashoffset: 0; } }
-}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin: .7rem 0 0; }
 .stats > div { display: flex; flex-direction: column-reverse; }
 .stats dt { font-size: .78rem; color: var(--muted); }
@@ -27,9 +24,9 @@ ul.practice:empty { min-height: 9rem; border: 1px dashed var(--line); border-rad
 .practice-card[data-area="abx"] { border-top-color: var(--c-abx); } .practice-card[data-area="abx"] .kind { color: var(--c-abx); }
 .practice-card[data-area="review"] { border-top-color: var(--c-review); } .practice-card[data-area="review"] .kind { color: var(--c-review); }
 ul.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
-.chip { display: inline-flex; align-items: center; min-height: 40px; padding: .4rem .9rem; border-radius: 20px; background: var(--chip); border: 1px solid var(--line); color: var(--fg); text-decoration: none; font-size: .92rem; font-weight: 600; }
+.chip { display: inline-flex; align-items: center; min-height: 48px; padding: .4rem .9rem; border-radius: 20px; background: var(--chip); border: 1px solid var(--line); color: var(--fg); text-decoration: none; font-size: .92rem; font-weight: 600; }
 .chip.all { color: var(--accent); }
-.continue-card { display: flex; flex-direction: column; gap: .15rem; padding: .85rem .95rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--r-box); background: var(--surface); color: var(--fg); text-decoration: none; }
+.continue-card { min-height: 64px; justify-content: center; display: flex; flex-direction: column; gap: .15rem; padding: .85rem .95rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--r-box); background: var(--surface); color: var(--fg); text-decoration: none; }
 .continue-card .title { font-weight: 650; }
 .continue-card .sub { font-size: .86rem; color: var(--muted); }
 .learn-progress, .week { margin-top: 1rem; }
