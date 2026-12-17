@@ -34,7 +34,7 @@ export function abxPage(ctx: Ctx, q: string): HTMLElement {
         list.append(abxRow(r));
       }
     };
-    const box = h("input", { type: "search", id: "abx-search", placeholder: "Search: pyelonephritis, meningitis, nitrofurantoin…", "aria-label": "Search the antibiotic guide", autocomplete: "off", value: q,
+    const box = h("input", { type: "search", id: "abx-search", placeholder: "Condition or drug: meningitis, nitrofurantoin", "aria-label": "Search the antibiotic guide", enterkeyhint: "search", autocomplete: "off", autocapitalize: "off", spellcheck: "false", value: q,
       oninput: (e) => { const v = (e.target as HTMLInputElement).value; fill(v); env.replaceHash(v ? `#/abx?q=${encodeURIComponent(v)}` : "#/abx"); } });
     fill(q);
     return h("main", { id: "main" },

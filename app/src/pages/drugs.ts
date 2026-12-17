@@ -70,15 +70,15 @@ function listPage(ctx: Ctx, q: string): HTMLElement {
     };
     chipBox.replaceChildren(mk("All", ""), ...FAMILY_ORDER.filter((f) => DRUGS.some((d) => drugFamily(d) === f)).map((f) => mk(f, f)));
   };
-  const box = h("input", { type: "search", id: "drug-search", placeholder: "Filter drugs: vancomycin, carbapenem, oral…", "aria-label": "Filter drugs", autocomplete: "off", value: q,
+  const box = h("input", { type: "search", id: "drug-search", placeholder: "Drug or group: vancomycin, oral", "aria-label": "Filter drugs", enterkeyhint: "search", autocomplete: "off", autocapitalize: "off", spellcheck: "false", value: q,
     oninput: (e) => { const v = (e.target as HTMLInputElement).value; query = v; fill(); env.replaceHash(v ? `#/drugs?q=${encodeURIComponent(v)}` : "#/drugs"); } });
   drawChips(); fill();
   return h("main", { id: "main", class: "drugs" },
     h("h1", {}, "Antibiotics"),
     abxSegmented(ctx, "drugs"),
-    h("p", { class: "lede" }, `${DRUGS.length} antibacterials. Each page compares the dose numbers across independent sources and holds any that do not agree.`),
-    h("p", { class: "review" }, DRUG_NOTE),
     h("div", { class: "filter-bar" }, box, chipBox),
+    h("p", { class: "lede" }, `${DRUGS.length} antibacterials. Each page compares dose numbers across independent sources and holds any that do not agree.`),
+    h("p", { class: "review" }, DRUG_NOTE),
     count, list,
     h("p", { class: "disclaimer" }, DISCLAIMER));
 }
@@ -90,12 +90,12 @@ function factRow(ctx: Ctx, f: DoseFact): HTMLElement {
   const held = isHeld(f);
   const primary = f.sources.find((s) => s.role === "primary") ?? f.sources[0];
   const sources = h("ul", { class: "fact-sources" }, ...f.sources.map((s) =>
-    h("li", {}, h("span", { class: "who" }, `${s.publisher}: `), formatDose(s.value), s.where ? h("span", { class: "sub" }, ` (read at: ${readAt(s.where)})`) : null)));
+    h("li", {}, h("span", { class: "who" }, `${s.publisher}: `), h("span", { class: "src-num" }, formatDose(s.value)), s.where ? h("span", { class: "sub" }, ` (read at: ${readAt(s.where)})`) : null)));
   return h("tr", { class: held ? "held" : "agree", "data-fact": f.id, "data-status": f.status },
     h("th", { scope: "row", class: "pop" }, f.population || f.id),
     h("td", { class: "state" }, h("span", { class: held ? "badge held" : "badge agree" }, statusIcon(ctx, held), statusLabel(f.status, f.independentSources))),
     h("td", { class: "nums" }, held
-      ? h("div", {}, h("strong", { class: "nochoice" }, "No value chosen."), sources)
+      ? h("div", {}, h("strong", { class: "nochoice" }, "No value chosen."), h("p", { class: "nochoice-sub" }, "Each source's own number:"), sources)
       : h("div", {}, h("span", { class: "value" }, formatDose(primary?.value ?? null)), sources)));
 }
 
@@ -129,15 +129,16 @@ function drugPage(ctx: Ctx, d: DrugPage): HTMLElement {
     return h("li", {}, a);
   })));
   const head = h("header", { class: "drug-head" },
-    h("p", { class: "crumb" }, h("a", { href: "#/drugs" }, "← Drugs")),
-    h("div", { class: "title-row" }, h("h1", {}, d.name), mark),
-    h("ul", { class: "chips head-chips" },
-      h("li", { class: `dchip static status ${signed ? "signed" : "unrev"}`, id: "drug-status" }, statusIcon(ctx, !signed), signed ? "Signed off" : "Unreviewed"),
-      h("li", { class: "dchip static" }, d.class), ...d.routes.map((x) => h("li", { class: "dchip static" }, x))),
+    h("div", { class: "head-row" },
+      h("a", { href: "#/drugs", class: "back", "aria-label": "Back to all drugs" }, h("span", { "aria-hidden": "true" }, "←")),
+      h("h1", {}, d.name),
+      h("span", { class: `dchip static status ${signed ? "signed" : "unrev"}`, id: "drug-status" }, statusIcon(ctx, !signed), signed ? "Signed off" : "Unreviewed")),
     strip);
+  const meta = h("div", { class: "head-meta" },
+    h("p", { class: "head-sub" }, `${d.class} · ${d.routes.join(", ")}`), mark);
   const sec = (id: string, title: string, ...kids: Array<Node | null>) => h("section", { id: `sec-${id}`, class: "dsec", "aria-labelledby": `h-${id}` }, h("h2", { id: `h-${id}` }, title), ...kids);
-  return h("main", { id: "main", class: "drug-page", "data-drug": d.id },
-    head,
+  const main = h("main", { id: "main", class: "drug-page", "data-drug": d.id },
+    head, meta,
     h("p", { class: "review", id: "drug-review" }, `${signed ? `Signed off by ${d.review.reviewer} on ${d.review.date}. ` : /unreviewed/i.test(d.disclaimer) ? "" : "Unreviewed. "}${d.disclaimer} Sources read ${d.sourceCheckedOn}.`),
     d.boxedWarning ? h("div", { class: "warn danger", id: "boxed" }, h("strong", {}, "Boxed warning"), h("p", {}, d.boxedWarning)) : null,
     sec("dose", "Dose check",
@@ -172,6 +173,31 @@ function drugPage(ctx: Ctx, d: DrugPage): HTMLElement {
         h("li", {}, h("a", { href: `#/drugs/compare?ids=${d.id}`, class: "chip" }, "Compare with another drug")),
         guideRows ? h("li", {}, h("a", { href: `#/abx?q=${encodeURIComponent(d.name.split(/[ -]/)[0])}`, class: "chip" }, "In the antibiotic guide")) : null)),
     h("p", { class: "disclaimer" }, DISCLAIMER));
+  watchSections(ctx, main, strip);
+  return main;
+}
+
+/** Keeps the current section lit in the strip while the page scrolls, and slides the strip so it stays in view. */
+function watchSections({ doc }: Ctx, main: HTMLElement, strip: HTMLElement): void {
+  const win = doc.defaultView;
+  if (!win) return;
+  const links = [...strip.querySelectorAll("a")];
+  const mark = () => {
+    if (!main.isConnected) { win.removeEventListener("scroll", onScroll); return; }
+    const line = (doc.querySelector(".drug-head")?.getBoundingClientRect().bottom ?? 0) + 16;
+    let cur = links[0];
+    for (const a of links) { const el = doc.getElementById(`sec-${a.getAttribute("data-sec")}`); if (el && el.getBoundingClientRect().top <= line) cur = a; }
+    if (win.innerHeight + win.scrollY >= doc.documentElement.scrollHeight - 4) cur = links[links.length - 1];
+    if (cur.getAttribute("aria-current") === "true") return;
+    for (const x of links) x.removeAttribute("aria-current");
+    cur.setAttribute("aria-current", "true");
+    const ul = cur.closest("ul") as HTMLElement | null;
+    if (ul && ul.scrollWidth > ul.clientWidth) ul.scrollLeft = cur.offsetLeft - (ul.clientWidth - cur.offsetWidth) / 2;
+  };
+  let queued = false;
+  const onScroll = () => { if (queued) return; queued = true; win.requestAnimationFrame(() => { queued = false; mark(); }); };
+  win.addEventListener("scroll", onScroll, { passive: true });
+  links[0]?.setAttribute("aria-current", "true");
 }
 
 // ---------------- compare ----------------
@@ -180,14 +206,15 @@ function comparePage(ctx: Ctx, ids: string[]): HTMLElement {
   const chosen = ids.map(getDrug).filter((d): d is DrugPage => !!d);
   const table = h("div", { id: "compare-table", class: "table-wrap" });
   const sel = [0, 1, 2].map((i) => {
-    const s = h("select", { "aria-label": `Drug ${i + 1}`, "data-slot": String(i) },
+    const s = h("select", { id: `cmp-${i}`, "aria-label": `Drug ${i + 1}`, "data-slot": String(i) },
       h("option", { value: "" }, i === 0 ? "Choose a drug" : "Add a drug (optional)"),
       ...[...DRUGS].sort((a, b) => a.name.localeCompare(b.name)).map((d) => h("option", { value: d.id, selected: chosen[i]?.id === d.id }, d.name)));
     s.addEventListener("change", draw);
-    return s;
+    return h("div", { class: "pick" }, h("label", { for: `cmp-${i}` }, `Drug ${i + 1}`), s);
   });
+  const slots = sel.map((w) => w.querySelector("select") as HTMLSelectElement);
   function draw() {
-    const ds = sel.map((s) => getDrug(s.value)).filter((d): d is DrugPage => !!d);
+    const ds = slots.map((s) => getDrug(s.value)).filter((d): d is DrugPage => !!d);
     env.replaceHash(ds.length ? `#/drugs/compare?ids=${ds.map((d) => d.id).join(",")}` : "#/drugs/compare");
     if (!ds.length) { table.replaceChildren(h("p", {}, "Choose up to three drugs to see them side by side.")); return; }
     const row = (label: string, f: (d: DrugPage) => Node | string) => h("tr", {}, h("th", { scope: "row" }, label), ...ds.map((d) => h("td", { "data-drug": d.name }, f(d))));
@@ -234,9 +261,26 @@ export function quizFor(day: number, only?: string): Array<{ drug: DrugPage; opt
 function quizPage(ctx: Ctx, only?: string): HTMLElement {
   const { h, study } = ctx;
   const qs = quizFor(study.today(), only && getDrug(only) ? only : undefined);
-  let done = 0, right = 0;
+  let done = 0, right = 0, at = 0;
   const score = h("p", { class: "copy-status", role: "status", id: "quiz-score" });
-  const items = qs.map(({ drug, options, answer }, i) => {
+  const progress = h("p", { class: "quiz-progress", id: "quiz-progress" });
+  const bar = h("div", { class: "quiz-bar", "aria-hidden": "true" }, h("span", {}));
+  const next = h("button", { type: "button", class: "quiz-next primary", id: "quiz-next", hidden: true }, "Next question");
+  const items: HTMLElement[] = [];
+  const show = (i: number) => {
+    at = i;
+    items.forEach((el, k) => { el.hidden = k !== i; });
+    progress.textContent = `Question ${i + 1} of ${qs.length}`;
+    (bar.firstElementChild as HTMLElement).style.setProperty("width", `${Math.round((i / qs.length) * 100)}%`);
+    next.hidden = true;
+  };
+  const answered = (i: number) => {
+    const last = i === qs.length - 1;
+    next.textContent = last ? "See score" : "Next question";
+    next.hidden = false;
+    next.focus();
+  };
+  qs.forEach(({ drug, options, answer }, i) => {
     const out = h("p", { class: "quiz-result", "aria-live": "polite" });
     const buttons = options.map((o) => h("button", { type: "button", class: "quiz-opt", "data-option": o }, o));
     for (const b of buttons) b.addEventListener("click", () => {
@@ -244,18 +288,29 @@ function quizPage(ctx: Ctx, only?: string): HTMLElement {
       study.record(drugItemId(drug.id), ok);
       for (const x of buttons) { x.setAttribute("disabled", ""); if (x.getAttribute("data-option") === answer) x.classList.add("right"); }
       if (!ok) b.classList.add("wrong");
-      out.replaceChildren(ok ? "Right. " : `Not quite: ${drug.name} is in ${answer}. `, h("a", { href: `#/drugs/${drug.id}` }, `Open ${drug.name}`));
+      out.replaceChildren(h("strong", {}, ok ? "Right. " : "Not quite. "), ok ? `${drug.name} is in ${answer}. ` : `${drug.name} is in ${answer}. `, h("a", { href: `#/drugs/${drug.id}` }, `Open ${drug.name}`));
       done++; if (ok) right++;
       score.textContent = done === qs.length ? `${right} of ${qs.length} right. Missed ones come back in Study tomorrow.` : `${done} of ${qs.length} answered`;
+      if (i === at) answered(i);
     });
-    return h("li", { class: "quiz-q", "data-quiz": drug.id }, h("p", {}, h("strong", {}, `${i + 1}. `), `Which group is ${drug.name} in?`), h("div", { class: "quiz-opts" }, ...buttons), out);
+    items.push(h("li", { class: "quiz-q", "data-quiz": drug.id, hidden: i > 0 }, h("p", { class: "quiz-ask" }, `Which group is ${drug.name} in?`), h("div", { class: "quiz-opts" }, ...buttons), out));
   });
+  next.addEventListener("click", () => {
+    if (at < qs.length - 1) { show(at + 1); return; }
+    for (const el of items) el.hidden = true;
+    next.hidden = true; progress.textContent = "Finished";
+    (bar.firstElementChild as HTMLElement).style.setProperty("width", "100%");
+    score.classList.add("quiz-final");
+  });
+  show(0);
   return h("main", { id: "main", class: "drugs quiz-page" },
     h("h1", {}, "Antibiotics"),
     abxSegmented(ctx, "quiz"),
     h("h2", {}, only ? "Drug question" : "Daily drug quiz"),
     h("p", { class: "lede" }, only ? "One question from your review list." : "Five drugs, new at midnight. Name each one's group. Answers go into Study so missed ones come back."),
+    progress, bar,
     h("ol", { class: "quiz", id: "quiz" }, ...items), score,
+    h("div", { class: "quiz-dock" }, next),
     only ? h("p", {}, h("a", { href: "#/study" }, "Back to Study")) : h("p", {}, h("a", { href: "#/drugs" }, "Browse all drugs")),
     h("p", { class: "disclaimer" }, DISCLAIMER));
 }
