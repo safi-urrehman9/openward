@@ -42,7 +42,7 @@ export function calcsPage({ h, prefs }: Ctx): HTMLElement {
   };
   chips.append(chipFor("", "All"), ...Object.entries(CATEGORY_LABELS).filter(([k]) => CALCULATORS.some((c) => c.category === k)).map(([k, l]) => chipFor(k, l)));
 
-  const box = h("input", { type: "search", id: "search", placeholder: "Filter: phenytoin, eGFR, snake…", "aria-label": "Search calculators", autocomplete: "off",
+  const box = h("input", { type: "search", id: "search", placeholder: "Search: phenytoin, eGFR, snake…", "aria-label": "Search calculators", autocomplete: "off",
     oninput: (e) => { query = (e.target as HTMLInputElement).value; fill(); } });
   fill();
   return h("main", { id: "main", class: "tools calcs-page" },
