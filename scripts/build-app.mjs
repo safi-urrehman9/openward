@@ -17,14 +17,14 @@ execFileSync(process.execPath, [join(root, "node_modules", "typescript", "bin", 
 cpSync(join(root, "app", "static"), out, { recursive: true });
 
 // ---- icons: drawn here so the repo holds no binary files ----
-const CYAN = [92, 200, 236, 255], NAVY = [15, 28, 43, 255], CLEAR = [0, 0, 0, 0]; // the Monitor mark (0.8.0)
+const TEAL = [30, 107, 102, 255], PAPER = [250, 245, 234, 255], CLEAR = [0, 0, 0, 0]; // the Calm Study mark (1.0)
 function pixel(x, y, n, maskable) {
   const u = x / n, v = y / n;
-  const r = maskable ? 0 : 0.12, inset = maskable ? 0 : 0.02; // rounded square, or full bleed for maskable
+  const r = maskable ? 0 : 0.22, inset = maskable ? 0 : 0.02; // rounded square, or full bleed for maskable
   const cx = Math.min(Math.max(u, inset + r), 1 - inset - r), cy = Math.min(Math.max(v, inset + r), 1 - inset - r);
   if (u < inset || v < inset || u > 1 - inset || v > 1 - inset || (r && Math.hypot(u - cx, v - cy) > r)) return CLEAR;
   const plus = (Math.abs(u - 0.5) < 0.075 && Math.abs(v - 0.5) < 0.26) || (Math.abs(v - 0.5) < 0.075 && Math.abs(u - 0.5) < 0.26);
-  return plus ? NAVY : CYAN; // a plus: the ward's sign
+  return plus ? PAPER : TEAL; // a plus: the ward's sign
 }
 const crcTable = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
 const crc32 = (buf) => { let c = 0xffffffff; for (const b of buf) c = crcTable[(c ^ b) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
@@ -47,7 +47,7 @@ mkdirSync(join(out, "icons"), { recursive: true });
 writeFileSync(join(out, "icons", "icon-192.png"), png(192, false));
 writeFileSync(join(out, "icons", "icon-512.png"), png(512, true));
 writeFileSync(join(out, "icons", "icon.svg"),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="2" y="2" width="96" height="96" rx="12" fill="#5cc8ec"/><rect x="42.5" y="24" width="15" height="52" fill="#0f1c2b"/><rect x="24" y="42.5" width="52" height="15" fill="#0f1c2b"/></svg>\n`);
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="2" y="2" width="96" height="96" rx="22" fill="#1E6B66"/><rect x="42.5" y="24" width="15" height="52" fill="#FAF5EA"/><rect x="24" y="42.5" width="52" height="15" fill="#FAF5EA"/></svg>\n`);
 
 // ---- service worker ----
 const files = [];

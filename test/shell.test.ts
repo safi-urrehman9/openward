@@ -63,15 +63,20 @@ test("shell: the menu opens and closes, holds Study, the tour and About, and kee
   (menu.querySelector('a[href="#/study"]') as HTMLAnchorElement).click();
   assert.equal(menu.hidden, true, "following a link closes the menu");
 
-  const toggle = doc.getElementById("theme-toggle") as HTMLButtonElement;
-  assert.equal(doc.documentElement.getAttribute("data-theme"), null, "Monitor look by default");
-  toggle.click();
+  const opt = (look: string) => doc.querySelector<HTMLButtonElement>(`#menu .theme-opt[data-look="${look}"]`)!;
+  assert.equal(doc.documentElement.getAttribute("data-theme"), null, "Auto (device setting) by default");
+  assert.equal(opt("auto").getAttribute("aria-pressed"), "true");
+  opt("day").click();
   assert.equal(doc.documentElement.getAttribute("data-theme"), "day");
   assert.equal(store.get("ow.theme"), "day");
-  assert.equal(toggle.getAttribute("aria-pressed"), "true");
-  toggle.click();
+  assert.equal(opt("day").getAttribute("aria-pressed"), "true");
+  assert.equal(opt("auto").getAttribute("aria-pressed"), "false");
+  opt("night").click();
+  assert.equal(doc.documentElement.getAttribute("data-theme"), "night");
+  assert.equal(store.get("ow.theme"), "night");
+  opt("auto").click();
   assert.equal(doc.documentElement.getAttribute("data-theme"), null);
-  assert.equal(store.get("ow.theme"), "monitor");
+  assert.equal(store.get("ow.theme"), "auto");
 });
 
 test("home: greeting card, today's practice, quick calculators and the disclaimer", async () => {
@@ -173,13 +178,30 @@ test("calc page: a number being typed is flagged only once the field is left", a
   assert.match(doc.getElementById("calc-bar")!.textContent!, /22\.5 mg/);
 });
 
-test("design: 0.8.0 Monitor tokens are in the stylesheet, with a Daylight alternative", () => {
+test("design: 1.0 Calm Study tokens are in the stylesheet, with a Night alternative that follows the device", () => {
   const css = allCss();
-  assert.match(css, /--bg: #0f1c2b/);
-  assert.match(css, /--accent: #5cc8ec/);
-  assert.match(css, /\[data-theme="day"\]/);
+  assert.match(css, /--bg: #FAF5EA/);
+  assert.match(css, /--accent: #1E6B66/);
+  assert.match(css, /\[data-theme="night"\]/);
+  assert.match(css, /prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme\]\)/, "Night follows the device when the user has not chosen");
+  assert.match(css, /--font-head: Georgia/);
   assert.match(css, /\.tabs/);
   assert.match(css, /env\(safe-area-inset-bottom\)/);
+});
+
+test("design: every text/background pair in Day and Night meets WCAG AA", () => {
+  const css = allCss();
+  const lum = (hex: string) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const ratio = (a: string, b: string) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const block = (start: string) => { const i = css.indexOf(start); const j = css.indexOf("}", i); return css.slice(i, j); };
+  for (const [name, start] of [["day", ":root {"], ["night", ':root[data-theme="night"] {']] as const) {
+    const t = block(start);
+    const v = (k: string) => new RegExp(`--${k}: (#[0-9A-Fa-f]{6})`).exec(t)![1];
+    for (const [fg, bg, min] of [["fg", "bg", 4.5], ["fg", "surface", 4.5], ["muted", "bg", 4.5], ["muted", "surface", 4.5], ["muted", "chip", 4.5], ["accent", "bg", 4.5], ["accent", "surface", 4.5], ["accent", "accent-soft", 4.5],
+      ["accent-fg", "accent", 4.5], ["danger-line", "danger-bg", 4.5], ["caution-line", "caution-bg", 4.5], ["info-line", "info-bg", 4.5], ["emerg-fg", "emerg-bg", 4.5], ["stat", "surface", 4.5], ["c-abx", "surface", 4.5], ["c-fluids", "surface", 4.5], ["c-calcs", "surface", 4.5], ["c-review", "surface", 4.5],
+      ["ctl", "bg", 3], ["ctl", "surface", 3]] as const)
+      assert.ok(ratio(v(fg), v(bg)) >= min, `${name}: --${fg} on --${bg} is ${ratio(v(fg), v(bg)).toFixed(2)}`);
+  }
 });
 
 test("regimen card title drops the bracketed qualifier", async () => {

@@ -205,14 +205,26 @@ test("menu: Install appears only after the browser offers it, and runs the promp
   assert.ok(btns().every((b) => b.hidden), "not offered again after it was used");
 });
 
-test("menu: both theme buttons stay in step", async () => {
+test("menu: both Day/Night/Auto groups stay in step, and an old stored value migrates", async () => {
   const { doc, app } = setup();
   await app.render("#/");
-  const all = [...doc.querySelectorAll<HTMLElement>(".theme-btn")];
-  assert.equal(all.length, 2);
-  all[1].click();
-  assert.equal(doc.documentElement.getAttribute("data-theme"), "day");
-  assert.ok(all.every((b) => b.getAttribute("aria-pressed") === "true" && /on/.test(b.textContent!)));
+  for (const media of ["(prefers-color-scheme: light)", "(prefers-color-scheme: dark)"]) { const m = doc.createElement("meta"); m.name = "theme-color"; m.content = "#000000"; m.setAttribute("media", media); doc.head.append(m); }
+  const groups = [...doc.querySelectorAll<HTMLElement>(".theme-seg")];
+  assert.equal(groups.length, 2);
+  groups[1].querySelector<HTMLElement>('[data-look="night"]')!.click();
+  assert.equal(doc.documentElement.getAttribute("data-theme"), "night");
+  for (const g of groups) assert.deepEqual([...g.querySelectorAll(".theme-opt")].map((b) => b.getAttribute("aria-pressed")), ["false", "true", "false"]);
+  assert.deepEqual([...doc.querySelectorAll('meta[name="theme-color"]')].map((m) => m.getAttribute("content")), ["#14181A", "#14181A"]);
+  groups[0].querySelector<HTMLElement>('[data-look="auto"]')!.click();
+  assert.deepEqual([...doc.querySelectorAll('meta[name="theme-color"]')].map((m) => m.getAttribute("content")), ["#FAF5EA", "#14181A"]);
+});
+
+test("theme: a stored 'day' stays Day; the old 'monitor' value and unset both mean Auto", async () => {
+  for (const [stored, attr] of [["day", "day"], ["monitor", null], [undefined, null]] as const) {
+    const { doc, app } = setup(stored ? new Map([["ow.theme", stored]]) : new Map());
+    await app.render("#/");
+    assert.equal(doc.documentElement.getAttribute("data-theme"), attr, String(stored));
+  }
 });
 
 test("update toast: appears with a Reload button that asks for the new version, and can be dismissed", async () => {
