@@ -1,0 +1,74 @@
+/** Home: search, today card, practice cards, favourites and quick calculators. */
+import { CALCULATORS, DISCLAIMER, type CalculatorSpec } from "../../../src/calc.js";
+import { APP_NAME, SVG_NS, type Ctx } from "../dom.js";
+import { search } from "../model.js";
+import { calcLink } from "./calc-link.js";
+
+/** A decorative monitor trace for the greeting card: a fixed shape, not a reading of anything. */
+function traceSvg(doc: Document): SVGSVGElement {
+  const svg = doc.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 320 48"); svg.setAttribute("class", "trace"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("preserveAspectRatio", "none");
+  const beat = (x: number) => `${x},30 ${x + 14},30 ${x + 18},27 ${x + 22},30 ${x + 28},30 ${x + 31},34 ${x + 35},6 ${x + 39},40 ${x + 42},30 ${x + 52},30 ${x + 58},24 ${x + 64},30 ${x + 80},30`;
+  const line = doc.createElementNS(SVG_NS, "polyline");
+  line.setAttribute("points", [0, 80, 160, 240].map(beat).join(" "));
+  svg.append(line);
+  return svg;
+}
+
+export function homePage(ctx: Ctx): HTMLElement {
+  const { doc, env, h, study, prefs } = ctx;
+  const lnk = (c: CalculatorSpec) => calcLink(h, c);
+  const now = new Date(env.clock?.now() ?? Date.now());
+  const hour = now.getHours();
+  const greeting = hour < 5 ? "Good evening" : hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+  const dueCount = study.due().length;
+  const st = study.stats();
+  const byId = (ids: string[]) => ids.map((id) => CALCULATORS.find((c) => c.id === id)!).filter(Boolean);
+
+  const practice = h("ul", { class: "practice", id: "practice" });
+  let more: ((q: string) => HTMLElement[]) | null = null;
+  ctx.track(import("./home.js").then((m) => {
+    practice.replaceChildren(...m.practiceCards(ctx));
+    more = (q) => m.searchMore(ctx, q);
+    if (box.value.trim()) fill(box.value);
+  }));
+
+  const dashboard = (): HTMLElement[] => {
+    const favs = byId(prefs.favourites()), recent = byId(prefs.recent()).filter((c) => !prefs.isFavourite(c.id));
+    return [
+      h("section", { class: "today", "aria-label": "Today" },
+        h("p", { class: "greet" }, greeting),
+        h("p", { class: "date" }, now.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })),
+        traceSvg(doc),
+        h("dl", { class: "stats" },
+          h("div", {}, h("dt", {}, "day streak"), h("dd", { id: "stat-streak" }, String(st.streak))),
+          h("div", {}, h("dt", {}, "answered"), h("dd", { id: "stat-answers" }, String(st.answers))),
+          h("div", {}, h("dt", {}, "accuracy"), h("dd", { id: "stat-accuracy" }, st.accuracy === null ? "–" : `${st.accuracy}%`)),
+          h("div", {}, h("dt", {}, "due today"), h("dd", { id: "stat-due" }, String(dueCount))))),
+      h("div", { class: "section-head" }, h("h2", {}, "Today's practice"), h("span", { class: "hint" }, "New at midnight")),
+      practice,
+      ...(favs.length ? [h("h2", {}, "Favourites"), h("ul", { class: "calcs" }, ...favs.map(lnk))] : []),
+      ...(recent.length ? [h("h2", {}, favs.length ? "Recent" : "Continue"), h("ul", { class: "calcs" }, ...recent.slice(0, 4).map(lnk))] : []),
+      h("h2", {}, "Quick calculators"),
+      h("ul", { class: "chips" }, ...byId(["gcs", "nihss", "curb65", "cockcroft-gault", "qsofa", "news2"]).map((c) =>
+        h("li", {}, h("a", { href: `#/c/${c.id}`, class: "chip" }, c.name.replace(/ \(.*\)$/, "")))),
+        h("li", {}, h("a", { href: "#/calcs", class: "chip all" }, `All ${CALCULATORS.length}`))),
+      h("p", { class: "disclaimer" }, DISCLAIMER),
+    ];
+  };
+
+  const list = h("div", { id: "home-list" });
+  const fill = (q: string) => {
+    if (!q.trim()) { list.replaceChildren(...dashboard()); return; }
+    const found = search(q);
+    const others = more ? more(q) : [];
+    list.replaceChildren(
+      h("h2", {}, found.length || others.length ? `${found.length} calculator${found.length === 1 ? "" : "s"}` : "No matches"),
+      found.length ? h("ul", { class: "calcs" }, ...found.map(lnk)) : h("p", {}, "Try a drug, a score or an organ, for example phenytoin, eGFR or snake."),
+      ...others);
+  };
+  const box = h("input", { type: "search", id: "search", placeholder: "Search tools, drugs, antibiotics, cases", "aria-label": "Search everything", autocomplete: "off",
+    oninput: (e) => fill((e.target as HTMLInputElement).value) });
+  fill("");
+  return h("main", { id: "main", class: "home" }, h("h1", { class: "visually-hidden" }, `${APP_NAME} home`), box, h("p", { class: "keyhint" }, "Press / to search"), list);
+}
