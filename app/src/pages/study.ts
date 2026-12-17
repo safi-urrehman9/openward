@@ -75,9 +75,26 @@ export function studyPage({ h, env, study }: Ctx): HTMLElement {
     study.reset(); armed = false; clear.textContent = "Clear study data"; status.textContent = "Study data cleared on this device.";
   });
 
+  const st = study.stats();
+  const first = [...groups.values()][0];
+  const summary = h("section", { class: "study-summary", "aria-label": "Summary" },
+    h("dl", { class: "stats" },
+      h("div", {}, h("dt", {}, "due today"), h("dd", { id: "study-due-count" }, String(due.length))),
+      h("div", {}, h("dt", {}, "day streak"), h("dd", { id: "study-streak" }, String(st.streak))),
+      h("div", {}, h("dt", {}, "answered"), h("dd", {}, String(st.answers))),
+      h("div", {}, h("dt", {}, "accuracy"), h("dd", {}, st.accuracy === null ? "\u2013" : `${st.accuracy}%`))),
+    first
+      ? h("a", { href: first.item.href, class: "btn-primary", id: "study-start" }, `Start review (${due.length})`)
+      : h("p", { class: "hint", id: "study-start-none" }, Object.keys(data.cards).length ? "Review is done for today." : "Review starts after your first answer."),
+    h("ul", { class: "area-progress", id: "study-areas" }, ...([["Neurology cases", caseIds], ["ECG strips", ecgIds], ["Drug quiz", drugIds]] as Array<[string, string[]]>).map(([label, ids]) => {
+      const p = progress(data.cards, ids);
+      return h("li", {}, h("span", { class: "label" }, label), h("progress", { max: String(p.total || 1), value: String(p.tried), "aria-label": `${label}: ${p.tried} of ${p.total} tried` }), h("span", { class: "count" }, `${p.tried} of ${p.total}`));
+    })));
+
   return h("main", { id: "main" },
     h("h1", {}, "Study"),
     h("p", { class: "lede" }, "Review what you got wrong, keep track of what you have learned, and bookmark cases and strips. Everything stays on this device."),
+    summary,
     h("h2", {}, groups.size ? `Due for review today (${due.length})` : "Due for review today"),
     dueList,
     nextUp ? h("p", { class: "hint", id: "study-next" }, `Next item comes back ${whenText(study.daysUntil(nextUp[1]))}.`) : null,

@@ -169,3 +169,29 @@ export function progress(cards: Record<string, Card>, ids: readonly string[]): {
 export function whenText(days: number): string {
   return days <= 0 ? "today" : days === 1 ? "tomorrow" : `in ${days} days`;
 }
+
+/** Key for the last opened page. Holds a route path only, never anything typed into a calculator. */
+export const LAST_KEY = "ow.last";
+const LAST_RE = /^#\/(c\/[a-z0-9-]{1,40}|cases\/[a-z0-9-]{1,40}|ecg\/[a-z0-9-]{1,40}|drugs\/[a-z0-9-]{1,40}|drugs|abx|ecg|cases|calcs|fluids|study)$/;
+
+/** The part of a route that is safe to keep: the path without its query (a calculator's inputs live there). */
+export function lastPath(hash: string): string | null {
+  const path = hash.split("?")[0];
+  return LAST_RE.test(path) ? path : null;
+}
+export function recordLast(store: Pick<Storage, "getItem" | "setItem"> | null, hash: string): void {
+  const p = lastPath(hash);
+  if (!p) return;
+  try { store?.setItem(LAST_KEY, p); } catch { /* optional */ }
+}
+export function readLast(store: Pick<Storage, "getItem"> | null): string | null {
+  try { const v = store?.getItem(LAST_KEY) ?? null; return v && lastPath(v) === v ? v : null; } catch { return null; }
+}
+
+/** Monday to Sunday of the week holding `today` (local day numbers), and whether each day had an answer. */
+export function weekStrip(days: readonly number[] | undefined, today: number): Array<{ day: number; label: string; name: string; active: boolean; today: boolean }> {
+  const set = new Set(days ?? []);
+  const monday = today - ((today + 3) % 7); // day 0 (1 Jan 1970) was a Thursday
+  const names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  return names.map((name, i) => ({ day: monday + i, label: name.slice(0, 3), name, active: set.has(monday + i), today: monday + i === today }));
+}

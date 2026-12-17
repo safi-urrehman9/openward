@@ -3,6 +3,7 @@ import { CALCULATORS, DISCLAIMER, type CalculatorSpec } from "../../../src/calc.
 import { APP_NAME, SVG_NS, type Ctx } from "../dom.js";
 import { search } from "../model.js";
 import { calcLink } from "./calc-link.js";
+import { weekStrip } from "../study.js";
 
 /** A decorative monitor trace for the greeting card: a fixed shape, not a reading of anything. */
 function traceSvg(doc: Document): SVGSVGElement {
@@ -25,18 +26,34 @@ export function homePage(ctx: Ctx): HTMLElement {
   const st = study.stats();
   const byId = (ids: string[]) => ids.map((id) => CALCULATORS.find((c) => c.id === id)!).filter(Boolean);
 
-  const practice = h("ul", { class: "practice", id: "practice" });
+  const practice = h("ul", { class: "practice", id: "practice", "data-tour": "practice" });
+  const resume = h("div", { id: "continue" });
+  const progressBox = h("section", { class: "learn-progress", id: "learn-progress", "aria-labelledby": "learn-progress-h" });
   let more: ((q: string) => HTMLElement[]) | null = null;
   ctx.track(import("./home.js").then((m) => {
     practice.replaceChildren(...m.practiceCards(ctx));
+    resume.replaceChildren(...m.continueCard(ctx));
+    progressBox.replaceChildren(...m.progressRows(ctx));
     more = (q) => m.searchMore(ctx, q);
     if (box.value.trim()) fill(box.value);
   }));
 
+  const weekSection = (): HTMLElement => {
+    const week = weekStrip(study.load().days, study.today());
+    const n = week.filter((d) => d.active).length;
+    return h("section", { class: "week", "aria-labelledby": "week-h" },
+      h("div", { class: "section-head" }, h("h2", { id: "week-h" }, "This week"), h("span", { class: "hint", id: "week-count" }, n ? `${n} day${n === 1 ? "" : "s"} with answers` : "No answers yet")),
+      h("ol", { class: "week-strip" }, ...week.map((d) =>
+        h("li", { class: d.active ? "on" : "", "data-day": d.label, ...(d.today ? { "aria-current": "date" } : {}) },
+          h("span", { class: "dow", "aria-hidden": "true" }, d.label[0]),
+          h("span", { class: "tick", "aria-hidden": "true" }, d.active ? "\u2713" : ""),
+          h("span", { class: "visually-hidden" }, `${d.name}${d.today ? ", today" : ""}: ${d.active ? "answered questions" : "no answers"}`)))));
+  };
+
   const dashboard = (): HTMLElement[] => {
     const favs = byId(prefs.favourites()), recent = byId(prefs.recent()).filter((c) => !prefs.isFavourite(c.id));
     return [
-      h("section", { class: "today", "aria-label": "Today" },
+      h("section", { class: "today", "aria-label": "Today", "data-tour": "today" },
         h("p", { class: "greet" }, greeting),
         h("p", { class: "date" }, now.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })),
         traceSvg(doc),
@@ -45,10 +62,13 @@ export function homePage(ctx: Ctx): HTMLElement {
           h("div", {}, h("dt", {}, "answered"), h("dd", { id: "stat-answers" }, String(st.answers))),
           h("div", {}, h("dt", {}, "accuracy"), h("dd", { id: "stat-accuracy" }, st.accuracy === null ? "–" : `${st.accuracy}%`)),
           h("div", {}, h("dt", {}, "due today"), h("dd", { id: "stat-due" }, String(dueCount))))),
+      resume,
       h("div", { class: "section-head" }, h("h2", {}, "Today's practice"), h("span", { class: "hint" }, "New at midnight")),
       practice,
+      progressBox,
+      weekSection(),
       ...(favs.length ? [h("h2", {}, "Favourites"), h("ul", { class: "calcs" }, ...favs.map(lnk))] : []),
-      ...(recent.length ? [h("h2", {}, favs.length ? "Recent" : "Continue"), h("ul", { class: "calcs" }, ...recent.slice(0, 4).map(lnk))] : []),
+      ...(recent.length ? [h("h2", {}, "Recent"), h("ul", { class: "calcs" }, ...recent.slice(0, 4).map(lnk))] : []),
       h("h2", {}, "Quick calculators"),
       h("ul", { class: "chips" }, ...byId(["gcs", "nihss", "curb65", "cockcroft-gault", "qsofa", "news2"]).map((c) =>
         h("li", {}, h("a", { href: `#/c/${c.id}`, class: "chip" }, c.name.replace(/ \(.*\)$/, "")))),
@@ -67,7 +87,7 @@ export function homePage(ctx: Ctx): HTMLElement {
       found.length ? h("ul", { class: "calcs" }, ...found.map(lnk)) : h("p", {}, "Try a drug, a score or an organ, for example phenytoin, eGFR or snake."),
       ...others);
   };
-  const box = h("input", { type: "search", id: "search", placeholder: "Search tools, drugs, antibiotics, cases", "aria-label": "Search everything", autocomplete: "off",
+  const box = h("input", { type: "search", id: "search", "data-tour": "search", placeholder: "Search tools, drugs, antibiotics, cases", "aria-label": "Search everything", autocomplete: "off",
     oninput: (e) => fill((e.target as HTMLInputElement).value) });
   fill("");
   return h("main", { id: "main", class: "home" }, h("h1", { class: "visually-hidden" }, `${APP_NAME} home`), box, h("p", { class: "keyhint" }, "Press / to search"), list);

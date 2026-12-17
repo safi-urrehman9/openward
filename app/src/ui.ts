@@ -6,7 +6,7 @@
  */
 import { CALCULATORS } from "../../src/calc.js";
 import { APP_NAME, type Env, type H, type Ctx } from "./dom.js";
-import { Study } from "./study.js";
+import { Study, recordLast } from "./study.js";
 import { Prefs, decodeRoute } from "./model.js";
 import { createShell, makeIcon } from "./shell.js";
 import { homePage } from "./pages/home-page.js";
@@ -62,6 +62,7 @@ export function mount(root: HTMLElement, env: Env) {
    *  the promise resolves once the screen, and anything it loads, is in place. */
   async function render(hash: string): Promise<void> {
     const route = decodeRoute(hash);
+    recordLast(env.storage, hash);
     const mine = ++renderCount;
     pending = [];
     const TITLES: Record<string, string> = { home: "", calcs: "Calculators", fluids: "Fluids", about: "About", abx: "Antibiotic guide", ecg: "ECG simulator", cases: "Neurology cases", study: "Study", world: "Tour", drugs: "Drugs" };
