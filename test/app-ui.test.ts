@@ -82,13 +82,14 @@ test("UI: a calculation writes its share link into the address, and the link rep
   assert.equal(again.doc.querySelector('[data-output="doseMg"] [data-value]')!.textContent, "22.5");
 });
 
-test("UI: danger warnings sit above the numbers, are announced, and cannot be collapsed", async () => {
+test("UI: danger warnings sit directly under the numbers, are announced, and cannot be collapsed", async () => {
   const { doc, app } = setup();
   await app.render("#/c/tenecteplase-stroke?weightKg=70");
   const result = doc.getElementById("result")!;
   const danger = result.querySelector(".warn.danger")!;
   assert.equal(danger.getAttribute("role"), "alert");
-  assert.ok(danger.compareDocumentPosition(result.querySelector(".outputs")!) & doc.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING);
+  assert.ok(result.querySelector(".outputs")!.compareDocumentPosition(danger) & doc.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING);
+  assert.equal(result.querySelector(".outputs")!.nextElementSibling, danger, "nothing sits between the answer and its first warning");
   assert.equal(danger.closest("details"), null);
   assert.match(danger.textContent!, /^Danger: /, "severity is in words, not colour only");
 });

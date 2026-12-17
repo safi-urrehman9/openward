@@ -105,3 +105,36 @@ button.star:hover { color: var(--accent); }
 
 /* The live result bar sits above the tabs on a phone: keep a focused answer clear of it too. */
 html:has(.calc-page) { scroll-padding-bottom: calc(var(--tabs-h) + 5.5rem + env(safe-area-inset-bottom)); }
+
+/* ---- Emergency use: the answer is the biggest thing on screen ---- */
+.val { font-size: 1.8rem; line-height: 1.15; }
+.out:first-child .val { font-size: 2.2rem; }
+.out dd { font-weight: 700; }
+.unit { font-size: 1.05rem; font-weight: 650; color: var(--fg); }
+.badge { font-size: .95rem; }
+.uncapped { font-size: .95rem; }
+.out .badge { display: block; margin: .3rem 0 0 auto; width: fit-content; }
+.calc-page.urgent .out:first-child .val { font-size: 2.8rem; }
+.calc-page.urgent .calc-bar { min-height: 64px; }
+.calc-page.urgent label.row { min-height: 56px; }
+.calc-page.urgent input[type="text"] { min-height: 56px; font-size: 1.3rem; }
+.calc-page.urgent .calc-bar .bar-btn { min-height: 48px; }
+.calc-page.urgent .warn { font-size: 1.05rem; }
+
+/* ---- Patient strip: weight and age for this session only ---- */
+.patient { margin: 1rem 0 0; padding: .7rem .9rem .8rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--r-box); background: var(--surface); }
+.patient h2 { margin: 0 0 .5rem; font-size: 1rem; }
+.p-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; align-items: end; }
+.p-field label { display: block; font-weight: 700; margin-bottom: .3rem; }
+.patient input[type="text"] { min-height: 56px; font-size: 1.3rem; }
+.p-clear { grid-column: 1 / -1; min-height: 56px; }
+.patient .hint { display: block; margin: .5rem 0 0; font-size: .84rem; color: var(--muted); font-weight: 400; }
+.patient h2 .hint { display: inline; margin: 0; }
+@media (min-width: 640px) { .p-fields { grid-template-columns: 1fr 1fr auto; } .p-clear { grid-column: auto; } }
+.p-field .hint { display: inline; margin: 0; }
+.calc-bar .bar-text { display: flex; flex-direction: column; }
+.calc-bar .bar-label { font-size: .85rem; font-weight: 600; opacity: .85; }
+.calc-bar .bar-val { font-size: 1.8rem; line-height: 1.1; font-weight: 750; }
+.calc-bar .bar-note { font-size: .9rem; font-weight: 700; }
+.calc-page.urgent .calc-bar .bar-text { font-size: inherit; }
+.calc-page.urgent .calc-bar .bar-val { font-size: 2.2rem; }
