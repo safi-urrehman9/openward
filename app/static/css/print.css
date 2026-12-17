@@ -1,0 +1,15 @@
+/* Printing a result: plain black on white, no navigation, no 3D */
+@media print {
+  .top, .tabs, .calc-bar, .menu, .w-canvas, .w-rail, .motion, .actions, button, .keyhint, .crumb { display: none !important; }
+  #app[data-view="world"], body, html { background: #fff !important; color: #000 !important; }
+  main, main.calc-page, main.home { max-width: none; padding: 0; }
+  main.calc-page .calc-body { display: block; }
+  main.calc-page #out { position: static; max-height: none; overflow: visible; }
+  .result, details, .explainer, .calc-link, label.row { background: #fff !important; color: #000 !important; }
+  .val { color: #000 !important; }
+  .world .chap { min-height: auto !important; padding: 1rem 0 !important; background: none !important; }
+  .world .panel { position: static !important; background: none !important; border: 0 !important; }
+  .world .display, .world .lead, .world details p, .world summary, .world .w-example-val { color: #000 !important; }
+  a { color: #000; }
+  details { break-inside: avoid; }
+}

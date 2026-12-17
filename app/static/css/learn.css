@@ -1,0 +1,28 @@
+/* ---- ECG simulator: monitor-green trace on a dark grid (Daylight: pink paper, black trace) ---- */
+.ecg-scroll { overflow-x: auto; margin: .8rem 0; border: 1px solid var(--line); border-radius: var(--r-box); background: var(--ecg-bg); }
+.ecg-paper { display: block; width: 100%; min-width: 760px; height: auto; }
+.ecg-bg { fill: var(--ecg-bg); }
+.grid-minor { stroke: var(--ecg-minor); stroke-width: .1; fill: none; }
+.grid-major { stroke: var(--ecg-major); stroke-width: .25; fill: none; }
+.ecg-trace { stroke: var(--ecg-trace); stroke-width: .35; fill: none; stroke-linejoin: round; }
+.ecg-label { font-size: 3.5px; font-family: var(--font-text); fill: var(--ecg-ink); }
+.ecg-text { white-space: pre-wrap; font-size: .85rem; }
+.ecg-measures { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; }
+.ecg-measures dt { color: var(--muted); }
+.ecg-measures dd { margin: 0; font-weight: 650; }
+.ecg-form { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); align-items: end; }
+.ecg-cases { columns: 2; }
+.ecg-cases a, .case-list a { color: var(--fg); }
+
+/* ---- Neurology cases ---- */
+.case-list { list-style: none; padding: 0; }
+.case-stem { padding: .8rem .95rem; border: 1px solid var(--line); border-left: 4px solid var(--c-cases); border-radius: var(--r-box); background: var(--surface); }
+.case-stem p { margin: 0 0 0.6em; }
+.case-stem p:last-child { margin: 0; }
+.case-steps { padding-left: 1.4em; }
+.case-step { margin: 0 0 1.2em; }
+.case-step label { display: block; font-weight: 650; margin-bottom: 0.3em; }
+.case-step select { max-width: 100%; }
+.case-feedback q { font-style: italic; }
+.ok { color: var(--ok); font-weight: 650; }
+.muted { color: var(--muted); }

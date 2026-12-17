@@ -10,6 +10,7 @@ import { decodeRoute, CONNECTOR_URL } from "../app/src/model.js";
 import { use3D, FIGURES, FEATURED, FLUIDS, CHIP_RHYTHMS, MOTION_KEY, HERO_EXAMPLE, type Device } from "../app/src/pages/world.js";
 import { calculate } from "../src/calc.js";
 import { readFileSync } from "node:fs";
+import { allCss } from "./css-all.js";
 import { STATIONS, STRIDE, ECG_POINTS, COLORS, buildWorld, cameraAt, heartParts, progressAt, resampleTrace, rng } from "../app/src/world/scene.js";
 import { CALCULATORS, ANTIBIOTIC_GUIDE, ECG_CASES, NEURO_CASES, RHYTHMS, DISCLAIMER } from "../src/index.js";
 
@@ -180,7 +181,7 @@ test("world: the first-screen example is a real engine result matching the label
 });
 
 test("design: none of the template tells listed in DESIGN.md are in the stylesheet or landing page", () => {
-  const css = readFileSync(new URL("../../app/static/styles.css", import.meta.url), "utf8");
+  const css = allCss();
   for (const bad of ["backdrop-filter", "gradient(", "999px", "text-shadow", ".eyebrow", ".tile", ".rise"]) assert.ok(!css.includes(bad), `styles.css contains ${bad}`);
   const page = readFileSync(new URL("../../app/src/pages/world.ts", import.meta.url), "utf8");
   assert.ok(!page.includes("eyebrow"), "no eyebrow labels above headings");

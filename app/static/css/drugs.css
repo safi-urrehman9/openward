@@ -1,0 +1,49 @@
+/* ---- Antibiotic guide ---- */
+.abx-row { margin: 0 0 .5rem; padding: .7rem .9rem; border: 1px solid var(--line); border-left: 4px solid var(--c-abx); border-radius: var(--r-box); background: var(--surface); }
+.abx-row summary { cursor: pointer; }
+.abx-row summary .name { font-weight: 650; }
+.abx-row summary .sub { color: var(--muted); font-size: .88rem; }
+.abx-row h3 { font-size: .95rem; margin: .7rem 0 .2rem; color: var(--c-abx); }
+.abx-row .drug { font-family: var(--font-mono); font-size: .9rem; }
+h3.chapter { margin-top: 1.4rem; color: var(--c-abx); font-size: .98rem; }
+
+/* ---- 0.9.0: drug pages, compare, drug quiz, Antibiotics tiles ---- */
+ul.abx-tiles { list-style: none; margin: .8rem 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+ul.abx-tiles .practice-card { min-height: 6rem; }
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap; }
+.title-row h1 { margin: 0; }
+ul.chips li.chip { font-weight: 500; }
+.drug-summary dl { display: grid; gap: .5rem; margin: .8rem 0; padding: .8rem .9rem; border: 1px solid var(--line); border-top: 3px solid var(--c-abx); border-radius: var(--r-box); background: var(--surface); }
+.drug-summary dt { font-size: .8rem; font-weight: 700; color: var(--c-abx); }
+.drug-summary dd { margin: 0; }
+.table-wrap { overflow-x: auto; }
+.dose-table th[scope="row"] { font-weight: 600; text-align: left; vertical-align: top; }
+.dose-table td { vertical-align: top; }
+.dose-table tr.held { background: var(--caution-bg); }
+.dose-table tr.held th[scope="row"] { border-left: 4px solid var(--caution-line); }
+.fact-sources { margin: .3rem 0 0; padding-left: 1.1rem; }
+.fact-sources .who { font-weight: 600; }
+.badge { display: inline-block; padding: .1rem .45rem; border-radius: var(--r-ctl); font-size: .78rem; font-weight: 700; }
+.badge.agree { background: var(--info-bg); color: var(--fg); border: 1px solid var(--info-line); }
+.badge.held { background: var(--caution-bg); color: var(--fg); border: 1px solid var(--caution-line); }
+details.drug-sec { padding: .2rem .9rem; margin: .5rem 0; }
+details.drug-sec > summary { cursor: pointer; font-weight: 650; min-height: 40px; display: flex; align-items: center; }
+ul.sources li { margin-bottom: .35rem; }
+.compare-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .5rem; margin: .8rem 0; }
+.compare-pick select { min-height: 44px; }
+table.compare th[scope="row"] { text-align: left; vertical-align: top; width: 9rem; }
+table.compare td { vertical-align: top; }
+table.compare ul { margin: 0; padding-left: 1rem; }
+ol.quiz { padding-left: 0; list-style: none; }
+.quiz-q { border-top: 1px solid var(--line); padding: .7rem 0; }
+.quiz-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .45rem; }
+.quiz-opt { min-height: 44px; text-align: left; }
+.quiz-opt.right { border-color: var(--c-ecg); box-shadow: inset 0 0 0 1px var(--c-ecg); }
+.quiz-opt.wrong { border-color: var(--danger-line); box-shadow: inset 0 0 0 1px var(--danger-line); }
+@media (max-width: 600px) {
+  .dose-table thead { display: none; }
+  .dose-table tr { display: grid; grid-template-columns: 1fr auto; gap: .2rem .6rem; padding: .55rem .5rem; border-bottom: 1px solid var(--line); }
+  .dose-table th[scope="row"], .dose-table td { border: 0; padding: 0; }
+  .dose-table td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .dose-table td:nth-child(3) { grid-column: 2; grid-row: 1; text-align: right; }
+}

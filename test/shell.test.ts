@@ -5,6 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { allCss } from "./css-all.js";
 import { JSDOM } from "jsdom";
 import { mount, optionPoints } from "../app/src/ui.js";
 import { decodeRoute } from "../app/src/model.js";
@@ -173,7 +174,7 @@ test("calc page: a number being typed is flagged only once the field is left", a
 });
 
 test("design: 0.8.0 Monitor tokens are in the stylesheet, with a Daylight alternative", () => {
-  const css = readFileSync(new URL("../../app/static/styles.css", import.meta.url), "utf8");
+  const css = allCss();
   assert.match(css, /--bg: #0f1c2b/);
   assert.match(css, /--accent: #5cc8ec/);
   assert.match(css, /\[data-theme="day"\]/);
@@ -185,4 +186,13 @@ test("regimen card title drops the bracketed qualifier", async () => {
   const { shortCondition } = await import("../app/src/pages/home.js");
   assert.equal(shortCondition("Primary lung abscess* (In patients with previously healthy lungs)"), "Primary lung abscess");
   assert.equal(shortCondition("Cellulitis"), "Cellulitis");
+});
+
+test("design: index.html links styles.css then every css/ file, and each one exists", async () => {
+  const { linkedCss } = await import("./css-all.js");
+  const { readdirSync } = await import("node:fs");
+  const links = linkedCss();
+  assert.equal(links[0], "styles.css");
+  const files = readdirSync(new URL("../../app/static/css/", import.meta.url)).filter((f) => f.endsWith(".css")).map((f) => `css/${f}`).sort();
+  assert.deepEqual([...links.slice(1)].sort(), files);
 });
