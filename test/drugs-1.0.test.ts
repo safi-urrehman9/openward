@@ -89,9 +89,9 @@ test("drug page: sticky header, section strip, each section present, status in w
   await app.render(`#/drugs/${d.id}`);
   const head = doc.querySelector("header.drug-head")!;
   assert.equal(head.querySelector("h1")!.textContent, d.name);
-  assert.ok(head.querySelector("#bookmark"));
+  assert.ok(doc.querySelector("main #bookmark"));
   assert.match(head.querySelector("#drug-status")!.textContent!, /Unreviewed|Signed off/);
-  assert.ok(head.textContent!.includes(d.class));
+  assert.ok(doc.querySelector(".head-meta")!.textContent!.includes(d.class));
   const strip = [...head.querySelectorAll(".sec-strip a")];
   assert.deepEqual(strip.map((a) => a.textContent), ["Dose check", "Kidney and liver", "Safety", "Sources", "Practice"]);
   for (const a of strip) assert.ok(doc.getElementById(`sec-${a.getAttribute("data-sec")}`), a.textContent!);
