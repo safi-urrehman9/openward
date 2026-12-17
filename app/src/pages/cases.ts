@@ -51,37 +51,73 @@ export function casesPage({ h, study }: Ctx, id?: string): HTMLElement {
       h("p", { class: "disclaimer" }, DISCLAIMER));
   }
 
-  function stepBlock(c: NeuroCase, s: CaseStep, i: number, onAnswer: (i: number, correct: boolean | null) => void): HTMLElement {
+  function stepBlock(c: NeuroCase, s: CaseStep, i: number, onAnswer: (i: number, correct: boolean | null) => void, goNext: () => void, isLast: boolean): HTMLElement {
     const a = stepAnswer(CALCULATORS, c, s);
     const fid = `step-${i}`;
-    const feedback = h("div", { class: "case-feedback", "aria-live": "polite", id: `${fid}-fb` });
+    const feedback = h("div", { class: "case-feedback", "aria-live": "polite", id: `${fid}-fb`, hidden: "" });
+    const opts = h("div", { class: "opts", role: "radiogroup", "aria-labelledby": `${fid}-q` });
     let control: HTMLElement;
     let read: () => string;
+    let lock: () => void = () => undefined;
+    let mark: (right: string, correct: boolean) => void = () => undefined;
     if (s.kind === "pick") {
-      const sel = h("select", { id: fid, name: fid }, h("option", { value: "" }, "Choose…"), ...a.options!.map((o) => h("option", { value: o }, o)));
-      control = sel; read = () => sel.value;
+      const rows = a.options!.map((o, k) => {
+        const inp = h("input", { type: "radio", name: fid, id: `${fid}-o${k}`, value: o });
+        const tag = h("span", { class: "opt-tag" });
+        return { o, inp, tag, row: h("label", { class: "opt", for: `${fid}-o${k}`, "data-option": o }, inp, h("span", { class: "opt-text" }, o), tag) };
+      });
+      opts.append(...rows.map((r) => r.row));
+      control = opts;
+      read = () => rows.find((r) => (r.inp as HTMLInputElement).checked)?.o ?? "";
+      lock = () => rows.forEach((r) => ((r.inp as HTMLInputElement).disabled = true));
+      mark = (right, correct) => {
+        const chosen = read();
+        for (const r of rows) {
+          if (r.o === right) { r.row.setAttribute("data-state", "right"); r.tag.textContent = chosen === r.o ? "Your answer, correct" : "Correct answer"; }
+          else if (r.o === chosen && !correct) { r.row.setAttribute("data-state", "wrong"); r.tag.textContent = "Your answer"; }
+        }
+        // The explanation goes directly under the answer the learner chose (or under the right one if they left it blank).
+        const under = rows.find((r) => r.o === (chosen || right))!.row;
+        under.after(feedback);
+      };
     } else if (s.kind === "number") {
       const unit = s.unit ?? a.result.outputs[s.output]?.unit;
-      const inp = h("input", { id: fid, name: fid, inputmode: "decimal", autocomplete: "off" });
+      const inp = h("input", { id: fid, name: fid, type: "text", inputmode: "decimal", enterkeyhint: "done", autocomplete: "off", class: "num-in", "aria-describedby": `${fid}-fb` });
       control = h("span", { class: "with-unit" }, inp, unit ? h("span", { class: "unit" }, ` ${unit}`) : "");
       read = () => inp.value;
+      lock = () => ((inp as HTMLInputElement).readOnly = true);
     } else {
       control = h("span", {}); read = () => "";
     }
-    const btn = h("button", { type: "button", "data-step": String(i) }, s.kind === "reveal" ? "Show answer" : "Check");
-    btn.addEventListener("click", () => {
+    const btn = h("button", { type: "button", class: "primary big", "data-step": String(i) }, s.kind === "reveal" ? "Show answer" : "Check answer");
+    const nextBtn = h("button", { type: "button", class: "primary big", "data-next": String(i), hidden: "" }, "Next question");
+    nextBtn.addEventListener("click", goNext);
+    const check = () => {
+      if (!btn.isConnected || btn.hidden) return;
       const r = checkStep(CALCULATORS, c, s, read());
       onAnswer(i, s.kind === "reveal" ? null : r.correct);
       const card = s.kind === "reveal" ? null : study.record(`case:${c.id}:${i}`, r.correct);
       const unit = s.kind === "number" ? (s.unit ?? a.result.outputs[s.output]?.unit ?? "") : "";
       const expected = `${r.expected}${unit ? " " + unit : ""}`;
+      feedback.hidden = false;
+      feedback.setAttribute("data-correct", s.kind === "reveal" ? "reveal" : String(r.correct));
       feedback.replaceChildren(
         s.kind === "reveal" ? h("p", { class: "ok" }, expected)
           : r.correct ? h("p", { class: "ok" }, `Correct: ${expected}.`) : h("p", { class: "warn caution" }, read().trim() === "" ? `Answer: ${expected}.` : `Not quite. The answer is ${expected}.`),
-        ...(a.evidence ? [h("p", {}, "Why: the case says ", h("q", {}, a.evidence))] : []),
+        ...(a.evidence ? [h("p", { class: "why" }, h("strong", {}, "Why: "), "the case says ", h("q", {}, a.evidence))] : []),
         ...(card ? [h("p", { class: "hint", "data-next-review": "" }, `Saved on this device. Next review ${whenText(study.daysUntil(card))}.`)] : []));
-    });
-    return h("li", { class: "case-step" }, h("label", { for: fid }, s.question), " ", control, " ", btn, feedback);
+      lock(); mark(r.expected === undefined ? "" : String(r.expected), s.kind === "reveal" ? true : r.correct);
+      btn.hidden = true;
+      if (isLast) nextBtn.hidden = true; else { nextBtn.hidden = false; nextBtn.focus(); }
+      if (!isLast) feedback.scrollIntoView?.({ block: "nearest" });
+    };
+    btn.addEventListener("click", check);
+    if (s.kind === "number") control.querySelector("input")!.addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter") { e.preventDefault(); check(); } });
+    const q = h("h2", { class: "q", id: `${fid}-q`, tabindex: "-1" }, s.question);
+    const bar = h("div", { class: "case-bar" }, btn, nextBtn);
+    const kids = [q, s.kind === "number" ? h("label", { class: "visually-hidden", for: fid }, s.question) : null, control];
+    // For pick questions the feedback card is moved under the chosen row when answered; otherwise it sits under the input.
+    return h("li", { class: "case-step", id: `case-q${i}`, hidden: i === 0 ? undefined : "" }, ...kids, feedback, bar);
   }
 
   function markButton(mid: string): HTMLElement {
@@ -106,7 +142,19 @@ export function casesPage({ h, study }: Ctx, id?: string): HTMLElement {
     const total = c.steps.length;
     const scored = c.steps.filter((x) => x.kind !== "reveal").length;
     const answered = new Map<number, boolean | null>();
+    let current = 0;
     const progressEl = h("p", { class: "case-progress", id: "case-progress", role: "status" }, `Question 1 of ${total}. Answered 0.`);
+    const progressBar = h("progress", { class: "case-meter", max: String(total), value: "0", "aria-hidden": "true" });
+    const stem = h("details", { class: "case-stem", open: "" }, h("summary", {}, "The patient"), ...c.stem.map((p) => h("p", {}, p)));
+    const steps: HTMLElement[] = [];
+    const goNext = () => {
+      if (current >= total - 1) return;
+      steps[current].hidden = true; current++; steps[current].hidden = false;
+      (stem as HTMLDetailsElement).open = false;
+      progressEl.textContent = `Question ${current + 1} of ${total}. Answered ${answered.size}.`;
+      const q = steps[current].querySelector<HTMLElement>(".q");
+      q?.focus({ preventScroll: true }); steps[current].scrollIntoView?.({ block: "start" });
+    };
     const resultEl = h("div", { class: "case-result", id: "case-result", tabindex: "-1", hidden: "" });
     const idx = NEURO_CASES.indexOf(c);
     const nextCase = NEURO_CASES[idx + 1];
@@ -114,16 +162,20 @@ export function casesPage({ h, study }: Ctx, id?: string): HTMLElement {
       answered.set(i, correct);
       const n = answered.size;
       const nextOpen = c.steps.findIndex((_, k) => !answered.has(k));
-      progressEl.textContent = n === total ? `All ${total} questions answered.` : `Question ${nextOpen + 1} of ${total}. Answered ${n}.`;
+      void nextOpen;
+      (progressBar as HTMLProgressElement).value = n;
+      progressEl.textContent = n === total ? `All ${total} questions answered.` : `Question ${current + 1} of ${total}. Answered ${n}.`;
       if (n === total) {
         const right = [...answered.values()].filter((v) => v === true).length;
         resultEl.hidden = false;
         resultEl.replaceChildren(h("h2", {}, "Case finished"),
           h("p", { class: "ok" }, scored ? `${right} of ${scored} scored questions right.` : "No scored questions in this case."),
           h("p", {}, "The full working below shows why each answer is right."),
-          h("p", {}, nextCase ? h("a", { href: `#/cases/${nextCase.id}` }, `Next case: ${nextCase.title}`) : null, nextCase ? " · " : "", h("a", { href: "#/cases" }, "All cases")));
+          h("p", { class: "case-links" }, nextCase ? h("a", { href: `#/cases/${nextCase.id}` }, `Next case: ${nextCase.title}`) : null, nextCase ? " " : "", h("a", { href: "#/cases" }, "All cases")));
+        resultEl.scrollIntoView?.({ block: "nearest" });
       }
     };
+    c.steps.forEach((st, i) => steps.push(stepBlock(c, st, i, onAnswer, goNext, i === total - 1)));
     const confirmBox = h("div", { class: "leave-confirm", id: "leave-confirm", role: "alertdialog", "aria-labelledby": "leave-q", hidden: "" });
     const back = h("a", { href: "#/cases", id: "cases-back" }, "All cases");
     back.addEventListener("click", (e) => {
@@ -140,10 +192,9 @@ export function casesPage({ h, study }: Ctx, id?: string): HTMLElement {
       h("h1", {}, c.title),
       markButton(caseMarkId(c.id)),
       h("p", { class: "muted" }, "This patient is fictional."),
-      h("div", { class: "case-stem" }, ...c.stem.map((p) => h("p", {}, p))),
-      h("h2", {}, "Questions"),
-      progressEl,
-      h("ol", { class: "case-steps" }, ...c.steps.map((s, i) => stepBlock(c, s, i, onAnswer))),
+      stem,
+      progressEl, progressBar,
+      h("ol", { class: "case-steps" }, ...steps),
       resultEl,
       show, teach,
       h("h2", {}, "Sources"),

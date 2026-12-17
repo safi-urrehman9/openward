@@ -76,3 +76,7 @@ main.world { max-width: none; padding: 0; position: relative; }
 .world .w-mode { color: var(--muted); font-size: .9rem; }
 .world .chip, .world .w-rail button { min-height: 44px; }
 @media (prefers-reduced-motion: reduce) { .world * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+
+/* Phone touch targets for the tour */
+.pill { min-height: 48px; }
+.world .chip, .world .motion { min-height: 48px; }
