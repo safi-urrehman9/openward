@@ -29,3 +29,24 @@ ul.practice:empty { min-height: 9rem; border: 1px dashed var(--line); border-rad
 ul.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
 .chip { display: inline-flex; align-items: center; min-height: 40px; padding: .4rem .9rem; border-radius: 20px; background: var(--chip); border: 1px solid var(--line); color: var(--fg); text-decoration: none; font-size: .92rem; font-weight: 600; }
 .chip.all { color: var(--accent); }
+.continue-card { display: flex; flex-direction: column; gap: .15rem; padding: .85rem .95rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--r-box); background: var(--surface); color: var(--fg); text-decoration: none; }
+.continue-card .title { font-weight: 650; }
+.continue-card .sub { font-size: .86rem; color: var(--muted); }
+.learn-progress, .week { margin-top: 1rem; }
+.learn-progress:empty { display: none; }
+.hint-link { font-size: .85rem; }
+ul.progress-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+ul.progress-rows li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 4.5rem; align-items: center; gap: .75rem; padding: .6rem .85rem; border: 1px solid var(--line); border-radius: var(--r-box); background: var(--surface); }
+ul.progress-rows .count { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; }
+ul.progress-rows .label { font-weight: 650; }
+progress { width: 100%; height: 10px; appearance: none; -webkit-appearance: none; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); overflow: hidden; }
+progress::-webkit-progress-bar { background: var(--bg); }
+progress::-webkit-progress-value { background: var(--stat); }
+progress::-moz-progress-bar { background: var(--stat); }
+ol.week-strip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .35rem; }
+ol.week-strip li { display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .45rem 0; border: 1px solid var(--line); border-radius: var(--r-ctl); background: var(--surface); }
+ol.week-strip .dow { font-size: .78rem; color: var(--muted); font-weight: 650; }
+ol.week-strip .tick { min-height: 1.4rem; font-weight: 800; color: var(--accent-fg); }
+ol.week-strip li.on { background: var(--stat); border-color: var(--stat); }
+ol.week-strip li.on .dow { color: var(--accent-fg); }
+ol.week-strip li[aria-current="date"] { outline: 2px solid var(--accent); outline-offset: 1px; }

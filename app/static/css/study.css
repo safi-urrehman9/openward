@@ -1,0 +1,9 @@
+/* ---- Study page ---- */
+.study-summary { margin: 1rem 0 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+.study-summary .stats { margin: 0 0 .8rem; }
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem 1.2rem; border-radius: var(--r-ctl); background: var(--accent); color: var(--accent-fg); font-weight: 700; text-decoration: none; }
+.btn-primary:hover { background: var(--accent-hover); }
+ul.area-progress { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .5rem; }
+ul.area-progress li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 4.5rem; align-items: center; gap: .75rem; }
+ul.area-progress .count { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; }
+@media (max-width: 480px) { ul.area-progress li { grid-template-columns: 6.5rem minmax(0, 1fr) 3.8rem; gap: .5rem; } }
