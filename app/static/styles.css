@@ -22,8 +22,8 @@
 :root[data-theme="day"] {
   --bg: #f3f6f9; --surface: #ffffff; --card: #ffffff; --line: #dbe3ea; --fg: #14202b; --muted: #5a6977;
   --accent: #1b5e9e; --accent-hover: #164d82; --accent-soft: #e4eef8; --accent-fg: #ffffff; --chip: #eef3f8;
-  --stat: #0f8a4f; --trace: #0f8a4f;
-  --c-cases: #1b5e9e; --c-ecg: #0f8a4f; --c-abx: #8a5300; --c-fluids: #2563a8; --c-calcs: #0f766e; --c-review: #4b5563;
+  --stat: #0d7d47; --trace: #0d7d47;
+  --c-cases: #1b5e9e; --c-ecg: #0d7d47; --c-abx: #8a5300; --c-fluids: #2563a8; --c-calcs: #0f766e; --c-review: #4b5563;
   --bar-bg: #14202b; --bar-fg: #f3f6f9; --bar-btn: #f3f6f9; --bar-btn-fg: #14202b;
   --danger-bg: #fde8e8; --danger-line: #b3261e; --caution-bg: #fff4d6; --caution-line: #8a5300; --info-bg: #e8f1fb; --info-line: #1f5a99;
   --ok: #12663a;

@@ -108,7 +108,7 @@ export function calcPage(ctx: Ctx, id: string, raw: RawForm): HTMLElement {
   barBtn.addEventListener("click", () => { const r = doc.getElementById("result"); r?.scrollIntoView?.({ block: "start" }); (r as HTMLElement | null)?.focus?.(); });
   const left = (n: number) => `Answer ${n} more item${n === 1 ? "" : "s"}`;
   const setBar = (text: string, ready: boolean, danger = false) => {
-    barText.textContent = text; barBtn.hidden = !ready; bar.classList.toggle("ready", ready); bar.classList.toggle("has-danger", danger);
+    barText.textContent = text; barBtn.hidden = !ready; if (ready) bar.removeAttribute("aria-hidden"); else bar.setAttribute("aria-hidden", "true"); bar.classList.toggle("ready", ready); bar.classList.toggle("has-danger", danger);
   };
   const required = spec.inputs.filter((f) => f.type !== "boolean" && !f.optional).length;
   setBar(required ? left(required) : "Tick what applies", false);

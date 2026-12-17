@@ -119,7 +119,7 @@ export function createShell({ doc, env, h, icon, openSearch }: Pick<Ctx, "doc" |
     more.addEventListener("click", (e) => { if ((e.target as HTMLElement).tagName === "A") { more.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); } });
     const esc = (e: Event) => { if ((e as KeyboardEvent).key === "Escape" && !more.hasAttribute("hidden")) { more.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus(); } };
     more.addEventListener("keydown", esc); menuBtn.addEventListener("keydown", esc);
-    return h("div", { class: "rail" },
+    return h("aside", { class: "rail", "aria-label": `${APP_NAME} sidebar` },
       h("a", { href: "#/", class: "brand-link", "aria-label": `${APP_NAME} home` },
         h("span", { class: "mark" }, icon("plus")), h("span", { class: "brand" }, APP_NAME)),
       searchButton("rail-search"),

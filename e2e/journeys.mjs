@@ -560,6 +560,22 @@ if (AXE) {
       const res = await page.evaluate(() => axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa", "best-practice"] }, rules: { "color-contrast": { enabled: true } } }));
       for (const v of res.violations.filter((x) => x.impact !== "minor")) fail(`${r}: ${v.id} (${v.impact}) x${v.nodes.length} ${v.nodes.slice(0, 2).map((n) => n.target.join(" ")).join(" | ")}`);
     }
+    // States that routes alone do not reach: a calculator with a result, the open palette, the open menu.
+    const scan = async (label) => {
+      await page.evaluate(axeSrc);
+      const res = await page.evaluate(() => axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa", "best-practice"] } }));
+      for (const v of res.violations.filter((x) => x.impact !== "minor")) fail(`${label}: ${v.id} (${v.impact}) x${v.nodes.length} ${v.nodes.slice(0, 2).map((n) => n.target.join(" ")).join(" | ")}`);
+    };
+    await go(page, "/c/gcs");
+    await page.evaluate(() => { for (const n of ["eye", "verbal", "motor"]) document.querySelector(`#calc-form input[name="${n}"]`)?.click(); });
+    await page.waitForTimeout(150); await scan("result shown on /c/gcs");
+    await go(page, "/drugs/compare");
+    const sels = page.locator(".compare-pick select");
+    await sels.nth(0).selectOption("vancomycin"); await sels.nth(1).selectOption("meropenem"); await sels.nth(2).selectOption("ceftriaxone");
+    await page.waitForTimeout(150); await scan("compare three drugs");
+    await go(page, "/fluids"); await page.keyboard.press("Control+k"); await page.keyboard.type("vanc"); await page.waitForTimeout(150); await scan("palette with results");
+    await page.keyboard.press("Escape");
+    await page.click((await page.locator(".rail-menu").isVisible()) ? ".rail-menu" : ".menu-btn"); await scan("menu open");
   });
 } else console.log("axe-core not installed (npm i --no-save axe-core): skipping the axe journey");
 

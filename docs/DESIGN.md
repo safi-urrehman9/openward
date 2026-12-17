@@ -22,7 +22,7 @@ OpenWard should feel like a bedside monitor: dark navy screen, bright readable f
 | `--fg` | #eaf2f8 | #14202b |
 | `--muted` | #9db2c6 | #5a6977 |
 | `--accent` | #5cc8ec | #1b5e9e |
-| `--trace`, `--stat` | #4ade80 | #0f8a4f |
+| `--trace`, `--stat` | #4ade80 | #0d7d47 |
 
 - Each area has one colour, used on card edges, kind labels and group headings only: cases cyan, ECG green, antibiotics amber, fluids blue, calculators teal, review slate. No pink or purple.
 - Danger, caution and info colours are for warnings and review banners only.
