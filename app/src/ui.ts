@@ -24,16 +24,6 @@ export function mount(root: HTMLElement, env: Env) {
   const prefs = new Prefs(env.storage);
   const study = new Study(env.storage, env.clock);
 
-  // Keyboard: "/" jumps to the search box on any page that has one, as on most search-led sites.
-  doc.addEventListener("keydown", (e) => {
-    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
-    const t = e.target as HTMLElement | null;
-    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
-    const box = doc.querySelector<HTMLInputElement>("#search, #w-search, #abx-search");
-    if (!box) return;
-    e.preventDefault();
-    box.focus();
-  });
 
   const h: H = (tag, attrs = {}, ...kids) => {
     const el = doc.createElement(tag);
@@ -51,7 +41,22 @@ export function mount(root: HTMLElement, env: Env) {
   let renderCount = 0;
   const icon = makeIcon(doc);
   const ctx: Ctx = { doc, env, h, study, prefs, icon, track: (p) => { pending.push(p); } };
-  const { header, tabBar } = createShell(ctx);
+  /** Opens the search palette (loaded on first use). The promise resolves once it is on screen. */
+  const openSearch = (opener?: HTMLElement | null): Promise<void> => import("./palette.js").then((m) => m.openPalette(ctx, opener));
+  const { header, tabBar, rail } = createShell({ ...ctx, openSearch: (el) => void openSearch(el) });
+
+  // Keyboard: Ctrl or Cmd+K opens the palette anywhere. "/" jumps to the page's own search box when it has
+  // one, otherwise opens the palette. Neither fires while typing in a field or when a dialog is open.
+  doc.addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.altKey || doc.getElementById("palette")) return;
+    const palette = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k";
+    if (!palette && (e.key !== "/" || e.ctrlKey || e.metaKey)) return;
+    const t = e.target as HTMLElement | null;
+    if (!palette && t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+    e.preventDefault();
+    const box = palette ? null : doc.querySelector<HTMLInputElement>("#search, #w-search, #abx-search");
+    if (box) box.focus(); else void openSearch(t && t !== doc.body ? t : null);
+  });
 
   /** Draws the screen for a hash. Screens other than the calculators load their code on first use;
    *  the promise resolves once the screen, and anything it loads, is in place. */
@@ -63,7 +68,10 @@ export function mount(root: HTMLElement, env: Env) {
     const title = route.view === "calc" ? CALCULATORS.find((c) => c.id === route.id)!.name : route.view === "drugs" && route.mode === "page" ? route.id.replace(/-/g, " ").replace(/^./, (x) => x.toUpperCase()) : TITLES[route.view] ?? "";
     doc.title = title ? `${title} · ${APP_NAME}` : APP_NAME;
     root.setAttribute("data-view", route.view);
-    const frame = (view: HTMLElement) => root.replaceChildren(header(), view, tabBar(route.view));
+    const frame = (view: HTMLElement) => {
+      root.replaceChildren(h("a", { href: "#main", class: "skip-link", onclick: (e) => { e.preventDefault(); (doc.getElementById("main") as HTMLElement | null)?.focus(); } }, "Skip to content"), header(), rail(route.view), view, tabBar(route.view));
+      view.setAttribute("tabindex", "-1");
+    };
     if (route.view === "abx" || route.view === "ecg" || route.view === "cases" || route.view === "study" || route.view === "world" || route.view === "drugs") {
       frame(h("main", { id: "main", "aria-busy": "true" }, h("p", { class: "lede" }, "Loading…")));
       let view: HTMLElement;
@@ -78,7 +86,8 @@ export function mount(root: HTMLElement, env: Env) {
     const view = route.view === "calc" ? calcPage(ctx, route.id, route.raw) : route.view === "about" ? aboutPage(ctx) : route.view === "calcs" ? calcsPage(ctx) : route.view === "fluids" ? fluidsPage(ctx) : homePage(ctx);
     frame(view);
     await Promise.all(pending.map((p) => p.catch(() => undefined)));
+    if (route.view === "home" && mine === renderCount) void import("./tour.js").then((m) => { if (mine === renderCount) m.startTour(ctx); });
   }
 
-  return { render };
+  return { render, openSearch };
 }

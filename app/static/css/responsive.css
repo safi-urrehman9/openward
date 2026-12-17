@@ -8,7 +8,9 @@
 @media (hover: hover) and (pointer: fine) {
   .keyhint { display: block; }
   .calc-link:hover, .practice-card:hover, label.row:hover, .chip:hover, .menu-btn:hover { border-color: var(--accent); }
-  .tab:hover { color: var(--fg); }
+  .tab:hover, .rail-tab:hover, .rail-menu:hover, .rail-more nav a:hover { color: var(--fg); }
+  .rail-tab:hover, .rail-menu:hover, .rail-more nav a:hover, .palette-opt:hover { background: var(--accent-soft); }
+  .top-search:hover { border-color: var(--accent); }
   .menu nav a:hover { background: var(--accent-soft); }
   button:hover { border-color: var(--accent); }
   button.primary:hover { background: var(--accent-hover); }
@@ -32,6 +34,12 @@
 
 /* Laptops and desktops: the calculator's answers and its result side by side, so the bar is not needed */
 @media (min-width: 1024px) {
+  /* Left rail replaces the top bar and the bottom tabs */
+  :root { --tabs-h: 0px; }
+  .top, .tabs { display: none; }
+  .rail { display: flex; flex-direction: column; position: fixed; z-index: 25; top: 0; bottom: 0; left: 0; width: 15rem; padding: 1rem .75rem; background: var(--bg); border-right: 1px solid var(--line); overflow-y: auto; }
+  #app { padding-left: 15rem; }
+  .toast { bottom: 1rem; }
   ul.calcs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #app[data-view="ecg"] main { max-width: 76rem; }
   main.calc-page { max-width: 72rem; padding-bottom: calc(var(--tabs-h) + 3rem); }

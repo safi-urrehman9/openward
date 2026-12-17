@@ -12,6 +12,7 @@ const ICONS: Record<string, string> = {
   calcs: "M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M8 7h8v3H8z M8 14h1 M11.5 14h1 M15 14h1 M8 17.5h1 M11.5 17.5h1 M15 17.5h1",
   menu: "M4 7h16M4 12h16M4 17h16",
   plus: "M12 6.5v11M6.5 12h11",
+  search: "M10.5 4a6.5 6.5 0 1 1 0 13a6.5 6.5 0 0 1 0-13z M15.5 15.5L20 20",
 };
 
 export function makeIcon(doc: Document): Ctx["icon"] {
@@ -25,7 +26,22 @@ export function makeIcon(doc: Document): Ctx["icon"] {
   };
 }
 
-export function createShell({ doc, env, h, icon }: Pick<Ctx, "doc" | "env" | "h" | "icon">) {
+/** Browsers that offer to install the app fire this once; the menu shows "Install" only after it. */
+interface InstallEvent extends Event { prompt(): Promise<unknown> }
+
+/** A bar above the page when a new version of the app is waiting. Returns the bar so a test can reach it. */
+export function showUpdateToast(doc: Document, h: Ctx["h"], reload: () => void): HTMLElement {
+  doc.getElementById("update-toast")?.remove();
+  const btn = h("button", { type: "button", class: "primary" }, "Reload");
+  const close = h("button", { type: "button", "aria-label": "Dismiss" }, "Later");
+  const bar = h("div", { id: "update-toast", class: "toast", role: "status" }, h("span", {}, "A new version of OpenWard is ready."), btn, close);
+  btn.addEventListener("click", () => { btn.disabled = true; reload(); });
+  close.addEventListener("click", () => bar.remove());
+  doc.body.append(bar);
+  return bar;
+}
+
+export function createShell({ doc, env, h, icon, openSearch }: Pick<Ctx, "doc" | "env" | "h" | "icon"> & { openSearch: (opener: HTMLElement) => void }) {
   /** Light screens (Daylight) is a choice kept on this device; the default is the Monitor look. */
   const THEME_KEY = "ow.theme";
   let themeNow: boolean | null = null; // this visit's choice, used when storage is blocked
@@ -33,40 +49,82 @@ export function createShell({ doc, env, h, icon }: Pick<Ctx, "doc" | "env" | "h"
   const applyTheme = () => { if (lightOn()) doc.documentElement.setAttribute("data-theme", "day"); else doc.documentElement.removeAttribute("data-theme"); };
   applyTheme();
 
-  function header(): HTMLElement {
-    const menu = h("div", { id: "menu", class: "menu", hidden: true },
-      h("nav", { "aria-label": "More" },
-        h("a", { href: "#/study" }, "Study and review"),
-        h("a", { href: "#/world" }, "Take the tour"),
-        h("a", { href: "#/about" }, "About, privacy and versions"),
-        h("a", { href: "#/about" }, "Use with your AI assistant")));
-    const theme = h("button", { type: "button", id: "theme-toggle", "aria-pressed": String(lightOn()) }, lightOn() ? "Light screens: on" : "Light screens: off");
-    theme.addEventListener("click", () => {
+  let installEvt: InstallEvent | null = null;
+  const win = doc.defaultView;
+  const syncInstall = () => doc.querySelectorAll<HTMLElement>(".install-btn").forEach((b) => { b.hidden = !installEvt; });
+  win?.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e as InstallEvent; syncInstall(); });
+  win?.addEventListener("appinstalled", () => { installEvt = null; syncInstall(); });
+
+  const themeLabel = () => (lightOn() ? "Light screens: on" : "Light screens: off");
+  const themeButton = (id?: string) => {
+    const b = h("button", { type: "button", class: "theme-btn", id, "aria-pressed": String(lightOn()) }, themeLabel());
+    b.addEventListener("click", () => {
       const on = !lightOn();
       themeNow = on;
       try { env.storage?.setItem(THEME_KEY, on ? "day" : "monitor"); } catch { /* blocked: the choice lasts this visit */ }
       applyTheme();
-      theme.setAttribute("aria-pressed", String(on)); theme.textContent = on ? "Light screens: on" : "Light screens: off";
+      doc.querySelectorAll<HTMLElement>(".theme-btn").forEach((t) => { t.setAttribute("aria-pressed", String(on)); t.textContent = themeLabel(); });
     });
-    menu.append(theme, h("p", { class: "menu-note" }, "Free for everyone. Nothing you type leaves this device."));
-    const btn = h("button", { type: "button", class: "menu-btn", "aria-label": "Menu", "aria-expanded": "false", "aria-controls": "menu" }, icon("menu"));
+    return b;
+  };
+  const installButton = () => {
+    const b = h("button", { type: "button", class: "install-btn", hidden: !installEvt }, "Install OpenWard");
+    b.addEventListener("click", () => { const e = installEvt; installEvt = null; syncInstall(); void e?.prompt(); });
+    return b;
+  };
+  const menuLinks = (label: string) => h("nav", { "aria-label": label },
+    h("a", { href: "#/study" }, "Study and review"),
+    h("a", { href: "#/world" }, "Take the tour"),
+    h("a", { href: "#/about" }, "About, privacy and versions"),
+    h("a", { href: "#/about" }, "Use with your AI assistant"));
+  const searchButton = (cls: string) => {
+    const b = h("button", { type: "button", class: cls, "aria-label": "Search", "aria-keyshortcuts": "/ Control+K Meta+K" }, icon("search"), h("span", { class: "search-label" }, "Search"), h("kbd", {}, "/"));
+    b.addEventListener("click", () => openSearch(b));
+    return b;
+  };
+
+  function header(): HTMLElement {
+    const menu = h("div", { id: "menu", class: "menu", hidden: true }, menuLinks("More"), themeButton("theme-toggle"), installButton(),
+      h("p", { class: "menu-note" }, "Free for everyone. Nothing you type leaves this device."));
+    const btn = h("button", { type: "button", class: "menu-btn", "aria-label": "Menu", "aria-expanded": "false", "aria-controls": "menu", "data-tour": "menu" }, icon("menu"));
     const setOpen = (open: boolean) => { menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
     btn.addEventListener("click", () => setOpen(menu.hasAttribute("hidden")));
     menu.addEventListener("click", (e) => { if ((e.target as HTMLElement).tagName === "A") setOpen(false); });
     menu.addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Escape") { setOpen(false); btn.focus(); } });
+    const find = searchButton("top-search");
+    find.classList.add("icon-btn");
     return h("header", { class: "top" },
       h("a", { href: "#/", class: "brand-link", "aria-label": `${APP_NAME} home` },
         h("span", { class: "mark" }, icon("plus")),
         h("span", { class: "brand-text" }, h("span", { class: "brand" }, APP_NAME), h("span", { class: "tagline" }, "Free clinical tools, offline"))),
-      btn, menu);
+      h("div", { class: "top-actions" }, find, btn), menu);
   }
 
   const TABS: Array<[string, string, string]> = [["home", "#/", "Home"], ["cases", "#/cases", "Cases"], ["ecg", "#/ecg", "ECG"], ["abx", "#/abx", "Antibiotics"], ["fluids", "#/fluids", "Fluids"], ["calcs", "#/calcs", "Calculators"]];
+  const activeTab = (view: string) => (view === "calc" ? "calcs" : view === "drugs" ? "abx" : view);
   function tabBar(view: string): HTMLElement {
-    const active = view === "calc" ? "calcs" : view === "drugs" ? "abx" : view;
+    const active = activeTab(view);
     return h("nav", { class: "tabs", "aria-label": "Sections" }, ...TABS.map(([key, href, label]) =>
       h("a", { href, class: "tab", "data-tab": key, "aria-current": key === active ? "page" : undefined }, icon(key), h("span", {}, label))));
   }
 
-  return { header, tabBar };
+  /** The left rail, shown from 1024 px instead of the top bar and the bottom tabs. */
+  function rail(view: string): HTMLElement {
+    const active = activeTab(view);
+    const more = h("div", { class: "rail-more", id: "rail-more", hidden: true }, menuLinks("More"), themeButton(), installButton(),
+      h("p", { class: "menu-note" }, "Free for everyone. Nothing you type leaves this device."));
+    const menuBtn = h("button", { type: "button", class: "rail-menu", "aria-expanded": "false", "aria-controls": "rail-more", "data-tour": "menu" }, icon("menu"), h("span", {}, "Menu"));
+    menuBtn.addEventListener("click", () => { const open = more.hasAttribute("hidden"); more.hidden = !open; menuBtn.setAttribute("aria-expanded", String(open)); });
+    more.addEventListener("click", (e) => { if ((e.target as HTMLElement).tagName === "A") { more.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); } });
+    more.addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Escape") { more.hidden = true; menuBtn.setAttribute("aria-expanded", "false"); menuBtn.focus(); } });
+    return h("div", { class: "rail" },
+      h("a", { href: "#/", class: "brand-link", "aria-label": `${APP_NAME} home` },
+        h("span", { class: "mark" }, icon("plus")), h("span", { class: "brand" }, APP_NAME)),
+      searchButton("rail-search"),
+      h("nav", { class: "rail-tabs", "aria-label": "Main" }, ...TABS.map(([key, href, label]) =>
+        h("a", { href, class: "rail-tab", "data-tab": key, "aria-current": key === active ? "page" : undefined }, icon(key), h("span", {}, label)))),
+      h("div", { class: "rail-foot" }, more, menuBtn));
+  }
+
+  return { header, tabBar, rail };
 }

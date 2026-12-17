@@ -1,5 +1,6 @@
 /** Browser entry point: wires the screens to the real page, then registers the offline cache. */
 import { mount } from "./ui.js";
+import { showUpdateToast } from "./shell.js";
 
 const root = document.getElementById("app")!;
 let storage: Storage | null = null;
@@ -18,5 +19,21 @@ window.addEventListener("hashchange", show);
 show();
 
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-  navigator.serviceWorker.register("./sw.js").catch(() => { /* app still works online without the cache */ });
+  const h = ((tag, attrs = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) if (v !== undefined && v !== false) { if (typeof v === "function") el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? "" : v); }
+    el.append(...kids.filter((c): c is string | Node => !!c));
+    return el;
+  }) as Parameters<typeof showUpdateToast>[1];
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("./sw.js").then((reg) => {
+    const offer = (worker: ServiceWorker) => showUpdateToast(document, h, () => worker.postMessage({ type: "SKIP_WAITING" }));
+    if (reg.waiting && hadController) offer(reg.waiting);
+    reg.addEventListener("updatefound", () => {
+      const worker = reg.installing;
+      worker?.addEventListener("statechange", () => { if (worker.state === "installed" && navigator.serviceWorker.controller) offer(worker); });
+    });
+  }).catch(() => { /* app still works online without the cache */ });
+  let reloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController && !reloading) { reloading = true; location.reload(); } });
 }
