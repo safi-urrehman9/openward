@@ -252,8 +252,8 @@ test("drugs: bookmarks and Antibiotics tiles", async () => {
   assert.ok(doc.querySelector('[data-mark="drug:meropenem"]'));
   assert.ok(doc.querySelector('[data-progress="drugs"]'));
   await app.render("#/abx");
-  const tiles = [...doc.querySelectorAll("#abx-tiles a")].map((a) => a.getAttribute("href"));
-  assert.deepEqual(tiles, ["#/abx", "#/drugs", "#/drugs/quiz", "#/drugs/compare"]);
+  const tiles = [...doc.querySelectorAll("#abx-seg a")].map((a) => a.getAttribute("href"));
+  assert.deepEqual(tiles, ["#/drugs", "#/abx", "#/drugs/compare", "#/drugs/quiz"]);
 });
 
 test("home search finds drugs", async () => {

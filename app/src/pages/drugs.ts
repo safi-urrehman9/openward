@@ -5,10 +5,11 @@
  */
 import { DISCLAIMER } from "../../../src/calc.js";
 import { DRUGS } from "../../../src/modules/clinical/drugs/data.js";
-import { DRUG_NOTE, HELD_NOTE, FAMILY_ORDER, drugFamily, factCounts, formatDose, getDrug, isHeld, searchDrugs, statusLabel, type DoseFact, type DrugPage } from "../../../src/modules/clinical/drugs/index.js";
+import { DRUG_NOTE, HELD_NOTE, FAMILY_ORDER, drugFamily, factCounts, formatDose, getDrug, isHeld, readAt, searchDrugs, statusLabel, type DoseFact, type DrugPage } from "../../../src/modules/clinical/drugs/index.js";
 import { searchGuide } from "../../../src/modules/clinical/guides/antibiotics.js";
 import type { Ctx } from "../dom.js";
 import { drugItemId } from "../study-items.js";
+import { abxSegmented } from "./drugs-nav.js";
 
 type DrugRoute = { mode: "list"; q: string } | { mode: "page"; id: string } | { mode: "compare"; ids: string[] } | { mode: "quiz"; id?: string };
 
@@ -19,62 +20,90 @@ export function drugsPage(ctx: Ctx, r: DrugRoute): HTMLElement {
   return listPage(ctx, r.q);
 }
 
-const crumb = ({ h }: Ctx, href: string, text: string) => h("p", { class: "crumb" }, h("a", { href }, text));
+const SVG_NS = "http://www.w3.org/2000/svg";
+/** Status icons, drawn here: a tick for agreed, two bars for held. Each always sits beside words. */
+function statusIcon({ doc }: Ctx, held: boolean): SVGSVGElement {
+  const svg = doc.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("class", "icon st-icon"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
+  const path = doc.createElementNS(SVG_NS, "path");
+  path.setAttribute("d", held ? "M9 5.5v13M15 5.5v13" : "M5 12.5l4.5 4.5L19 7");
+  svg.append(path);
+  return svg;
+}
 
-function drugRow({ h }: Ctx, d: DrugPage): HTMLElement {
+function drugRow(ctx: Ctx, d: DrugPage): HTMLElement {
+  const { h } = ctx;
   const c = factCounts(d);
   const held = c.disagree + c["single-source"] + c.partial;
-  return h("li", {}, h("a", { href: `#/drugs/${d.id}`, class: "calc-link", "data-drug-link": d.id, "data-cat": "abx" },
+  return h("li", {}, h("a", { href: `#/drugs/${d.id}`, class: "calc-link drug-link", "data-drug-link": d.id, "data-cat": "abx" },
     h("span", { class: "name" }, d.name),
-    h("span", { class: "sub" }, `${d.class} · ${d.routes.join(", ")} · ${c.agree} dose${c.agree === 1 ? "" : "s"} agree${held ? `, ${held} held` : ""}`)));
+    h("span", { class: "sub" }, `${d.class} · ${d.routes.join(", ")}`),
+    h("span", { class: "tally" },
+      h("span", { class: "tally-item agree" }, statusIcon(ctx, false), `${c.agree} agree`),
+      held ? h("span", { class: "tally-item held" }, statusIcon(ctx, true), `${held} held`) : null)));
 }
 
 // ---------------- list ----------------
 function listPage(ctx: Ctx, q: string): HTMLElement {
   const { h, env } = ctx;
   const list = h("div", { id: "drug-list" });
-  const fill = (query: string) => {
+  let family = "";
+  let query = q;
+  const chipBox = h("ul", { class: "dchips", id: "drug-classes", "aria-label": "Filter by class" });
+  const count = h("p", { class: "result-count", id: "drug-count", role: "status" });
+  const fill = () => {
     list.replaceChildren();
-    if (query.trim()) {
-      const found = searchDrugs(query);
-      list.append(h("h2", { class: "group-label" }, found.length ? `${found.length} match${found.length === 1 ? "" : "es"}` : "No matches"),
-        found.length ? h("ul", { class: "calcs" }, ...found.map((d) => drugRow(ctx, d))) : h("p", {}, "Try a drug name or a group, for example vancomycin, carbapenem or oral."));
-      return;
-    }
+    const pool = searchDrugs(query).filter((d) => !family || drugFamily(d) === family);
+    count.textContent = `${pool.length} of ${DRUGS.length} drugs`;
+    if (!pool.length) { list.append(h("p", { class: "empty" }, "No drug matches. Try a name or a group, for example vancomycin, carbapenem or oral.")); return; }
+    if (query.trim()) { list.append(h("ul", { class: "calcs" }, ...pool.map((d) => drugRow(ctx, d)))); return; }
     for (const fam of FAMILY_ORDER) {
-      const ds = DRUGS.filter((d) => drugFamily(d) === fam).sort((a, b) => a.name.localeCompare(b.name));
-      if (ds.length) list.append(h("h2", { class: "group-label", "data-family": fam }, fam), h("ul", { class: "calcs" }, ...ds.map((d) => drugRow(ctx, d))));
+      const ds = pool.filter((d) => drugFamily(d) === fam).sort((a, b) => a.name.localeCompare(b.name));
+      if (ds.length) list.append(h("h2", { class: "group-label", "data-family": fam }, `${fam} (${ds.length})`), h("ul", { class: "calcs" }, ...ds.map((d) => drugRow(ctx, d))));
     }
   };
-  const box = h("input", { type: "search", id: "drug-search", placeholder: "Search drugs: vancomycin, carbapenem, oral…", "aria-label": "Search drugs", autocomplete: "off", value: q,
-    oninput: (e) => { const v = (e.target as HTMLInputElement).value; fill(v); env.replaceHash(v ? `#/drugs?q=${encodeURIComponent(v)}` : "#/drugs"); } });
-  fill(q);
+  const drawChips = () => {
+    const mk = (label: string, value: string) => {
+      const b = h("button", { type: "button", class: "dchip", "data-family-filter": value, "aria-pressed": String(family === value) }, label);
+      b.addEventListener("click", () => { family = value; drawChips(); fill(); });
+      return h("li", {}, b);
+    };
+    chipBox.replaceChildren(mk("All", ""), ...FAMILY_ORDER.filter((f) => DRUGS.some((d) => drugFamily(d) === f)).map((f) => mk(f, f)));
+  };
+  const box = h("input", { type: "search", id: "drug-search", placeholder: "Filter drugs: vancomycin, carbapenem, oral…", "aria-label": "Filter drugs", autocomplete: "off", value: q,
+    oninput: (e) => { const v = (e.target as HTMLInputElement).value; query = v; fill(); env.replaceHash(v ? `#/drugs?q=${encodeURIComponent(v)}` : "#/drugs"); } });
+  drawChips(); fill();
   return h("main", { id: "main", class: "drugs" },
-    crumb(ctx, "#/abx", "← Antibiotics"),
-    h("h1", {}, "Drugs"),
+    h("h1", {}, "Antibiotics"),
+    abxSegmented(ctx, "drugs"),
     h("p", { class: "lede" }, `${DRUGS.length} antibacterials. Each page compares the dose numbers across independent sources and holds any that do not agree.`),
     h("p", { class: "review" }, DRUG_NOTE),
-    h("ul", { class: "chips" }, h("li", {}, h("a", { href: "#/drugs/compare", class: "chip" }, "Compare drugs")), h("li", {}, h("a", { href: "#/drugs/quiz", class: "chip" }, "Daily drug quiz"))),
-    box, list,
+    h("div", { class: "filter-bar" }, box, chipBox),
+    count, list,
     h("p", { class: "disclaimer" }, DISCLAIMER));
 }
 
 // ---------------- one drug ----------------
-function factRow({ h }: Ctx, f: DoseFact): HTMLElement {
+/** One population as a card: status in icon and words, then every source's own number. A held card never shows a chosen value. */
+function factRow(ctx: Ctx, f: DoseFact): HTMLElement {
+  const { h } = ctx;
   const held = isHeld(f);
   const primary = f.sources.find((s) => s.role === "primary") ?? f.sources[0];
+  const sources = h("ul", { class: "fact-sources" }, ...f.sources.map((s) =>
+    h("li", {}, h("span", { class: "who" }, `${s.publisher}: `), formatDose(s.value), s.where ? h("span", { class: "sub" }, ` (read at: ${readAt(s.where)})`) : null)));
   return h("tr", { class: held ? "held" : "agree", "data-fact": f.id, "data-status": f.status },
-    h("th", { scope: "row" }, f.population || f.id),
-    h("td", {}, held
-      ? h("div", {}, h("strong", {}, "No value chosen."), h("ul", { class: "fact-sources" }, ...f.sources.map((s) =>
-        h("li", {}, h("span", { class: "who" }, `${s.publisher}: `), formatDose(s.value), s.where ? h("span", { class: "sub" }, ` (read at: ${s.where})`) : null))))
-      : h("div", {}, formatDose(primary?.value ?? null), h("span", { class: "sub" }, ` · ${f.sources.map((s) => s.publisher).join(", ")}`))),
-    h("td", {}, h("span", { class: held ? "badge held" : "badge agree" }, statusLabel(f.status, f.independentSources))));
+    h("th", { scope: "row", class: "pop" }, f.population || f.id),
+    h("td", { class: "state" }, h("span", { class: held ? "badge held" : "badge agree" }, statusIcon(ctx, held), statusLabel(f.status, f.independentSources))),
+    h("td", { class: "nums" }, held
+      ? h("div", {}, h("strong", { class: "nochoice" }, "No value chosen."), sources)
+      : h("div", {}, h("span", { class: "value" }, formatDose(primary?.value ?? null)), sources)));
 }
 
 function section({ h }: Ctx, title: string, kids: Array<Node | string | null>, open = false): HTMLElement {
   return h("details", { class: "drug-sec", open }, h("summary", {}, title), ...kids);
 }
+
+const SECTIONS: Array<[string, string]> = [["dose", "Dose check"], ["organs", "Kidney and liver"], ["safety", "Safety"], ["sources", "Sources"], ["practice", "Practice"]];
 
 function drugPage(ctx: Ctx, d: DrugPage): HTMLElement {
   const { h, study } = ctx;
@@ -87,41 +116,61 @@ function drugPage(ctx: Ctx, d: DrugPage): HTMLElement {
   const ul = (xs: string[]) => (xs.length ? h("ul", {}, ...xs.map((x) => h("li", {}, x))) : h("p", {}, "Nothing given in the sources read."));
   const guideRows = searchGuide(d.name.split(/[ -]/)[0]).length;
   const facts = [...d.facts].sort((a, b) => Number(isHeld(b)) - Number(isHeld(a)));
-  return h("main", { id: "main", class: "drug-page", "data-drug": d.id },
-    crumb(ctx, "#/drugs", "← Drugs"),
+  const signed = d.review.status === "signed";
+  const strip = h("nav", { class: "sec-strip", "aria-label": "Sections of this page" }, h("ul", {}, ...SECTIONS.map(([id, text]) => {
+    const a = h("a", { href: `#/drugs/${d.id}`, "data-sec": id }, text);
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      const target = ctx.doc.getElementById(`sec-${id}`);
+      (target as (HTMLElement & { scrollIntoView?: (o?: unknown) => void }) | null)?.scrollIntoView?.({ block: "start" });
+      for (const x of strip.querySelectorAll("a")) x.removeAttribute("aria-current");
+      a.setAttribute("aria-current", "true");
+    });
+    return h("li", {}, a);
+  })));
+  const head = h("header", { class: "drug-head" },
+    h("p", { class: "crumb" }, h("a", { href: "#/drugs" }, "← Drugs")),
     h("div", { class: "title-row" }, h("h1", {}, d.name), mark),
-    h("ul", { class: "chips" }, drugFamily(d).toLowerCase().startsWith(d.class.toLowerCase()) ? null : h("li", { class: "chip" }, drugFamily(d)), h("li", { class: "chip" }, d.class), ...d.routes.map((x) => h("li", { class: "chip" }, x))),
-    h("p", { class: "review", id: "drug-review" }, `${d.review.status === "signed" ? `Signed off by ${d.review.reviewer} on ${d.review.date}. ` : /unreviewed/i.test(d.disclaimer) ? "" : "Unreviewed. "}${d.disclaimer} Sources read ${d.sourceCheckedOn}.`),
-    h("section", { class: "drug-summary", "aria-label": "Summary" },
-      h("dl", {},
-        h("div", {}, h("dt", {}, "Dose check"), h("dd", { id: "drug-counts" }, `${c.agree} agree${held ? `, ${held} held for a doctor (${c.disagree} disagree, ${c.partial} partial match, ${c["single-source"]} one source)` : ""}`)),
-        h("div", {}, h("dt", {}, "Maximum (our summary)"), h("dd", {}, d.maxDose)),
-        d.keyWarnings.length ? h("div", {}, h("dt", {}, "Watch for"), h("dd", {}, d.keyWarnings.slice(0, 3).join("; "))) : null)),
+    h("ul", { class: "chips head-chips" },
+      h("li", { class: `dchip static status ${signed ? "signed" : "unrev"}`, id: "drug-status" }, statusIcon(ctx, !signed), signed ? "Signed off" : "Unreviewed"),
+      h("li", { class: "dchip static" }, d.class), ...d.routes.map((x) => h("li", { class: "dchip static" }, x))),
+    strip);
+  const sec = (id: string, title: string, ...kids: Array<Node | null>) => h("section", { id: `sec-${id}`, class: "dsec", "aria-labelledby": `h-${id}` }, h("h2", { id: `h-${id}` }, title), ...kids);
+  return h("main", { id: "main", class: "drug-page", "data-drug": d.id },
+    head,
+    h("p", { class: "review", id: "drug-review" }, `${signed ? `Signed off by ${d.review.reviewer} on ${d.review.date}. ` : /unreviewed/i.test(d.disclaimer) ? "" : "Unreviewed. "}${d.disclaimer} Sources read ${d.sourceCheckedOn}.`),
     d.boxedWarning ? h("div", { class: "warn danger", id: "boxed" }, h("strong", {}, "Boxed warning"), h("p", {}, d.boxedWarning)) : null,
-    h("h2", {}, "Dose check"),
-    held ? h("p", { class: "warn caution", id: "held-note" }, HELD_NOTE) : null,
-    h("div", { class: "table-wrap" }, h("table", { class: "dose-table", id: "dose-table" },
-      h("thead", {}, h("tr", {}, h("th", {}, "Who and what"), h("th", {}, "Number"), h("th", {}, "Check"))),
-      h("tbody", {}, ...facts.map((f) => factRow(ctx, f))))),
-    h("p", { class: "hint" }, "Numbers are compared exactly as each source states them. Labels from one company count as one source."),
-    h("h2", {}, "What the sources say"),
-    h("p", { class: "hint" }, "Our own summary of the cited labels and guideline. Where it gives a number from a held row above, that number is not checked."),
-    section(ctx, "Adults", [ul(d.adult)], true),
-    section(ctx, "Children", [ul(d.paediatric)]),
-    section(ctx, "Kidney", [ul(d.renal), h("ul", { class: "chips" },
-      h("li", {}, h("a", { href: "#/c/cockcroft-gault", class: "chip" }, "Creatinine clearance")),
-      h("li", {}, h("a", { href: "#/c/ckd-epi-2021", class: "chip" }, "eGFR")))]),
-    section(ctx, "Liver", [h("p", {}, d.hepatic)]),
-    section(ctx, "Do not use", [ul(d.contraindications)]),
-    section(ctx, "Key warnings", [ul(d.keyWarnings)]),
-    section(ctx, "Flags for the reviewer", [ul(d.flags)]),
-    h("ul", { class: "chips" },
-      guideRows ? h("li", {}, h("a", { href: `#/abx?q=${encodeURIComponent(d.name.split(/[ -]/)[0])}`, class: "chip" }, "In the antibiotic guide")) : null,
-      h("li", {}, h("a", { href: `#/drugs/compare?ids=${d.id}`, class: "chip" }, "Compare with another drug"))),
-    h("h2", {}, "Sources"),
-    h("ul", { class: "sources" }, ...d.citations.map((x) => h("li", {},
-      h("a", { href: x.url, target: "_blank", rel: "noopener noreferrer" }, x.title), `. ${x.publisher}${x.edition ? `, ${x.edition}` : ""}. Accessed ${x.accessed}.`))),
-    h("p", { class: "hint" }, d.wording),
+    sec("dose", "Dose check",
+      h("dl", { class: "drug-summary-dl" },
+        h("div", {}, h("dt", {}, "Dose check"), h("dd", { id: "drug-counts" }, `${c.agree} agree${held ? `, ${held} held for a doctor (${c.disagree} disagree, ${c.partial} partial match, ${c["single-source"]} one source)` : ""}`)),
+        h("div", {}, h("dt", {}, "Maximum (our summary)"), h("dd", {}, d.maxDose))),
+      held ? h("p", { class: "warn caution", id: "held-note" }, HELD_NOTE) : null,
+      h("div", { class: "table-wrap" }, h("table", { class: "dose-table dose-cards", id: "dose-table" },
+        h("thead", {}, h("tr", {}, h("th", {}, "Who and what"), h("th", {}, "Check"), h("th", {}, "Number"))),
+        h("tbody", {}, ...facts.map((f) => factRow(ctx, f))))),
+      h("p", { class: "hint" }, "Numbers are compared exactly as each source states them. Labels from one company count as one source."),
+      h("h3", {}, "What the sources say"),
+      h("p", { class: "hint" }, "Our own summary of the cited labels and guideline. Where it gives a number from a held row above, that number is not checked."),
+      section(ctx, "Adults", [ul(d.adult)], true),
+      section(ctx, "Children", [ul(d.paediatric)])),
+    sec("organs", "Kidney and liver",
+      section(ctx, "Kidney", [ul(d.renal), h("ul", { class: "chips" },
+        h("li", {}, h("a", { href: "#/c/cockcroft-gault", class: "chip" }, "Creatinine clearance")),
+        h("li", {}, h("a", { href: "#/c/ckd-epi-2021", class: "chip" }, "eGFR")))], true),
+      section(ctx, "Liver", [h("p", {}, d.hepatic)], true)),
+    sec("safety", "Safety",
+      section(ctx, "Do not use", [ul(d.contraindications)]),
+      section(ctx, "Key warnings", [ul(d.keyWarnings)], true),
+      section(ctx, "Flags for the reviewer", [ul(d.flags)])),
+    sec("sources", "Sources",
+      h("ul", { class: "sources" }, ...d.citations.map((x) => h("li", {},
+        h("a", { href: x.url, target: "_blank", rel: "noopener noreferrer" }, x.title), `. ${x.publisher}${x.edition ? `, ${x.edition}` : ""}. Accessed ${x.accessed}.`))),
+      h("p", { class: "hint" }, d.wording)),
+    sec("practice", "Practice",
+      h("ul", { class: "chips" },
+        h("li", {}, h("a", { href: `#/drugs/quiz?id=${d.id}`, class: "chip" }, "Quiz me on this drug")),
+        h("li", {}, h("a", { href: `#/drugs/compare?ids=${d.id}`, class: "chip" }, "Compare with another drug")),
+        guideRows ? h("li", {}, h("a", { href: `#/abx?q=${encodeURIComponent(d.name.split(/[ -]/)[0])}`, class: "chip" }, "In the antibiotic guide")) : null)),
     h("p", { class: "disclaimer" }, DISCLAIMER));
 }
 
@@ -141,7 +190,7 @@ function comparePage(ctx: Ctx, ids: string[]): HTMLElement {
     const ds = sel.map((s) => getDrug(s.value)).filter((d): d is DrugPage => !!d);
     env.replaceHash(ds.length ? `#/drugs/compare?ids=${ds.map((d) => d.id).join(",")}` : "#/drugs/compare");
     if (!ds.length) { table.replaceChildren(h("p", {}, "Choose up to three drugs to see them side by side.")); return; }
-    const row = (label: string, f: (d: DrugPage) => Node | string) => h("tr", {}, h("th", { scope: "row" }, label), ...ds.map((d) => h("td", {}, f(d))));
+    const row = (label: string, f: (d: DrugPage) => Node | string) => h("tr", {}, h("th", { scope: "row" }, label), ...ds.map((d) => h("td", { "data-drug": d.name }, f(d))));
     const list = (xs: string[]) => (xs.length ? h("ul", {}, ...xs.map((x) => h("li", {}, x))) : "None given");
     table.replaceChildren(h("table", { class: "compare" },
       h("thead", {}, h("tr", {}, h("th", {}, ""), ...ds.map((d) => h("th", { scope: "col" }, h("a", { href: `#/drugs/${d.id}` }, d.name))))),
@@ -155,8 +204,9 @@ function comparePage(ctx: Ctx, ids: string[]): HTMLElement {
   }
   draw();
   return h("main", { id: "main", class: "drugs compare-page" },
-    crumb(ctx, "#/drugs", "← Drugs"),
-    h("h1", {}, "Compare drugs"),
+    h("h1", {}, "Antibiotics"),
+    abxSegmented(ctx, "compare"),
+    h("h2", {}, "Compare drugs"),
     h("p", { class: "review" }, DRUG_NOTE),
     h("p", { class: "lede" }, "Doses are not compared here: open each drug for its dose check, where held numbers are shown per source."),
     h("div", { class: "compare-pick" }, ...sel), table,
@@ -201,8 +251,9 @@ function quizPage(ctx: Ctx, only?: string): HTMLElement {
     return h("li", { class: "quiz-q", "data-quiz": drug.id }, h("p", {}, h("strong", {}, `${i + 1}. `), `Which group is ${drug.name} in?`), h("div", { class: "quiz-opts" }, ...buttons), out);
   });
   return h("main", { id: "main", class: "drugs quiz-page" },
-    crumb(ctx, "#/abx", "← Antibiotics"),
-    h("h1", {}, only ? "Drug question" : "Daily drug quiz"),
+    h("h1", {}, "Antibiotics"),
+    abxSegmented(ctx, "quiz"),
+    h("h2", {}, only ? "Drug question" : "Daily drug quiz"),
     h("p", { class: "lede" }, only ? "One question from your review list." : "Five drugs, new at midnight. Name each one's group. Answers go into Study so missed ones come back."),
     h("ol", { class: "quiz", id: "quiz" }, ...items), score,
     only ? h("p", {}, h("a", { href: "#/study" }, "Back to Study")) : h("p", {}, h("a", { href: "#/drugs" }, "Browse all drugs")),
