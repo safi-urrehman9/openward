@@ -83,8 +83,9 @@ function resultEl(h: H, env: Env, spec: CalculatorSpec, r: Result, input: Record
     ...[...r.warnings].sort((a, b) => Number(b.severity === "danger") - Number(a.severity === "danger")).map((w) => warningEl(h, w)),
     r.interpretation.length ? h("ul", { class: "interp" }, ...r.interpretation.map((t) => h("li", {}, t))) : null,
     h("div", { class: "actions" },
+      h("button", { type: "button", class: "primary", "data-action": "copy-result", onclick: () => void copy(resultAsText(spec, r, share), "Result with sources") }, "Copy result"),
+      h("button", { type: "button", "data-action": "show-working", onclick: () => { const d = env.doc.querySelector<HTMLDetailsElement>("details.working"); if (d) { d.open = true; d.scrollIntoView?.({ block: "start" }); d.querySelector("summary")?.focus(); } } }, "Show working"),
       h("button", { type: "button", "data-action": "ask-ai", onclick: () => void copy(aiPrompt(spec, r, input, share), "Prompt for your AI app") }, "Ask your AI"),
-      h("button", { type: "button", "data-action": "copy-result", onclick: () => void copy(resultAsText(spec, r, share), "Result with sources") }, "Copy result"),
       h("button", { type: "button", "data-action": "copy-link", onclick: () => void copy(share, "Share link") }, "Share link")),
     h("p", { class: "hint" }, "Ask your AI copies the result and its sources, ready to paste into ChatGPT, Gemini, Claude or any AI app, so it explains these numbers instead of working them out again."),
     status,
@@ -115,11 +116,13 @@ export function calcPage(ctx: Ctx, id: string, raw: RawForm): HTMLElement {
   const typedOnly = (input: Record<string, unknown>) => Object.fromEntries(Object.entries(input).filter(([k]) => !prefilled.has(k)));
   // The bar at the foot of the screen follows the answers: how many are left, then the main result.
   const barText = h("span", { class: "bar-text" });
-  const barBtn = h("button", { type: "button", class: "bar-btn", hidden: true }, "See result");
-  const bar = h("div", { id: "calc-bar", class: "calc-bar", "aria-hidden": "true" }, barText, barBtn);
+  const barBtn = h("button", { type: "button", class: "bar-btn", hidden: true }, "Details");
+  const barWarn = h("p", { class: "bar-warn", hidden: true });
+  const bar = h("div", { id: "calc-bar", class: "calc-bar", "aria-hidden": "true" }, h("div", { class: "bar-main" }, barText, barBtn), barWarn);
   barBtn.addEventListener("click", () => { const r = doc.getElementById("result"); r?.scrollIntoView?.({ block: "start" }); (r as HTMLElement | null)?.focus?.(); });
   const left = (n: number) => `Answer ${n} more item${n === 1 ? "" : "s"}`;
-  const setBar = (text: string | Node[], ready: boolean, danger = false) => {
+  const setBar = (text: string | Node[], ready: boolean, danger = false, warn: Warning | null = null) => {
+    barWarn.hidden = !warn; barWarn.textContent = warn ? `${SEVERITY_WORD[warn.severity]}: ${warn.message}` : "";
     barText.replaceChildren(...(typeof text === "string" ? [text] : text)); barBtn.hidden = !ready; if (ready) bar.removeAttribute("aria-hidden"); else bar.setAttribute("aria-hidden", "true"); bar.classList.toggle("ready", ready); bar.classList.toggle("has-danger", danger);
   };
   const required = spec.inputs.filter((f) => f.type !== "boolean" && !f.optional).length;
@@ -140,7 +143,8 @@ export function calcPage(ctx: Ctx, id: string, raw: RawForm): HTMLElement {
     const [, main] = Object.entries(r.outputs)[0] ?? [];
     const danger = r.warnings.some((w) => w.severity === "danger");
     setBar(main ? [h("span", { class: "bar-label" }, main.label), h("span", { class: "bar-val" }, `${main.value === null ? "—" : String(main.value)}${main.unit ? " " + main.unit : ""}`),
-      main.capped || danger ? h("span", { class: "bar-note" }, `${main.capped ? "Capped at maximum" : ""}${main.capped && danger ? " · " : ""}${danger ? "Read the warning" : ""}`) : null].filter((n): n is HTMLElement => !!n) : "Result ready", true, danger);
+      main.capped || danger ? h("span", { class: "bar-note" }, `${main.capped ? "Capped at maximum" : ""}${main.capped && danger ? " · " : ""}${danger ? "Read the warning" : ""}`) : null].filter((n): n is HTMLElement => !!n) : "Result ready", true, danger,
+      r.warnings.find((w) => w.severity === "danger") ?? r.warnings.find((w) => w.severity === "caution") ?? null);
   };
   const rangeMessage = (e: ValidationError) => `${spec.inputs.find((f) => f.name === e.field)?.label ?? e.field} ${e.message.slice(e.field.length + 2)}`;
 
@@ -205,14 +209,39 @@ export function calcPage(ctx: Ctx, id: string, raw: RawForm): HTMLElement {
   });
   const clearBtn = h("button", { type: "button", class: "p-clear", "data-action": "clear-patient" }, "Clear patient");
   clearBtn.addEventListener("click", () => {
-    patient.clear(); showStrip();
+    patient.clear(); showStrip(); foldStrip(true);
     for (const { name } of pFields) if (prefilled.has(name)) { (form.querySelector(`input[name="${name}"]`) as HTMLInputElement).value = ""; prefilled.delete(name); }
     live(false);
   });
-  const strip = pFields.length ? h("section", { class: "patient", "aria-labelledby": "patient-h", "data-patient-strip": "" },
-    h("h2", { id: "patient-h" }, "Patient", h("span", { class: "hint" }, " (this session only)")),
+  // Once a value is in, the strip folds to one line ("Weight 70 kg · Age 40 years") that opens again on tap.
+  const chip = h("button", { type: "button", class: "p-chip", "data-action": "edit-patient", "aria-expanded": "false" });
+  const body = h("div", { class: "p-body" },
     h("div", { class: "p-fields" }, pw.el, pa.el, clearBtn),
-    h("p", { class: "hint" }, "Kept in memory only and cleared when you reload. Not added to share links or copied results unless you type it into the calculator itself.")) : null;
+    h("p", { class: "hint" }, "Kept in memory only and cleared when you reload. Not added to share links or copied results unless you type it into the calculator itself."));
+  const strip = pFields.length ? h("section", { class: "patient", "aria-labelledby": "patient-h", "data-patient-strip": "" },
+    h("h2", { id: "patient-h" }, "Patient", h("span", { class: "hint" }, " (this session only)")), chip, body) : null;
+  const patientLine = () => {
+    const v = patient.get(); const parts: string[] = [];
+    if (v.weightKg) parts.push(`Weight ${v.weightKg} kg`);
+    if (v.ageYears) parts.push(`Age ${v.ageYears} years`);
+    return parts.join(" · ");
+  };
+  const foldStrip = (fold: boolean) => {
+    const line = patientLine();
+    const folded = fold && line !== "";
+    chip.hidden = !folded; body.hidden = folded;
+    chip.setAttribute("aria-expanded", String(!folded));
+    chip.replaceChildren(h("span", { class: "p-line" }, line), h("span", { class: "p-edit" }, "Edit"));
+    chip.setAttribute("aria-label", `Patient: ${line}. Edit`);
+  };
+  foldStrip(true);
+  chip.addEventListener("click", () => { foldStrip(false); pw.inp.focus(); });
+  strip?.addEventListener("focusout", (e) => {
+    const next = (e as FocusEvent).relatedTarget as Node | null;
+    if (next && strip.contains(next)) return;
+    if (!next && doc.activeElement && strip.contains(doc.activeElement)) return;
+    foldStrip(true);
+  });
 
   const favLabel = (on: boolean) => (on ? "★ Favourite" : "☆ Favourite");
   const fav = h("button", { type: "button", class: "fav", "aria-pressed": String(prefs.isFavourite(id)), "aria-label": `Favourite: ${spec.name}` }, favLabel(prefs.isFavourite(id)));
@@ -282,6 +311,8 @@ export function calcPage(ctx: Ctx, id: string, raw: RawForm): HTMLElement {
     h("p", { class: "disclaimer" }, DISCLAIMER),
     bar);
 
+  const texts = [...form.querySelectorAll<HTMLInputElement>('input[type="text"]')];
+  texts[texts.length - 1]?.setAttribute("enterkeyhint", "done");
   // A shared link with every required input filled computes straight away.
   if (spec.inputs.some((f) => startRaw[f.name] !== undefined) && parseForm(spec, startRaw).errors.length === 0) compute();
   else if (prefilled.size) live(false);
