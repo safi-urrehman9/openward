@@ -70,3 +70,9 @@ main.world { max-width: none; padding: 0; position: relative; }
 .world .w-rail button[aria-current="true"] { color: var(--fg); }
 .world .w-rail button[aria-current="true"] .dot { background: var(--accent); width: 20px; }
 .world .panel h1:focus, .world .panel h2:focus { outline: none; }
+
+/* Mobile and fallback: panels taller than a short screen scroll with the page instead of sticking */
+@media (max-height: 700px) { .world.is-3d .panel { position: static; } }
+.world .w-mode { color: var(--muted); font-size: .9rem; }
+.world .chip, .world .w-rail button { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { .world * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }

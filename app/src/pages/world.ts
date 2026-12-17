@@ -190,7 +190,10 @@ export function worldPage(ctx: Ctx): HTMLElement {
   });
   if (device && !use3D({ ...device, userOff: false })) motionBtn.hidden = true; // this device can't show it anyway
 
+  const why = !device ? "" : device.userOff ? "3D is off because you turned it off." : device.reducedMotion ? "3D is off because your device asks for less motion."
+    : device.saveData ? "3D is off because data saver is on." : !device.webgl2 ? "3D is off because this browser has no WebGL2." : !want3D ? "3D is off because this device looks low-powered." : "";
   const foot = h("footer", { class: "w-foot" },
+    why ? h("p", { class: "w-mode", id: "w-mode", role: "status" }, `${why} Every chapter works the same without it.`) : null,
     h("p", { class: "disclaimer" }, DISCLAIMER),
     h("p", {}, h("a", { href: "#/about" }, "About and privacy"), " · ", h("a", { href: "#/" }, "All tools")));
 

@@ -26,3 +26,24 @@
 .case-feedback q { font-style: italic; }
 .ok { color: var(--ok); font-weight: 650; }
 .muted { color: var(--muted); }
+
+/* ---- Learning 1.0: filters, progress, results, strip controls ---- */
+.filter { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
+.filter button { width: auto; min-height: 44px; padding: .35rem .85rem; }
+.filter button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); font-weight: 650; }
+.done-mark { color: var(--ok); font-weight: 650; font-size: .85em; }
+.empty { padding: .8rem .95rem; border: 1px dashed var(--line); border-radius: var(--r-box); color: var(--muted); }
+.case-progress { font-weight: 650; }
+.case-result, .leave-confirm { padding: .8rem .95rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--r-box); background: var(--surface); margin: 1rem 0; }
+.case-result[hidden], .leave-confirm[hidden] { display: none; }
+.leave-confirm button, .leave-confirm a.button { width: auto; min-height: 44px; display: inline-flex; align-items: center; padding: .35rem .85rem; }
+.ecg-scroll { -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; }
+.ecg-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ecg-paper.ecg-z2 { min-width: 1100px; }
+.ecg-paper.ecg-z3 { min-width: 1500px; }
+.ecg-controls { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.ecg-controls button { width: auto; min-height: 44px; padding: .35rem .8rem; }
+.ecg-cases a { min-height: 44px; display: inline-flex; align-items: center; }
+.case-list .calc-link { flex-direction: column; align-items: flex-start; gap: .15rem; }
+.case-list .calc-link .sub { white-space: normal; }
+@media (max-width: 640px) { .ecg-cases { columns: 1; } }

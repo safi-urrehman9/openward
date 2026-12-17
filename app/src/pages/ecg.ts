@@ -28,7 +28,35 @@ export function ecgPage({ h, doc, env, study }: Ctx, route: { id?: string; custo
       s("path", { d: p.minor, class: "grid-minor" }), s("path", { d: p.major, class: "grid-major" }));
     for (const t of p.traces) svg.append(s("path", { d: t.d, class: "ecg-trace", "data-lead": t.lead }), s("text", { x: t.labelX, y: t.labelY, class: "ecg-label" }, t.label));
     svg.append(s("path", { d: p.calibration, class: "ecg-trace ecg-cal" }));
-    return h("div", { class: "ecg-scroll" }, svg);
+    return h("div", { class: "ecg-scroll", id: "ecg-scroll", tabindex: "0", role: "region", "aria-label": `${label} Scroll with the arrow keys.` }, svg);
+  }
+
+  /** Zoom and scroll buttons: same actions as the arrow keys and pinch, for mouse, touch and keyboard. */
+  function stripControls(box: HTMLElement): HTMLElement {
+    const sizes = ["ecg-z1", "ecg-z2", "ecg-z3"];
+    const labels = ["Fit", "Large", "Largest"];
+    let z = 0;
+    const state = h("span", { class: "hint", role: "status", id: "ecg-zoom-state" }, "Size: Fit.");
+    const apply = (n: number) => {
+      z = Math.max(0, Math.min(sizes.length - 1, n));
+      const svg = box.querySelector("svg");
+      svg?.classList.remove(...sizes); svg?.classList.add(sizes[z]);
+      state.textContent = `Size: ${labels[z]}.`;
+      out.disabled = z === 0; inn.disabled = z === sizes.length - 1;
+    };
+    const inn = h("button", { type: "button", "data-zoom": "in", "aria-label": "Zoom strip in" }, "Zoom in +");
+    const out = h("button", { type: "button", "data-zoom": "out", "aria-label": "Zoom strip out", disabled: "" }, "Zoom out −");
+    inn.addEventListener("click", () => apply(z + 1));
+    out.addEventListener("click", () => apply(z - 1));
+    const scroll = (dir: number) => () => box.scrollBy?.({ left: dir * box.clientWidth * 0.6 });
+    const left = h("button", { type: "button", "data-scroll": "left", "aria-label": "Scroll strip left" }, "◀ Earlier");
+    const right = h("button", { type: "button", "data-scroll": "right", "aria-label": "Scroll strip right" }, "Later ▶");
+    left.addEventListener("click", scroll(-1)); right.addEventListener("click", scroll(1));
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "+" || e.key === "=") { apply(z + 1); e.preventDefault(); }
+      else if (e.key === "-") { apply(z - 1); e.preventDefault(); }
+    });
+    return h("div", { class: "ecg-controls actions", role: "group", "aria-label": "Strip controls" }, out, inn, left, right, state);
   }
 
   function ecgSources(): HTMLElement {
@@ -61,14 +89,16 @@ export function ecgPage({ h, doc, env, study }: Ctx, route: { id?: string; custo
 
   /** The strip is named in the reader's head, so the reader marks it; the mark sets the next review. */
   function selfGrade(c: EcgCase): HTMLElement {
+    const nextCase = ECG_CASES[ECG_CASES.indexOf(c) + 1];
     const status = h("p", { class: "hint", role: "status", id: "ecg-grade-status" });
     const box = h("div", { class: "actions", id: "ecg-grade" });
     const mark = (correct: boolean) => {
       const card = study.record(ecgItemId(c.id), correct);
       box.remove();
-      status.textContent = card ? `Saved on this device${correct ? "" : " as missed"}. Next review ${whenText(study.daysUntil(card))}.` : "This browser is not letting the app save progress.";
+      status.textContent = card ? `Saved on this device${correct ? "" : " as missed"}. Next review ${whenText(study.daysUntil(card))}.${correct ? "" : " Read the teaching points above, then try it again later."}` : "This browser is not letting the app save progress.";
+      status.append(" ", nextCase ? h("a", { href: `#/ecg/${nextCase.id}`, id: "ecg-after-next" }, `Next strip: ${nextCase.level}`) : h("a", { href: "#/ecg", id: "ecg-after-next" }, "All strips"));
     };
-    box.append(h("span", {}, "Did you name it right? "),
+    box.append(h("span", { id: "ecg-grade-q" }, "Compare with the answer above. Did you name it right? "),
       h("button", { type: "button", "data-grade": "right", onclick: () => mark(true) }, "I named it right"),
       h("button", { type: "button", "data-grade": "missed", onclick: () => mark(false) }, "I missed it"));
     return h("div", {}, box, status);
@@ -87,13 +117,14 @@ export function ecgPage({ h, doc, env, study }: Ctx, route: { id?: string; custo
     const reveal = h("button", { type: "button", id: "ecg-reveal", class: "primary", "aria-controls": "ecg-answer-slot",
       onclick: () => { slot.replaceChildren(answerBlock(c.params, c, c.sex), selfGrade(c)); reveal.remove(); (slot.firstChild as HTMLElement | null)?.focus?.(); } }, "Show answer");
     const i = ECG_CASES.indexOf(c);
+    const strip = paper(c.params, `ECG strip ${i + 1}: six limb leads and a lead II rhythm strip, 25 mm/s, 10 mm/mV.`);
     const next = ECG_CASES[i + 1];
     return h("main", { id: "main" },
       h("p", { class: "crumb" }, h("a", { href: "#/ecg" }, "ECG simulator"), ` · case ${i + 1} of ${ECG_CASES.length} · ${c.level}`),
       h("h1", {}, `Strip ${i + 1}`),
       markButton(ecgItemId(c.id)),
       h("p", { class: "lede" }, c.question, c.sex ? ` The patient is a ${c.sex === "female" ? "woman" : "man"}.` : ""),
-      paper(c.params, `ECG strip ${i + 1}: six limb leads and a lead II rhythm strip, 25 mm/s, 10 mm/mV.`),
+      strip, stripControls(strip),
       h("p", { class: "hint" }, "Small squares are 1 mm (40 ms, 0.1 mV); large squares are 5 mm (200 ms, 0.5 mV). Scroll sideways on a small screen."),
       h("details", {}, h("summary", {}, "Text description of the strip"), h("pre", { class: "ecg-text" }, quizText)),
       reveal, slot,
@@ -112,7 +143,8 @@ export function ecgPage({ h, doc, env, study }: Ctx, route: { id?: string; custo
       const params: EcgParams = { rhythm, rate: n("rate")!, atrialRate: n("atrialRate"), conduction: n("conduction"), prMs: n("prMs")!, qrsMs: n("qrsMs")!, qtMs: n("qtMs")!, axisDeg: n("axisDeg")! };
       const sex = v.sex === "female" || v.sex === "male" ? v.sex : undefined;
       try {
-        out.replaceChildren(paper(params, `Custom ECG strip: ${RHYTHM_NAMES[rhythm]}.`), answerBlock(params, undefined, sex),
+        const strip = paper(params, `Custom ECG strip: ${RHYTHM_NAMES[rhythm]}.`);
+        out.replaceChildren(strip, stripControls(strip), answerBlock(params, undefined, sex),
           h("details", {}, h("summary", {}, "Text description of the strip"), h("pre", { class: "ecg-text" }, describeStrip(params, { sex }).text)));
       } catch (e) {
         out.replaceChildren(h("p", { class: "warn danger", role: "alert" }, h("strong", {}, "Cannot draw this strip. "), e instanceof Error ? e.message : String(e)));
@@ -156,13 +188,32 @@ export function ecgPage({ h, doc, env, study }: Ctx, route: { id?: string; custo
       return words ? h("span", { class: "sub", "data-ecg-state": id }, ` (${words})`) : null;
     };
     const levels: EcgCase["level"][] = ["basic", "intermediate", "advanced"];
+    const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
+    let filter: EcgCase["level"] | "all" = "all";
+    const tried = ECG_CASES.filter((c) => cards[ecgItemId(c.id)]).length;
+    const groups = h("div", { id: "ecg-groups" });
+    const count = h("p", { class: "hint", role: "status", id: "ecg-count" });
+    const draw = () => {
+      const shown = ECG_CASES.filter((c) => filter === "all" || c.level === filter);
+      count.textContent = `${shown.length} of ${ECG_CASES.length} strips shown.`;
+      if (!shown.length) { groups.replaceChildren(h("p", { class: "empty" }, "No strips at this level.")); return; }
+      groups.replaceChildren(...levels.filter((lv) => filter === "all" || filter === lv).map((lv) => h("section", {}, h("h2", {}, cap(lv)),
+        h("ol", { class: "ecg-cases" }, ...ECG_CASES.filter((c) => c.level === lv).map((c) =>
+          h("li", {}, h("a", { href: `#/ecg/${c.id}`, "data-ecg-case": c.id }, `Strip ${ECG_CASES.indexOf(c) + 1}`), stripState(c.id)))))));
+    };
+    const chips = h("div", { class: "filter", role: "group", "aria-label": "Level" },
+      ...(["all", ...levels] as const).map((lv) => {
+        const b = h("button", { type: "button", "data-level": lv, "aria-pressed": String(lv === "all") }, lv === "all" ? "All levels" : cap(lv));
+        b.addEventListener("click", () => { filter = lv; draw(); for (const x of chips.querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b)); });
+        return b;
+      }));
+    draw();
     return h("main", { id: "main" },
       h("h1", {}, "ECG simulator"),
       h("p", { class: "lede" }, `${ECG_CASES.length} practice strips: name the rhythm, then check the answer, the measurements and the guideline limits behind them. Six limb leads and a lead II rhythm strip, drawn from a heart-vector model on this device.`),
       h("p", {}, h("a", { href: "#/ecg/custom", class: "calc-link", id: "ecg-build" }, h("span", { class: "name" }, "Build your own strip"), h("span", { class: "sub" }, "Choose the rhythm, rate, intervals and axis."))),
-      ...levels.map((lv) => h("section", {}, h("h2", {}, lv[0].toUpperCase() + lv.slice(1)),
-        h("ol", { class: "ecg-cases" }, ...ECG_CASES.filter((c) => c.level === lv).map((c) =>
-          h("li", {}, h("a", { href: `#/ecg/${c.id}`, "data-ecg-case": c.id }, `Strip ${ECG_CASES.indexOf(c) + 1}`), stripState(c.id)))))),
+      h("p", { class: "hint", id: "ecg-tried" }, `${tried} of ${ECG_CASES.length} strips tried.`),
+      chips, count, groups,
       ecgSources());
   }
 
