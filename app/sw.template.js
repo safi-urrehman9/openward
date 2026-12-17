@@ -20,8 +20,9 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Cache first: the app never needs the network once installed. Only same-origin GETs are handled;
-// the app makes no other requests.
+// Cache first: the app never needs the network once installed. Only same-origin GETs are handled; the app makes
+// no other requests. Pages (navigations) try the cache, then the network, then the app shell, so a path that has no
+// file yet (the legal pages before they exist, an old bookmark) still opens the app, also with no signal.
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
@@ -29,7 +30,12 @@ self.addEventListener("fetch", (event) => {
     caches.open(CACHE).then(async (cache) => {
       const hit = await cache.match(req, { ignoreSearch: true });
       if (hit) return hit;
-      if (req.mode === "navigate") { const shell = await cache.match("./index.html"); if (shell) return shell; }
+      if (req.mode === "navigate") {
+        const page = await cache.match(new URL(req.url).pathname.replace(/\/$/, "") + ".html");
+        if (page) return page;
+        try { const res = await fetch(req); if (res.ok) return res; } catch { /* offline */ }
+        return (await cache.match("./index.html")) || Response.error();
+      }
       return fetch(req);
     }),
   );

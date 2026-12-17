@@ -30,3 +30,12 @@ The app is laid out for phones, tablets, laptops and desktops, in portrait and l
 ## Cost
 
 Cloudflare Workers free plan; static asset requests are free. Check Cloudflare's current Workers limits before a big change; this app is about 60 files.
+
+## Installing the web app (no app store)
+
+The app is an installable web app. `npm run build` draws the icons (any and maskable 192/512, a 180 px Apple icon) and an iOS splash image for each common iPhone size into `app/build/icons/`, so no binary files live in the repo. The service worker precaches the app shell and all pages, falls back to the shell when offline, and is versioned by a hash of the build.
+
+- Android and desktop Chrome: after the second visit a banner offers Install (never on the first visit or on the Emergency screen; "Not now" is remembered for 30 days under `ow.install`).
+- iPhone Safari: a one-time card with three steps for Add to Home Screen. Other iOS browsers get no card.
+- Neither shows once the app is installed.
+- Not verified here: the iOS install itself, splash images on a real iPhone, and the Chrome install prompt. Headless browsers cannot do these; test on a phone after each deploy.
