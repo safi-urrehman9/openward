@@ -314,7 +314,7 @@ await journey("antibiotics", async ({ page, shot, fail }) => {
     await page.locator("#abx-seg a", { hasText: new RegExp(`^${label}$`) }).click();
     await page.waitForFunction((h) => location.hash.startsWith(h), hash);
     await page.waitForSelector("#abx-seg");
-    if ((await text(page, "#abx-seg [aria-current='page']")) !== label) fail(`${label}: aria-current wrong`);
+    await page.locator("#abx-seg [aria-current='page']", { hasText: new RegExp(`^${label}$`) }).waitFor({ timeout: 3000 }).catch(() => fail(`${label}: aria-current wrong`));
     if (!(await page.locator("[aria-current='page']", { hasText: "Antibiotics" }).count())) fail(`${label}: Antibiotics tab not current`);
   }
   // regimens search

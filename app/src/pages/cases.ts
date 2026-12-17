@@ -120,7 +120,7 @@ export function casesPage({ h, study }: Ctx, id?: string): HTMLElement {
         resultEl.hidden = false;
         resultEl.replaceChildren(h("h2", {}, "Case finished"),
           h("p", { class: "ok" }, scored ? `${right} of ${scored} scored questions right.` : "No scored questions in this case."),
-          h("p", {}, "Open the full working below to see why each answer is what it is."),
+          h("p", {}, "The full working below shows why each answer is right."),
           h("p", {}, nextCase ? h("a", { href: `#/cases/${nextCase.id}` }, `Next case: ${nextCase.title}`) : null, nextCase ? " · " : "", h("a", { href: "#/cases" }, "All cases")));
       }
     };
