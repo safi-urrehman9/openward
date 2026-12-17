@@ -16,16 +16,19 @@ mkdirSync(out, { recursive: true });
 execFileSync(process.execPath, [join(root, "node_modules", "typescript", "bin", "tsc"), "-p", join(root, "app", "tsconfig.json")], { stdio: "inherit" });
 cpSync(join(root, "app", "static"), out, { recursive: true });
 
-// ---- icons: drawn here so the repo holds no binary files ----
+// ---- icons and iOS splash screens: drawn here so the repo holds no binary files ----
 const TEAL = [30, 107, 102, 255], PAPER = [250, 245, 234, 255], CLEAR = [0, 0, 0, 0]; // the Calm Study mark (1.0)
-function pixel(x, y, n, maskable) {
-  const u = x / n, v = y / n;
-  const r = maskable ? 0 : 0.22, inset = maskable ? 0 : 0.02; // rounded square, or full bleed for maskable
+// The mark on a unit square: `inset`/`r` round the tile, `half` is the plus arm length, `thick` its half width.
+function mark(u, v, { r, inset, half, thick }) {
   const cx = Math.min(Math.max(u, inset + r), 1 - inset - r), cy = Math.min(Math.max(v, inset + r), 1 - inset - r);
   if (u < inset || v < inset || u > 1 - inset || v > 1 - inset || (r && Math.hypot(u - cx, v - cy) > r)) return CLEAR;
-  const plus = (Math.abs(u - 0.5) < 0.075 && Math.abs(v - 0.5) < 0.26) || (Math.abs(v - 0.5) < 0.075 && Math.abs(u - 0.5) < 0.26);
+  const plus = (Math.abs(u - 0.5) < thick && Math.abs(v - 0.5) < half) || (Math.abs(v - 0.5) < thick && Math.abs(u - 0.5) < half);
   return plus ? PAPER : TEAL; // a plus: the ward's sign
 }
+const SHAPES = {
+  any: { r: 0.22, inset: 0.02, half: 0.26, thick: 0.075 },
+  full: { r: 0, inset: 0, half: 0.2, thick: 0.06 }, // maskable and apple-touch: full bleed, the plus well inside the 80% safe zone
+};
 const crcTable = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
 const crc32 = (buf) => { let c = 0xffffffff; for (const b of buf) c = crcTable[(c ^ b) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
 function chunk(type, data) {
@@ -34,20 +37,40 @@ function chunk(type, data) {
   const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(td));
   return Buffer.concat([len, td, crc]);
 }
-function png(n, maskable) {
-  const raw = Buffer.alloc(n * (n * 4 + 1));
-  for (let y = 0; y < n; y++) {
-    raw[y * (n * 4 + 1)] = 0;
-    for (let x = 0; x < n; x++) Buffer.from(pixel(x + 0.5, y + 0.5, n, maskable)).copy(raw, y * (n * 4 + 1) + 1 + x * 4);
+/** Encodes a w x h RGBA PNG; `at(x, y)` returns [r, g, b, a] for a pixel centre. */
+function encode(w, h, at) {
+  const stride = w * 4 + 1, raw = Buffer.alloc(h * stride);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) { const c = at(x + 0.5, y + 0.5); const o = y * stride + 1 + x * 4; raw[o] = c[0]; raw[o + 1] = c[1]; raw[o + 2] = c[2]; raw[o + 3] = c[3]; }
   }
-  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(n, 0); ihdr.writeUInt32BE(n, 4); ihdr[8] = 8; ihdr[9] = 6;
+  const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 6;
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", ihdr), chunk("IDAT", deflateSync(raw, { level: 9 })), chunk("IEND", Buffer.alloc(0))]);
 }
+/** The mark averaged over 3x3 samples a pixel, so edges are smooth. */
+function shaded(u, v, px, shape) {
+  let r = 0, g = 0, b = 0, a = 0;
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+    const c = mark(u + ((i - 1) / 3) / px, v + ((j - 1) / 3) / px, shape);
+    r += c[0] * c[3]; g += c[1] * c[3]; b += c[2] * c[3]; a += c[3];
+  }
+  return a === 0 ? CLEAR : [Math.round(r / a), Math.round(g / a), Math.round(b / a), Math.round(a / 9)];
+}
+const iconPng = (n, shape) => encode(n, n, (x, y) => shaded(x / n, y / n, n, shape));
+const onPaper = (c) => { const a = c[3] / 255; return [0, 1, 2].map((i) => Math.round(c[i] * a + PAPER[i] * (1 - a))).concat(255); };
+/** Splash for iOS: the Calm Day background with the rounded mark centred, about 22% of the short side. */
+function splashPng(w, h) {
+  const side = Math.round(Math.min(w, h) * 0.22), x0 = Math.round((w - side) / 2), y0 = Math.round((h - side) / 2 - h * 0.03);
+  return encode(w, h, (x, y) => (x < x0 || y < y0 || x >= x0 + side || y >= y0 + side) ? PAPER : onPaper(shaded((x - x0) / side, (y - y0) / side, side, SHAPES.any)));
+}
 mkdirSync(join(out, "icons"), { recursive: true });
-writeFileSync(join(out, "icons", "icon-192.png"), png(192, false));
-writeFileSync(join(out, "icons", "icon-512.png"), png(512, true));
-writeFileSync(join(out, "icons", "icon.svg"),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="2" y="2" width="96" height="96" rx="22" fill="#1E6B66"/><rect x="42.5" y="24" width="15" height="52" fill="#FAF5EA"/><rect x="24" y="42.5" width="52" height="15" fill="#FAF5EA"/></svg>\n`);
+writeFileSync(join(out, "icons", "icon-192.png"), iconPng(192, SHAPES.any));
+writeFileSync(join(out, "icons", "icon-512.png"), iconPng(512, SHAPES.any));
+writeFileSync(join(out, "icons", "maskable-192.png"), iconPng(192, SHAPES.full));
+writeFileSync(join(out, "icons", "maskable-512.png"), iconPng(512, SHAPES.full));
+writeFileSync(join(out, "icons", "apple-touch-icon.png"), iconPng(180, SHAPES.full)); // iOS rounds the corners itself
+cpSync(join(root, "assets", "icon.svg"), join(out, "icons", "icon.svg"));
+// Portrait phones, device pixels. index.html names each one with a media query for its CSS size and pixel ratio.
+for (const [w, h] of [[1320, 2868], [1206, 2622], [1290, 2796], [1179, 2556], [1284, 2778], [1170, 2532], [1125, 2436], [1242, 2688], [828, 1792], [1242, 2208], [750, 1334]]) writeFileSync(join(out, "icons", `splash-${w}x${h}.png`), splashPng(w, h));
 
 // ---- service worker ----
 const files = [];
@@ -59,7 +82,7 @@ for (const a of assets) hash.update(a).update(readFileSync(join(out, a)));
 const version = hash.digest("hex").slice(0, 12);
 const sw = readFileSync(join(root, "app", "sw.template.js"), "utf8")
   .replace("__CACHE__", JSON.stringify(`cc-${version}`))
-  .replace("__FILES__", JSON.stringify(["./", ...assets.map((a) => `./${a}`)], null, 2));
+  .replace("__FILES__", JSON.stringify(["./", ...assets.filter((a) => !a.includes("/splash-")).map((a) => `./${a}`)], null, 2)); // iOS fetches splash images itself; they stay out of the cache
 writeFileSync(join(out, "sw.js"), sw);
 
 const jsBytes = assets.filter((a) => a.endsWith(".js")).reduce((n, a) => n + statSync(join(out, a)).size, 0);
