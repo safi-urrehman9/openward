@@ -258,7 +258,7 @@ export function calcPage(ctx: Ctx, id: string, raw: RawForm): HTMLElement {
   ctx.track(import("../../../test/vectors.js").then(({ VECTORS }) => {
     const examples = VECTORS.filter((v) => v.calc === id);
     exSummary.textContent = `Worked examples from the test suite (${examples.length})`;
-    exList.replaceChildren(...examples.map((v) => h("li", {}, h("a", { href: encodeShare(id, v.input) }, v.name))));
+    exList.replaceChildren(...examples.map((v) => h("li", {}, h("a", { href: encodeShare(id, v.input), class: "tap" }, v.name))));
     if (!examples.length) exBox.remove();
   }));
   const calcInput = h("div", { class: "calc-input" }, strip, form);
@@ -273,7 +273,7 @@ export function calcPage(ctx: Ctx, id: string, raw: RawForm): HTMLElement {
     compute(); t.blur(); (doc.getElementById("result") as HTMLElement | null)?.scrollIntoView?.({ block: "start" });
   });
   // Back goes to where the user came from (Emergency, the list, a search); a direct visit falls back to the list.
-  const backLink = h("a", { href: fromEmergency ? "#/emergency" : "#/calcs", "data-back": "" }, fromEmergency ? "← Emergency" : cameFromApp() ? "← Back" : "← Calculators");
+  const backLink = h("a", { href: fromEmergency ? "#/emergency" : "#/calcs", "data-back": "", class: "tap" }, fromEmergency ? "← Emergency" : cameFromApp() ? "← Back" : "← Calculators");
   backLink.addEventListener("click", (e) => { if (cameFromApp() && doc.defaultView) { e.preventDefault(); doc.defaultView.history.back(); } });
   // In an emergency the inputs come first; the explanation moves below the answer (the status chip and review line stay on top).
   const compact = urgent || fromEmergency;

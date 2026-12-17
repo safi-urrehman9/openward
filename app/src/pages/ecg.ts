@@ -132,7 +132,7 @@ export function ecgPage({ h, doc, env, study }: Ctx, route: { id?: string; custo
       h("p", { class: "hint" }, "Small squares are 1 mm (40 ms, 0.1 mV); large squares are 5 mm (200 ms, 0.5 mV). Scroll sideways on a small screen."),
       h("details", {}, h("summary", {}, "Text description of the strip"), h("pre", { class: "ecg-text" }, quizText)),
       slot, revealBar,
-      next ? h("p", {}, h("a", { href: `#/ecg/${next.id}` }, `Next strip: ${next.level}`)) : h("p", {}, h("a", { href: "#/ecg" }, "Back to all strips")),
+      next ? h("p", {}, h("a", { href: `#/ecg/${next.id}`, class: "tap" }, `Next strip: ${next.level}`)) : h("p", {}, h("a", { href: "#/ecg", class: "tap" }, "Back to all strips")),
       ecgSources());
   }
 

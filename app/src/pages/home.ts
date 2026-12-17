@@ -114,6 +114,6 @@ export function progressRows({ h, study }: Ctx): HTMLElement[] {
       h("span", { class: "visually-hidden" }, `${unit} tried, ${p.learned} learned`));
   };
   return [
-    h("div", { class: "section-head" }, h("h2", { id: "learn-progress-h" }, "Learning progress"), h("a", { href: "#/study", class: "hint-link" }, "Study")),
+    h("div", { class: "section-head" }, h("h2", { id: "learn-progress-h" }, "Learning progress"), h("a", { href: "#/study", class: "hint-link tap" }, "Study")),
     h("ul", { class: "progress-rows" }, row("cases", "Cases", "case", "cases"), row("ecg", "Rhythms", "ecg", "rhythms"), row("drugs", "Drugs", "drug", "drugs"))];
 }

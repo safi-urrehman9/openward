@@ -1,7 +1,7 @@
 /* ---- Top bar: mark, name and line on the left, menu on the right ---- */
 .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   padding: .6rem max(1rem, env(safe-area-inset-right)) .6rem max(1rem, env(safe-area-inset-left)); min-height: 64px; background: var(--bg); border-bottom: 1px solid var(--line); }
-.brand-link { display: flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--fg); min-width: 0; }
+.brand-link { min-height: 48px; display: flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--fg); min-width: 48px; }
 .mark { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 14px; background: var(--accent); color: var(--accent-fg); }
 .mark svg.icon { width: 24px; height: 24px; stroke-width: 2.6; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
@@ -17,10 +17,10 @@
 .menu-note { margin: .5rem .8rem .3rem; font-size: .82rem; color: var(--muted); }
 
 /* ---- Six tabs at the foot of every screen, on every width ---- */
-.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0;
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: grid; grid-template-columns: repeat(6, minmax(max-content, 1fr)); gap: 0;
   height: calc(var(--tabs-h) + env(safe-area-inset-bottom)); padding: 6px max(2px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(2px, env(safe-area-inset-left));
   background: var(--surface); border-top: 1px solid var(--line); }
-.tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; min-height: 56px; border-radius: 16px; text-decoration: none; color: var(--muted); font-size: .75rem; line-height: 1.15; font-weight: 600; letter-spacing: -.025em; }
+.tab { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 44px; padding: 0 2px; min-height: 56px; border-radius: 16px; text-decoration: none; color: var(--muted); font-size: .75rem; line-height: 1.15; font-weight: 600; letter-spacing: -.025em; }
 .tab span { padding: 0; }
 .tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tab svg.icon { width: 26px; height: 26px; }
@@ -128,3 +128,7 @@ html { scroll-padding-bottom: calc(var(--tabs-h) + 1.5rem + env(safe-area-inset-
 .rail-more .theme-seg, .menu .theme-seg { margin-top: .35rem; }
 .theme-wrap { margin-top: .35rem; }
 .theme-wrap .theme-title { margin: .4rem .8rem 0; font-size: .82rem; color: var(--muted); }
+
+/* Links that stand on their own line (back, next, list links) get a full touch target; links inside a sentence stay inline. */
+a.tap { display: inline-flex; align-items: center; min-height: 44px; }
+#cases-back, a[data-back] { text-decoration: none; font-weight: 600; }

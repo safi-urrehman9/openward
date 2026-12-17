@@ -311,6 +311,6 @@ function quizPage(ctx: Ctx, only?: string): HTMLElement {
     progress, bar,
     h("ol", { class: "quiz", id: "quiz" }, ...items), score,
     h("div", { class: "quiz-dock" }, next),
-    only ? h("p", {}, h("a", { href: "#/study" }, "Back to Study")) : h("p", {}, h("a", { href: "#/drugs" }, "Browse all drugs")),
+    only ? h("p", {}, h("a", { href: "#/study", class: "tap" }, "Back to Study")) : h("p", {}, h("a", { href: "#/drugs", class: "tap" }, "Browse all drugs")),
     h("p", { class: "disclaimer" }, DISCLAIMER));
 }

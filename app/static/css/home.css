@@ -23,7 +23,7 @@ ul.practice:empty { min-height: 9rem; border: 1px dashed var(--line); border-rad
 .practice-card[data-area="ecg"] { border-top-color: var(--c-ecg); } .practice-card[data-area="ecg"] .kind { color: var(--c-ecg); }
 .practice-card[data-area="abx"] { border-top-color: var(--c-abx); } .practice-card[data-area="abx"] .kind { color: var(--c-abx); }
 .practice-card[data-area="review"] { border-top-color: var(--c-review); } .practice-card[data-area="review"] .kind { color: var(--c-review); }
-ul.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+ul.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .chip { display: inline-flex; align-items: center; min-height: 48px; padding: .4rem .9rem; border-radius: 20px; background: var(--chip); border: 1px solid var(--line); color: var(--fg); text-decoration: none; font-size: .92rem; font-weight: 600; }
 .chip.all { color: var(--accent); }
 .continue-card { min-height: 64px; justify-content: center; display: flex; flex-direction: column; gap: .15rem; padding: .85rem .95rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--r-box); background: var(--surface); color: var(--fg); text-decoration: none; }
@@ -31,7 +31,7 @@ ul.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wr
 .continue-card .sub { font-size: .86rem; color: var(--muted); }
 .learn-progress, .week { margin-top: 1rem; }
 .learn-progress:empty { display: none; }
-.hint-link { font-size: .85rem; }
+.hint-link { font-size: .9rem; min-width: 44px; justify-content: center; }
 ul.progress-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 ul.progress-rows li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 4.5rem; align-items: center; gap: .75rem; padding: .6rem .85rem; border: 1px solid var(--line); border-radius: var(--r-box); background: var(--surface); }
 ul.progress-rows .count { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; }

@@ -79,7 +79,7 @@ function audit({ primary, wantPrimary }) {
   for (let i = 0; i < targets.length; i++) for (let j = i + 1; j < targets.length; j++) {
     const a = targets[i], c = targets[j];
     if (a.contains(c) || c.contains(a)) continue;
-    const fixedA = !!a.closest(".tabs, .calc-bar, .install, .toast, .case-bar, .quiz-dock, .top, .rail"), fixedC = !!c.closest(".tabs, .calc-bar, .install, .toast, .case-bar, .quiz-dock, .top, .rail");
+    const fixedA = !!a.closest(".tabs, .calc-bar, .install, .toast, .case-bar, .quiz-dock, .top, .rail, .calc-filter, .filter-bar, .drug-head"), fixedC = !!c.closest(".tabs, .calc-bar, .install, .toast, .case-bar, .quiz-dock, .top, .rail, .calc-filter, .filter-bar, .drug-head");
     if (fixedA !== fixedC) continue; // content scrolling under a bar is the covered check's business
     const A = a.getBoundingClientRect(), B = c.getBoundingClientRect();
     const dx = Math.max(0, A.left - B.right, B.left - A.right), dy = Math.max(0, A.top - B.bottom, B.top - A.bottom);
@@ -108,6 +108,9 @@ function audit({ primary, wantPrimary }) {
     if (fs < 12) out.small.push(`${label(e)} ${fs}px`);
   }
 
+  // 4b. labels cut off by an ellipsis or overflow:hidden on controls and tab labels
+  out.clip = [...document.querySelectorAll("a, button, .tab span, label, summary")].filter((e) => shown(e) && !e.closest("[hidden]") && getComputedStyle(e).overflowX !== "visible" && e.scrollWidth > e.clientWidth + 1 && !e.closest(".cat-chips, .dchips")).map((e) => `${label(e)} ${e.scrollWidth}>${e.clientWidth}`);
+
   // 5. last content element against fixed or sticky bars, at the bottom of the page
   const bars = [...document.querySelectorAll("body *")].filter((e) => { const cs = getComputedStyle(e); return (cs.position === "fixed" || cs.position === "sticky") && shown(e) && e.getBoundingClientRect().bottom > vh * 0.5 && e.getBoundingClientRect().top > vh * 0.3 && cs.bottom !== "auto"; });
   const main = document.getElementById("main");
@@ -128,7 +131,7 @@ function audit({ primary, wantPrimary }) {
   if (wantPrimary) {
     const p = primary ? [...document.querySelectorAll(primary)].find(shown) : null;
     if (!p) out.primary = `primary action ${primary} not found`;
-    else { const b = p.getBoundingClientRect(); if (b.top < vh * 0.45 || b.bottom > vh + 0.5) out.primary = `${label(p)} spans ${Math.round(b.top)}-${Math.round(b.bottom)} of ${vh}px (needs to start below ${Math.round(vh * 0.45)})`; }
+    else { const b = p.getBoundingClientRect(); const tabsTop = document.querySelector(".tabs")?.getBoundingClientRect().top ?? vh; if (b.top < vh * 0.45 || b.bottom > Math.min(vh, tabsTop) + 0.5) out.primary = `${label(p)} spans ${Math.round(b.top)}-${Math.round(b.bottom)} of ${vh}px, tab bar from ${Math.round(tabsTop)} (needs to start below ${Math.round(vh * 0.45)} and end above the tab bar)`; }
   }
 
   // 7. safe areas: fixed or sticky bars at the edges must use env(safe-area-inset-*)
@@ -163,7 +166,8 @@ for (const size of SIZES) for (const theme of THEMES) {
     if (route.seed) await page.evaluate((s) => localStorage.setItem("cc.study.v1", s), route.seed); else await page.evaluate(() => localStorage.removeItem("cc.study.v1"));
     await page.goto(BASE + "#" + route.r); await page.reload(); await page.waitForSelector("#main h1, #main h2", { timeout: 8000 }).catch(() => {});
     await page.waitForTimeout(350);
-    // top of page: primary action position
+    // top of page (a case is scrolled to its first question: the sticky bar belongs to that section): primary action position
+    if (route.prep) { await page.evaluate(route.prep); await page.waitForTimeout(250); }
     const top = await page.evaluate(audit, { primary: route.primary, wantPrimary: !!route.primary });
     // bottom of page: covered content
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(250);
@@ -175,6 +179,7 @@ for (const size of SIZES) for (const theme of THEMES) {
     add("target<44", [...new Set([...top.targets, ...bottom.targets])]);
     add("input<16px", [...new Set([...top.inputs, ...bottom.inputs])]);
     add("text<12px", [...new Set([...top.small, ...bottom.small])]);
+    add("label clipped", [...new Set([...(top.clip ?? []), ...(bottom.clip ?? [])])]);
     add("covered", bottom.covered);
     add("primary", top.primary);
     add("safe-area", [...new Set([...top.safe, ...bottom.safe])]);

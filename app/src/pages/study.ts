@@ -49,9 +49,9 @@ export function studyPage({ h, env, study }: Ctx): HTMLElement {
 
   // ---- bookmarks ----
   const marks: HTMLElement[] = [];
-  for (const c of NEURO_CASES) if (data.marks.includes(caseMarkId(c.id))) marks.push(h("li", {}, h("a", { href: `#/cases/${c.id}`, "data-mark": caseMarkId(c.id) }, c.title)));
-  ECG_CASES.forEach((c, i) => { if (data.marks.includes(ecgItemId(c.id))) marks.push(h("li", {}, h("a", { href: `#/ecg/${c.id}`, "data-mark": ecgItemId(c.id) }, `ECG strip ${i + 1} (${c.level})`))); });
-  for (const d of DRUGS) if (data.marks.includes(drugItemId(d.id))) marks.push(h("li", {}, h("a", { href: `#/drugs/${d.id}`, "data-mark": drugItemId(d.id) }, `${d.name} (drug page)`)));
+  for (const c of NEURO_CASES) if (data.marks.includes(caseMarkId(c.id))) marks.push(h("li", {}, h("a", { href: `#/cases/${c.id}`, class: "tap", "data-mark": caseMarkId(c.id) }, c.title)));
+  ECG_CASES.forEach((c, i) => { if (data.marks.includes(ecgItemId(c.id))) marks.push(h("li", {}, h("a", { href: `#/ecg/${c.id}`, class: "tap", "data-mark": ecgItemId(c.id) }, `ECG strip ${i + 1} (${c.level})`))); });
+  for (const d of DRUGS) if (data.marks.includes(drugItemId(d.id))) marks.push(h("li", {}, h("a", { href: `#/drugs/${d.id}`, class: "tap", "data-mark": drugItemId(d.id) }, `${d.name} (drug page)`)));
   const favCount = new Prefs(env.storage).favourites().length;
 
   // ---- backup ----

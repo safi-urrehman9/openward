@@ -177,7 +177,7 @@ export function casesPage({ h, study }: Ctx, id?: string): HTMLElement {
     };
     c.steps.forEach((st, i) => steps.push(stepBlock(c, st, i, onAnswer, goNext, i === total - 1)));
     const confirmBox = h("div", { class: "leave-confirm", id: "leave-confirm", role: "alertdialog", "aria-labelledby": "leave-q", hidden: "" });
-    const back = h("a", { href: "#/cases", id: "cases-back" }, "All cases");
+    const back = h("a", { href: "#/cases", id: "cases-back", class: "tap" }, "← All cases");
     back.addEventListener("click", (e) => {
       if (answered.size === 0 || answered.size === total) return;
       e.preventDefault();

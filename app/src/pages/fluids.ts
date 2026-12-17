@@ -21,6 +21,6 @@ export function fluidsPage({ h, prefs }: Ctx): HTMLElement {
       h("p", { class: "lede" }, "Sodium plus potassium per litre, as used by the sodium correction calculator."),
       h("table", { class: "fluid-table" }, h("thead", {}, h("tr", {}, h("th", {}, "Fluid"), h("th", {}, "mmol/L"))),
         h("tbody", {}, ...rows.map((m) => h("tr", {}, h("td", {}, m[1]), h("td", {}, m[2])))))] : []),
-    h("p", {}, h("a", { href: "#/calcs" }, `All ${CALCULATORS.length} calculators`)),
+    h("p", {}, h("a", { href: "#/calcs", class: "tap" }, `All ${CALCULATORS.length} calculators`)),
     h("p", { class: "disclaimer" }, DISCLAIMER));
 }

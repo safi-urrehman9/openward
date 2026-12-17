@@ -22,7 +22,7 @@ ul.chips li.chip { font-weight: 500; }
 .drugs .sub, .drug-page .sub, .drugs .hint, .drug-page .hint { font-size: 1rem; }
 
 /* segmented control: four views of the Antibiotics tab, 56 px segments */
-nav.seg ul { list-style: none; margin: .5rem 0 .9rem; padding: 4px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; border: 1px solid var(--line); border-radius: var(--r-box); background: var(--surface); }
+nav.seg ul { list-style: none; margin: .5rem 0 .9rem; padding: 4px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; border: 1px solid var(--line); border-radius: var(--r-box); background: var(--surface); }
 nav.seg a { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 .25rem; border-radius: var(--r-ctl); color: var(--muted); text-decoration: none; font-weight: 650; font-size: 1rem; }
 nav.seg a[aria-current="page"] { background: var(--accent-soft); color: var(--fg); box-shadow: inset 0 -3px 0 var(--accent); }
 nav.seg a:hover { color: var(--fg); }
@@ -34,7 +34,7 @@ nav.seg a:hover { color: var(--fg); }
 .dchip { display: inline-flex; align-items: center; gap: .3rem; flex: none; min-height: 48px; padding: .2rem .95rem; border: 1px solid var(--line); border-radius: var(--r-ctl); background: var(--chip); color: var(--fg); font-size: 1rem; font-weight: 600; white-space: nowrap; }
 button.dchip { cursor: pointer; }
 button.dchip[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
-.dchip.static { min-height: 40px; font-size: .95rem; font-weight: 650; }
+.dchip.static { min-height: 44px; font-size: .95rem; font-weight: 650; }
 .result-count { margin: .7rem 0 0; color: var(--muted); font-size: 1rem; }
 .drugs .group-label { font-size: 1.05rem; margin: 1.3rem 0 .5rem; color: var(--muted); font-family: var(--font-text); font-weight: 700; }
 .drug-link { min-height: 72px; padding: .8rem 1rem; }
@@ -53,7 +53,7 @@ svg.st-icon { width: 1.1em; height: 1.1em; stroke-width: 2.6; stroke: currentCol
 .head-row { display: flex; align-items: center; gap: .6rem; min-height: 52px; }
 .head-row h1 { flex: 1; min-width: 0; margin: 0; font-size: 1.25rem; line-height: 1.15; overflow-wrap: anywhere; }
 .drug-head a.back { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; margin-left: -.5rem; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
-.head-row .dchip.status { flex: none; min-height: 40px; }
+.head-row .dchip.status { flex: none; min-height: 44px; }
 .head-meta { display: flex; margin-top: .5rem; align-items: center; justify-content: space-between; gap: .6rem; }
 .head-meta .head-sub { flex: 1; min-width: 0; margin: 0; color: var(--muted); font-size: 1rem; }
 .head-meta button.fav { flex: none; margin: 0; min-height: 48px; padding: .3rem .7rem; }
