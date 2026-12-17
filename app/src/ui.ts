@@ -14,6 +14,7 @@ import { calcPage } from "./pages/calc.js";
 import { calcsPage } from "./pages/calcs-list.js";
 import { fluidsPage } from "./pages/fluids.js";
 import { aboutPage } from "./pages/about.js";
+import { emergencyPage, getMode } from "./pages/emergency.js";
 
 export type { Env } from "./dom.js";
 export { APP_NAME, APP_VERSION } from "./dom.js";
@@ -65,7 +66,7 @@ export function mount(root: HTMLElement, env: Env) {
     recordLast(env.storage, hash);
     const mine = ++renderCount;
     pending = [];
-    const TITLES: Record<string, string> = { home: "", calcs: "Calculators", fluids: "Fluids", about: "About", abx: "Antibiotic guide", ecg: "ECG simulator", cases: "Neurology cases", study: "Study", world: "Tour", drugs: "Drugs" };
+    const TITLES: Record<string, string> = { home: "", emergency: "On the ward", calcs: "Calculators", fluids: "Fluids", about: "About", abx: "Antibiotic guide", ecg: "ECG simulator", cases: "Neurology cases", study: "Study", world: "Tour", drugs: "Drugs" };
     const title = route.view === "calc" ? CALCULATORS.find((c) => c.id === route.id)!.name : route.view === "drugs" && route.mode === "page" ? route.id.replace(/-/g, " ").replace(/^./, (x) => x.toUpperCase()) : TITLES[route.view] ?? "";
     doc.title = title ? `${title} · ${APP_NAME}` : APP_NAME;
     root.setAttribute("data-view", route.view);
@@ -84,10 +85,11 @@ export function mount(root: HTMLElement, env: Env) {
       if (mine === renderCount) frame(view);
       return;
     }
-    const view = route.view === "calc" ? calcPage(ctx, route.id, route.raw) : route.view === "about" ? aboutPage(ctx) : route.view === "calcs" ? calcsPage(ctx) : route.view === "fluids" ? fluidsPage(ctx) : homePage(ctx);
+    const view = route.view === "calc" ? calcPage(ctx, route.id, route.raw) : route.view === "emergency" ? emergencyPage(ctx) : route.view === "about" ? aboutPage(ctx) : route.view === "calcs" ? calcsPage(ctx) : route.view === "fluids" ? fluidsPage(ctx) : homePage(ctx);
     frame(view);
+    if (route.view === "emergency") doc.getElementById("em-search")?.focus();
     await Promise.all(pending.map((p) => p.catch(() => undefined)));
-    if (route.view === "home" && mine === renderCount) void import("./tour.js").then((m) => { if (mine === renderCount) m.startTour(ctx); });
+    if (route.view === "home" && mine === renderCount && getMode(ctx) !== "ward") void import("./tour.js").then((m) => { if (mine === renderCount) m.startTour(ctx); });
   }
 
   return { render, openSearch };

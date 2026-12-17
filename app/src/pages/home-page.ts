@@ -4,6 +4,7 @@ import { APP_NAME, SVG_NS, type Ctx } from "../dom.js";
 import { search } from "../model.js";
 import { calcLink } from "./calc-link.js";
 import { weekStrip } from "../study.js";
+import { tileBlock, getMode, setMode, type Mode } from "./emergency.js";
 
 /** A decorative monitor trace for the greeting card: a fixed shape, not a reading of anything. */
 function traceSvg(doc: Document): SVGSVGElement {
@@ -50,7 +51,14 @@ export function homePage(ctx: Ctx): HTMLElement {
           h("span", { class: "visually-hidden" }, `${d.name}${d.today ? ", today" : ""}: ${d.active ? "answered questions" : "no answers"}`)))));
   };
 
+  const wardView = (): HTMLElement[] => {
+    const toStudy = h("button", { type: "button", class: "em-study-link", id: "em-to-study" }, "Today's practice and progress");
+    toStudy.addEventListener("click", () => switchMode("study"));
+    return [tileBlock(ctx, true), toStudy, h("p", { class: "disclaimer" }, DISCLAIMER)];
+  };
+
   const dashboard = (): HTMLElement[] => {
+    if (getMode(ctx) === "ward") return wardView();
     const favs = byId(prefs.favourites()), recent = byId(prefs.recent()).filter((c) => !prefs.isFavourite(c.id));
     return [
       h("section", { class: "today", "aria-label": "Today", "data-tour": "today" },
@@ -87,8 +95,17 @@ export function homePage(ctx: Ctx): HTMLElement {
       found.length ? h("ul", { class: "calcs" }, ...found.map(lnk)) : h("p", {}, "Try a drug, a score or an organ, for example phenytoin, eGFR or snake."),
       ...others);
   };
+  const modeBtns = new Map<Mode, HTMLButtonElement>();
+  const syncMode = () => { const m = getMode(ctx); for (const [k, b] of modeBtns) b.setAttribute("aria-pressed", String(k === m)); };
+  const switchMode = (m: Mode) => { setMode(ctx, m); syncMode(); fill(box.value); };
+  const modeSwitch = h("div", { class: "mode-switch", role: "group", "aria-label": "Home view" },
+    ...([["ward", "On the ward"], ["study", "Study"]] as Array<[Mode, string]>).map(([m, label]) => {
+      const b = h("button", { type: "button", class: "mode-btn", "data-mode": m, "aria-pressed": "false" }, label);
+      b.addEventListener("click", () => switchMode(m));
+      modeBtns.set(m, b); return b;
+    }));
   const box = h("input", { type: "search", id: "search", "data-tour": "search", placeholder: "Search tools, drugs, antibiotics, cases", "aria-label": "Search everything", autocomplete: "off",
     oninput: (e) => fill((e.target as HTMLInputElement).value) });
-  fill("");
-  return h("main", { id: "main", class: "home" }, h("h1", { class: "visually-hidden" }, `${APP_NAME} home`), box, h("p", { class: "keyhint" }, "Press / to search"), list);
+  fill(""); syncMode();
+  return h("main", { id: "main", class: "home" }, h("h1", { class: "visually-hidden" }, `${APP_NAME} home`), modeSwitch, box, h("p", { class: "keyhint" }, "Press / to search"), list);
 }

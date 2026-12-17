@@ -36,7 +36,7 @@ export function findAll(q: string): Hit[] {
 
 /** Shown before anything is typed: calculators opened lately, then fixed starting points. */
 export function emptyHits(recent: string[]): Hit[] {
-  const out: Hit[] = [];
+  const out: Hit[] = [{ group: "Suggestions", label: "Emergency: on the ward", sub: "GCS, NIHSS, thrombolysis, status epilepticus and more", href: "#/emergency" }];
   for (const id of recent.slice(0, 5)) { const c = CALCULATORS.find((x) => x.id === id); if (c) out.push({ group: "Recent", label: c.name, sub: CATEGORY_LABELS[c.category] ?? c.category, href: `#/c/${c.id}` }); }
   for (const id of ["gcs", "nihss", "curb65"]) { const c = CALCULATORS.find((x) => x.id === id); if (c) out.push({ group: "Suggestions", label: c.name, sub: CATEGORY_LABELS[c.category] ?? c.category, href: `#/c/${c.id}` }); }
   out.push({ group: "Suggestions", label: "Antibiotic guide", sub: "Regimens by condition", href: "#/abx" },

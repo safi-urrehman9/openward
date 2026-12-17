@@ -77,3 +77,12 @@ The app's "Use with your AI" page names the connector and how to add it.
 ## Out of scope
 
 New clinical content, new doses, deploys. Held doses stay held.
+
+## Two modes: On the ward and Study
+
+OpenWard serves two users with one app: the clinician in an emergency (one hand, seconds) and the doctor or student practising daily. The reference product (see REFERENCE-STRUCTURE.md) serves both; we keep that and put the ward first when asked.
+
+- **Route `#/emergency`, "On the ward".** The search box is focused on open. Under it, tiles at least 64 px tall, two per row on a phone, for tools that already exist: stroke (NIHSS, thrombolysis checklist, tenecteplase and alteplase dose), GCS, status epilepticus, ICP osmotherapy, qSOFA, NEWS2, burns fluids, ABG, potassium infusion, sodium correction, snake-bite ASV, antibiotic regimens, ECG strips. Groups follow the calculator categories. A tool id that does not exist is skipped. No clinical content is added.
+- **Home switch.** "On the ward / Study" at the top of Home. Preference key `ow.mode`; Study when unset; remembered after. On the ward shows search and the compact tile block first, hides the daily cards and progress (one tap back through "Today's practice and progress"), and skips the first-visit tour.
+- **One tap.** The top bar (phones), the rail (desktop), the menu and the palette's empty state each carry "Emergency" first. From Home, any tile opens its tool in one tap; from any screen, the Emergency page is one tap away. The six tabs do not change.
+- **Rules for ward paths.** No confirmation dialogs, no onboarding, answer visible without scrolling, works offline, and patient values stay in memory only, cleared on reload. Status is never colour only.

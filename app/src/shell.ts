@@ -10,6 +10,7 @@ const ICONS: Record<string, string> = {
   abx: "M4.9 12.1l7.2-7.2a4.6 4.6 0 0 1 6.5 6.5l-7.2 7.2a4.6 4.6 0 0 1-6.5-6.5z M8.5 8.5l7 7",
   fluids: "M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z",
   calcs: "M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M8 7h8v3H8z M8 14h1 M11.5 14h1 M15 14h1 M8 17.5h1 M11.5 17.5h1 M15 17.5h1",
+  emerg: "M12 3.5l9.5 16.5h-19z M12 10v4.5 M12 17.2v.3",
   menu: "M4 7h16M4 12h16M4 17h16",
   plus: "M12 6.5v11M6.5 12h11",
   search: "M10.5 4a6.5 6.5 0 1 1 0 13a6.5 6.5 0 0 1 0-13z M15.5 15.5L20 20",
@@ -72,7 +73,8 @@ export function createShell({ doc, env, h, icon, openSearch }: Pick<Ctx, "doc" |
     b.addEventListener("click", () => { const e = installEvt; installEvt = null; syncInstall(); void e?.prompt(); });
     return b;
   };
-  const menuLinks = (label: string) => h("nav", { "aria-label": label },
+  const menuLinks = (label: string, first = false) => h("nav", { "aria-label": label },
+    first ? h("a", { href: "#/emergency", class: "menu-emerg" }, "Emergency: on the ward") : null,
     h("a", { href: "#/study" }, "Study and review"),
     h("a", { href: "#/world" }, "Take the tour"),
     h("a", { href: "#/about" }, "About, privacy and versions"),
@@ -84,7 +86,7 @@ export function createShell({ doc, env, h, icon, openSearch }: Pick<Ctx, "doc" |
   };
 
   function header(): HTMLElement {
-    const menu = h("div", { id: "menu", class: "menu", hidden: true }, menuLinks("More"), themeButton("theme-toggle"), installButton(),
+    const menu = h("div", { id: "menu", class: "menu", hidden: true }, menuLinks("More", true), themeButton("theme-toggle"), installButton(),
       h("p", { class: "menu-note" }, "Free for everyone. Nothing you type leaves this device."));
     const btn = h("button", { type: "button", class: "menu-btn", "aria-label": "Menu", "aria-expanded": "false", "aria-controls": "menu", "data-tour": "menu" }, icon("menu"));
     const setOpen = (open: boolean) => { menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); };
@@ -98,7 +100,7 @@ export function createShell({ doc, env, h, icon, openSearch }: Pick<Ctx, "doc" |
       h("a", { href: "#/", class: "brand-link", "aria-label": `${APP_NAME} home` },
         h("span", { class: "mark" }, icon("plus")),
         h("span", { class: "brand-text" }, h("span", { class: "brand" }, APP_NAME), h("span", { class: "tagline" }, "Free clinical tools, offline"))),
-      h("div", { class: "top-actions" }, find, btn), menu);
+      h("div", { class: "top-actions" }, h("a", { href: "#/emergency", class: "top-emerg", "data-emerg": "top" }, icon("emerg"), h("span", {}, "Emergency")), find, btn), menu);
   }
 
   const TABS: Array<[string, string, string]> = [["home", "#/", "Home"], ["cases", "#/cases", "Cases"], ["ecg", "#/ecg", "ECG"], ["abx", "#/abx", "Antibiotics"], ["fluids", "#/fluids", "Fluids"], ["calcs", "#/calcs", "Calculators"]];
@@ -122,6 +124,7 @@ export function createShell({ doc, env, h, icon, openSearch }: Pick<Ctx, "doc" |
     return h("aside", { class: "rail", "aria-label": `${APP_NAME} sidebar` },
       h("a", { href: "#/", class: "brand-link", "aria-label": `${APP_NAME} home` },
         h("span", { class: "mark" }, icon("plus")), h("span", { class: "brand" }, APP_NAME)),
+      h("a", { href: "#/emergency", class: "rail-emerg", "data-emerg": "rail", "aria-current": view === "emergency" ? "page" : undefined }, icon("emerg"), h("span", {}, "Emergency")),
       searchButton("rail-search"),
       h("nav", { class: "rail-tabs", "aria-label": "Main" }, ...TABS.map(([key, href, label]) =>
         h("a", { href, class: "rail-tab", "data-tab": key, "aria-current": key === active ? "page" : undefined }, icon(key), h("span", {}, label)))),
