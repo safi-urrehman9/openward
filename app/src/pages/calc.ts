@@ -83,7 +83,7 @@ function resultEl(h: H, env: Env, spec: CalculatorSpec, r: Result, input: Record
     h("div", { class: "actions" },
       h("button", { type: "button", "data-action": "ask-ai", onclick: () => void copy(aiPrompt(spec, r, input, share), "Prompt for your AI app") }, "Ask your AI"),
       h("button", { type: "button", "data-action": "copy-result", onclick: () => void copy(resultAsText(spec, r, share), "Result with sources") }, "Copy result"),
-      h("button", { type: "button", "data-action": "copy-link", onclick: () => void copy(share, "Share link") }, "Copy share link")),
+      h("button", { type: "button", "data-action": "copy-link", onclick: () => void copy(share, "Share link") }, "Share link")),
     h("p", { class: "hint" }, "Ask your AI copies the result and its sources, ready to paste into ChatGPT, Gemini, Claude or any AI app, so it explains these numbers instead of working them out again."),
     status,
     h("p", { class: "meta" }, `Calculator ${r.calculator} ${r.calculatorVersion} · data ${r.dataVersion}`));
@@ -162,8 +162,12 @@ export function calcPage(ctx: Ctx, id: string, raw: RawForm): HTMLElement {
   form.addEventListener("change", () => live(true));
   form.addEventListener("submit", (e) => { e.preventDefault(); compute(); });
 
-  const fav = h("button", { type: "button", class: "fav", "aria-pressed": String(prefs.isFavourite(id)) }, prefs.isFavourite(id) ? "★ Favourite" : "☆ Add to favourites");
-  fav.addEventListener("click", () => { const on = prefs.toggleFavourite(id); fav.setAttribute("aria-pressed", String(on)); fav.textContent = on ? "★ Favourite" : "☆ Add to favourites"; });
+  const favLabel = (on: boolean) => (on ? "★ Favourite" : "☆ Favourite");
+  const fav = h("button", { type: "button", class: "fav", "aria-pressed": String(prefs.isFavourite(id)), "aria-label": `Favourite: ${spec.name}` }, favLabel(prefs.isFavourite(id)));
+  fav.addEventListener("click", () => { const on = prefs.toggleFavourite(id); fav.setAttribute("aria-pressed", String(on)); fav.textContent = favLabel(on); });
+  const reviewed = spec.review.status === "reviewed";
+  const statusChip = h("span", { class: `status-chip ${spec.review.status}`, "data-review-status": spec.review.status },
+    h("span", { "aria-hidden": "true" }, reviewed ? "✓ " : "! "), reviewed ? "Reviewed" : "Not reviewed");
 
   const working = showWorking(spec);
   // Worked examples come from the test suite, which is large: load it only when a calculator page opens.
@@ -178,7 +182,7 @@ export function calcPage(ctx: Ctx, id: string, raw: RawForm): HTMLElement {
   }));
   const view = h("main", { id: "main", class: "calc-page", "data-calc": id },
     h("p", { class: "crumb" }, h("a", { href: "#/calcs" }, "← Calculators")),
-    h("h1", {}, spec.name),
+    h("div", { class: "title-row" }, h("h1", {}, spec.name), statusChip, fav),
     h("p", { class: `review ${spec.review.status}` }, spec.review.status === "reviewed"
       ? `Clinically reviewed by ${spec.review.reviewer} on ${spec.review.date}.`
       : "Not yet reviewed by a clinician. Every number is cited and tested, but check it against the source and your local protocol."),
@@ -186,7 +190,7 @@ export function calcPage(ctx: Ctx, id: string, raw: RawForm): HTMLElement {
       h("p", { class: "summary" }, h("strong", {}, "What it does. "), spec.summary),
       spec.limitations[0] ? h("p", {}, h("strong", {}, "Check before use. "), spec.limitations[0]) : null),
     // On wide screens the inputs and the result sit side by side, so the result stays in view while you type.
-    h("div", { class: "calc-body" }, h("div", { class: "calc-input" }, fav, form), out),
+    h("div", { class: "calc-body" }, h("div", { class: "calc-input" }, form), out),
     ...(working.length ? [h("details", { class: "working" }, h("summary", {}, "Show working"),
       h("p", {}, spec.summary),
       h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "Constant"), h("th", {}, "Value"), h("th", {}, "Source line"))),
