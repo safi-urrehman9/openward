@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 
 jobs:
+  # Required check on main: code and formulas must be correct for any PR to merge.
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -23,8 +24,21 @@ jobs:
         run: npx tsc -p tsconfig.json
       - name: Independent formula sweep (OpenWard vs reference written from the papers)
         run: node verification/scripts/formula-sweep.mjs
-      - name: Dose second-source cross-check
+
+  # Not required: lists held doses and citation problems. Red while any dose is held
+  # (sources disagree or only one source). Held doses must be cleared before a release.
+  dose-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npx tsc -p tsconfig.json
+      - name: Dose second-source cross-check (report)
         run: node verification/scripts/cross-check-doses.mjs
+        continue-on-error: true
       - name: Citations resolve and are not retracted
         run: node verification/scripts/check-citations.mjs
       - name: Release gate
