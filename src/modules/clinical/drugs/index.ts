@@ -67,6 +67,15 @@ export function formatDose(v: DoseValue | null): string {
   return parts.join(", ") || "no number given";
 }
 
+/**
+ * A source's "read at" note for display. UK SmPC notes start with the section number ("4.2 3-5 mg/kg/day");
+ * the number is dropped here only. The stored evidence string is never changed. "4.5g IV q6h" is a dose, not a section.
+ */
+export function readAt(where: string): string {
+  const m = /^\s*\d+(?:\.\d+)+\s*:?\s+(?!(?:mg|g|mcg|µg|ml|mL|units?|IU|million)\b)(?=\S)/.exec(where);
+  return m ? where.slice(m[0].length) : where.trim();
+}
+
 export const isHeld = (f: Pick<DoseFact, "status">) => f.status !== "agree";
 export function statusLabel(s: FactStatus, sources = 0): string {
   return s === "agree" ? `Agrees in ${sources} independent sources` : s === "disagree" ? "Held: sources disagree" : s === "partial" ? "Held: sources give different detail" : "Held: one source only";
@@ -88,7 +97,7 @@ export function renderDrug(d: DrugPage): string {
     if (f.status === "agree") L.push(`- ${f.population} [${f.id}]: ${formatDose(f.sources.find((s) => s.role === "primary")?.value ?? f.sources[0]?.value ?? null)} (agrees in ${f.independentSources} sources)`);
     else {
       L.push(`- ${f.population} [${f.id}]: ${statusLabel(f.status)}. No value chosen.`);
-      for (const s of f.sources) L.push(`    - ${s.publisher}: ${formatDose(s.value)}${s.where ? ` (read at: ${s.where})` : ""}`);
+      for (const s of f.sources) L.push(`    - ${s.publisher}: ${formatDose(s.value)}${s.where ? ` (read at: ${readAt(s.where)})` : ""}`);
     }
   }
   const sec = (t: string, xs: string[]) => { if (xs.length) L.push("", `${t} (our summary of the sources):`, ...xs.map((x) => `- ${x}`)); };
