@@ -238,6 +238,7 @@ export class Prefs {
     this.write("cc.favourites", on ? [...f, id] : f.filter((x) => x !== id)); return on;
   }
   recent(): string[] { return this.read("cc.recent"); }
+  clearRecent() { this.write("cc.recent", []); }
   touch(id: string) { this.write("cc.recent", [id, ...this.recent().filter((x) => x !== id)].slice(0, 6)); }
 }
 
