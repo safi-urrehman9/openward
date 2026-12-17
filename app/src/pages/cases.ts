@@ -10,21 +10,48 @@ export function casesPage({ h, study }: Ctx, id?: string): HTMLElement {
   const levels: NeuroCase["level"][] = ["basic", "intermediate", "advanced"];
   const calcName = (calc: string) => CALCULATORS.find((c) => c.id === calc)!.name;
 
-  function home(): HTMLElement {
+  const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
+
+  function home(missing = false): HTMLElement {
     const cards = study.load().cards;
-    return h("main", { id: "main" },
-      h("h1", {}, "Neurology cases"),
-      h("p", { class: "lede" }, `${NEURO_CASES.length} fictional patients to score at your own pace. Each answer is worked out by the app's cited calculators, and each scored finding is quoted from the case so you can see why.`),
-      ...levels.map((lv) => h("section", {}, h("h2", {}, lv[0].toUpperCase() + lv.slice(1)),
+    const done = (c: NeuroCase) => { const p = progress(cards, caseQuestionIds(c)); return p.total > 0 && p.tried === p.total; };
+    const doneCount = NEURO_CASES.filter(done).length;
+    let filter: NeuroCase["level"] | "all" = "all";
+    const list = h("div", { id: "case-groups" });
+    const status = h("p", { class: "hint", role: "status", id: "case-count" });
+    const draw = () => {
+      const shown = NEURO_CASES.filter((c) => filter === "all" || c.level === filter);
+      status.textContent = `${shown.length} of ${NEURO_CASES.length} cases shown.`;
+      if (!shown.length) { list.replaceChildren(h("p", { class: "empty" }, "No cases at this level.")); return; }
+      list.replaceChildren(...levels.filter((lv) => filter === "all" || filter === lv).map((lv) => h("section", {}, h("h2", {}, cap(lv)),
         h("ul", { class: "case-list" }, ...NEURO_CASES.filter((c) => c.level === lv).map((c) => {
           const p = progress(cards, caseQuestionIds(c));
-          return h("li", {}, h("a", { href: `#/cases/${c.id}`, class: "calc-link", "data-case": c.id }, h("span", { class: "name" }, c.title),
-            h("span", { class: "sub", "data-case-progress": c.id }, p.tried ? `${p.right} of ${p.total} questions right now${study.isMarked(caseMarkId(c.id)) ? " · bookmarked" : ""}` : `${p.total} questions${study.isMarked(caseMarkId(c.id)) ? " · bookmarked" : ""}`)));
-        })))),
+          const bm = study.isMarked(caseMarkId(c.id)) ? " · bookmarked" : "";
+          return h("li", {}, h("a", { href: `#/cases/${c.id}`, class: "calc-link", "data-case": c.id },
+            h("span", { class: "name" }, c.title, done(c) ? h("span", { class: "done-mark", "data-done": c.id }, " ✓ Done") : null),
+            h("span", { class: "sub", "data-case-progress": c.id }, p.tried ? `${p.right} of ${p.total} questions right now${bm}` : `${p.total} questions${bm}`)));
+        })))));
+    };
+    const chips = h("div", { class: "filter", role: "group", "aria-label": "Level" },
+      ...(["all", ...levels] as const).map((lv) => {
+        const b = h("button", { type: "button", "data-level": lv, "aria-pressed": String(lv === "all") }, lv === "all" ? "All levels" : cap(lv));
+        b.addEventListener("click", () => {
+          filter = lv; draw();
+          for (const x of chips.querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
+        });
+        return b;
+      }));
+    draw();
+    return h("main", { id: "main" },
+      h("h1", {}, "Neurology cases"),
+      missing ? h("p", { class: "warn caution", role: "alert", id: "case-missing" }, "That case link does not match any case in the app, so the full list is shown. It may be from an older version.") : null,
+      h("p", { class: "lede" }, `${NEURO_CASES.length} fictional patients to score at your own pace. Each answer is worked out by the app's cited calculators, and each scored finding is quoted from the case so you can see why.`),
+      h("p", { class: "hint", id: "case-done-count" }, `${doneCount} of ${NEURO_CASES.length} cases done. A case counts as done once every question has been answered.`),
+      chips, status, list,
       h("p", { class: "disclaimer" }, DISCLAIMER));
   }
 
-  function stepBlock(c: NeuroCase, s: CaseStep, i: number): HTMLElement {
+  function stepBlock(c: NeuroCase, s: CaseStep, i: number, onAnswer: (i: number, correct: boolean | null) => void): HTMLElement {
     const a = stepAnswer(CALCULATORS, c, s);
     const fid = `step-${i}`;
     const feedback = h("div", { class: "case-feedback", "aria-live": "polite", id: `${fid}-fb` });
@@ -44,13 +71,14 @@ export function casesPage({ h, study }: Ctx, id?: string): HTMLElement {
     const btn = h("button", { type: "button", "data-step": String(i) }, s.kind === "reveal" ? "Show answer" : "Check");
     btn.addEventListener("click", () => {
       const r = checkStep(CALCULATORS, c, s, read());
+      onAnswer(i, s.kind === "reveal" ? null : r.correct);
       const card = s.kind === "reveal" ? null : study.record(`case:${c.id}:${i}`, r.correct);
       const unit = s.kind === "number" ? (s.unit ?? a.result.outputs[s.output]?.unit ?? "") : "";
       const expected = `${r.expected}${unit ? " " + unit : ""}`;
       feedback.replaceChildren(
         s.kind === "reveal" ? h("p", { class: "ok" }, expected)
           : r.correct ? h("p", { class: "ok" }, `Correct: ${expected}.`) : h("p", { class: "warn caution" }, read().trim() === "" ? `Answer: ${expected}.` : `Not quite. The answer is ${expected}.`),
-        ...(a.evidence ? [h("p", {}, "The case says: ", h("q", {}, a.evidence))] : []),
+        ...(a.evidence ? [h("p", {}, "Why: the case says ", h("q", {}, a.evidence))] : []),
         ...(card ? [h("p", { class: "hint", "data-next-review": "" }, `Saved on this device. Next review ${whenText(study.daysUntil(card))}.`)] : []));
     });
     return h("li", { class: "case-step" }, h("label", { for: fid }, s.question), " ", control, " ", btn, feedback);
@@ -75,14 +103,48 @@ export function casesPage({ h, study }: Ctx, id?: string): HTMLElement {
     const show = h("button", { type: "button", id: "case-show" }, "Show the full working");
     show.addEventListener("click", () => { teach.hidden = false; show.remove(); });
     const cites = caseCitations(CALCULATORS, c).map((x) => CITATIONS[x]).filter(Boolean);
+    const total = c.steps.length;
+    const scored = c.steps.filter((x) => x.kind !== "reveal").length;
+    const answered = new Map<number, boolean | null>();
+    const progressEl = h("p", { class: "case-progress", id: "case-progress", role: "status" }, `Question 1 of ${total}. Answered 0.`);
+    const resultEl = h("div", { class: "case-result", id: "case-result", tabindex: "-1", hidden: "" });
+    const idx = NEURO_CASES.indexOf(c);
+    const nextCase = NEURO_CASES[idx + 1];
+    const onAnswer = (i: number, correct: boolean | null) => {
+      answered.set(i, correct);
+      const n = answered.size;
+      const nextOpen = c.steps.findIndex((_, k) => !answered.has(k));
+      progressEl.textContent = n === total ? `All ${total} questions answered.` : `Question ${nextOpen + 1} of ${total}. Answered ${n}.`;
+      if (n === total) {
+        const right = [...answered.values()].filter((v) => v === true).length;
+        resultEl.hidden = false;
+        resultEl.replaceChildren(h("h2", {}, "Case finished"),
+          h("p", { class: "ok" }, scored ? `${right} of ${scored} scored questions right.` : "No scored questions in this case."),
+          h("p", {}, "Open the full working below to see why each answer is what it is."),
+          h("p", {}, nextCase ? h("a", { href: `#/cases/${nextCase.id}` }, `Next case: ${nextCase.title}`) : null, nextCase ? " · " : "", h("a", { href: "#/cases" }, "All cases")));
+      }
+    };
+    const confirmBox = h("div", { class: "leave-confirm", id: "leave-confirm", role: "alertdialog", "aria-labelledby": "leave-q", hidden: "" });
+    const back = h("a", { href: "#/cases", id: "cases-back" }, "All cases");
+    back.addEventListener("click", (e) => {
+      if (answered.size === 0 || answered.size === total) return;
+      e.preventDefault();
+      const stay = h("button", { type: "button", class: "primary" }, "Keep working");
+      stay.addEventListener("click", () => { confirmBox.hidden = true; (back as HTMLElement).focus(); });
+      confirmBox.replaceChildren(h("p", { id: "leave-q" }, `Leave this case? You have answered ${answered.size} of ${total}. Answers already checked are saved on this device.`), stay, " ", h("a", { href: "#/cases", id: "leave-go", class: "button" }, "Leave case"));
+      confirmBox.hidden = false; stay.focus();
+    });
     return h("main", { id: "main" },
-      h("p", {}, h("a", { href: "#/cases" }, "All cases")),
+      h("p", {}, back),
+      confirmBox,
       h("h1", {}, c.title),
       markButton(caseMarkId(c.id)),
       h("p", { class: "muted" }, "This patient is fictional."),
       h("div", { class: "case-stem" }, ...c.stem.map((p) => h("p", {}, p))),
       h("h2", {}, "Questions"),
-      h("ol", { class: "case-steps" }, ...c.steps.map((s, i) => stepBlock(c, s, i))),
+      progressEl,
+      h("ol", { class: "case-steps" }, ...c.steps.map((s, i) => stepBlock(c, s, i, onAnswer))),
+      resultEl,
       show, teach,
       h("h2", {}, "Sources"),
       h("ul", { class: "sources" }, ...cites.map((x) => h("li", {}, h("a", { href: x.url, target: "_blank", rel: "noopener noreferrer" }, x.title), x.publisher ? `. ${x.publisher}.` : "."))),
@@ -90,5 +152,5 @@ export function casesPage({ h, study }: Ctx, id?: string): HTMLElement {
   }
 
   const c = id ? NEURO_CASES.find((x) => x.id === id) : undefined;
-  return c ? casePage(c) : home();
+  return c ? casePage(c) : home(!!id);
 }
