@@ -299,8 +299,8 @@ test("app: neuro cases list, mark answers on screen and open each calculator wit
     assert.equal(doc.querySelectorAll(".case-step").length, c.steps.length);
     c.steps.forEach((s, i) => {
       const expected = stepAnswer(CALCULATORS, c, s).answer;
-      const el = doc.getElementById(`step-${i}`) as HTMLInputElement | HTMLSelectElement | null;
-      if (s.kind !== "reveal") el!.value = String(expected);
+      if (s.kind === "pick") (doc.querySelector(`input[name="step-${i}"][value="${String(expected).replace(/"/g, '\\"')}"]`) as HTMLInputElement).checked = true;
+      else if (s.kind === "number") (doc.getElementById(`step-${i}`) as HTMLInputElement).value = String(expected);
       (doc.querySelector(`button[data-step="${i}"]`) as HTMLButtonElement).click();
       const fb = doc.getElementById(`step-${i}-fb`)!.textContent!;
       if (s.kind === "reveal") assert.match(fb, new RegExp(String(expected).slice(0, 10).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));

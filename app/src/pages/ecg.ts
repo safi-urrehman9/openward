@@ -91,16 +91,17 @@ export function ecgPage({ h, doc, env, study }: Ctx, route: { id?: string; custo
   function selfGrade(c: EcgCase): HTMLElement {
     const nextCase = ECG_CASES[ECG_CASES.indexOf(c) + 1];
     const status = h("p", { class: "hint", role: "status", id: "ecg-grade-status" });
-    const box = h("div", { class: "actions", id: "ecg-grade" });
+    const box = h("div", { id: "ecg-grade" });
     const mark = (correct: boolean) => {
       const card = study.record(ecgItemId(c.id), correct);
       box.remove();
       status.textContent = card ? `Saved on this device${correct ? "" : " as missed"}. Next review ${whenText(study.daysUntil(card))}.${correct ? "" : " Read the teaching points above, then try it again later."}` : "This browser is not letting the app save progress.";
       status.append(" ", nextCase ? h("a", { href: `#/ecg/${nextCase.id}`, id: "ecg-after-next" }, `Next strip: ${nextCase.level}`) : h("a", { href: "#/ecg", id: "ecg-after-next" }, "All strips"));
     };
-    box.append(h("span", { id: "ecg-grade-q" }, "Compare with the answer above. Did you name it right? "),
-      h("button", { type: "button", "data-grade": "right", onclick: () => mark(true) }, "I named it right"),
-      h("button", { type: "button", "data-grade": "missed", onclick: () => mark(false) }, "I missed it"));
+    box.append(h("p", { id: "ecg-grade-q" }, "Compare with the answer above. Did you name it right?"),
+      h("div", { class: "ecg-grade-rows" },
+        h("button", { type: "button", "data-grade": "right", onclick: () => mark(true) }, "I named it right"),
+        h("button", { type: "button", "data-grade": "missed", onclick: () => mark(false) }, "I missed it")));
     return h("div", {}, box, status);
   }
 
@@ -114,8 +115,10 @@ export function ecgPage({ h, doc, env, study }: Ctx, route: { id?: string; custo
   function ecgCase(c: EcgCase): HTMLElement {
     const quizText = describeStrip(c.params, { c, quiz: true }).text;
     const slot = h("div", { id: "ecg-answer-slot" });
-    const reveal = h("button", { type: "button", id: "ecg-reveal", class: "primary", "aria-controls": "ecg-answer-slot",
-      onclick: () => { slot.replaceChildren(answerBlock(c.params, c, c.sex), selfGrade(c)); reveal.remove(); (slot.firstChild as HTMLElement | null)?.focus?.(); } }, "Show answer");
+    const revealBar = h("div", { class: "case-bar" });
+    const reveal = h("button", { type: "button", id: "ecg-reveal", class: "primary big", "aria-controls": "ecg-answer-slot",
+      onclick: () => { slot.replaceChildren(answerBlock(c.params, c, c.sex), selfGrade(c)); reveal.remove(); revealBar.remove(); (slot.firstChild as HTMLElement | null)?.focus?.(); } }, "Show answer");
+    revealBar.append(reveal);
     const i = ECG_CASES.indexOf(c);
     const strip = paper(c.params, `ECG strip ${i + 1}: six limb leads and a lead II rhythm strip, 25 mm/s, 10 mm/mV.`);
     const next = ECG_CASES[i + 1];
@@ -124,10 +127,11 @@ export function ecgPage({ h, doc, env, study }: Ctx, route: { id?: string; custo
       h("h1", {}, `Strip ${i + 1}`),
       markButton(ecgItemId(c.id)),
       h("p", { class: "lede" }, c.question, c.sex ? ` The patient is a ${c.sex === "female" ? "woman" : "man"}.` : ""),
+      h("p", { class: "ecg-rotate", id: "ecg-rotate" }, "Turn the phone sideways for a wider strip."),
       strip, stripControls(strip),
       h("p", { class: "hint" }, "Small squares are 1 mm (40 ms, 0.1 mV); large squares are 5 mm (200 ms, 0.5 mV). Scroll sideways on a small screen."),
       h("details", {}, h("summary", {}, "Text description of the strip"), h("pre", { class: "ecg-text" }, quizText)),
-      reveal, slot,
+      slot, revealBar,
       next ? h("p", {}, h("a", { href: `#/ecg/${next.id}` }, `Next strip: ${next.level}`)) : h("p", {}, h("a", { href: "#/ecg" }, "Back to all strips")),
       ecgSources());
   }
@@ -151,7 +155,7 @@ export function ecgPage({ h, doc, env, study }: Ctx, route: { id?: string; custo
       }
     };
     const field = (name: string, label: string, hint: string) => h("label", { class: "field" }, h("span", {}, label),
-      h("input", { name, type: "number", inputmode: "decimal", value: vals[name] ?? "", "data-ecg": name }), h("span", { class: "hint" }, hint));
+      h("input", { name, type: "text", inputmode: "decimal", enterkeyhint: "done", value: vals[name] ?? "", "data-ecg": name }), h("span", { class: "hint" }, hint));
     const formEl = h("form", { id: "ecg-form", class: "ecg-form",
       onsubmit: (e) => {
         e.preventDefault();
@@ -170,7 +174,7 @@ export function ecgPage({ h, doc, env, study }: Ctx, route: { id?: string; custo
       h("label", { class: "field" }, h("span", {}, "Sex, for the QTc limit"),
         h("select", { name: "sex", "data-ecg": "sex" }, h("option", { value: "" }, "Not set"),
           h("option", { value: "female", selected: vals.sex === "female" }, "Woman"), h("option", { value: "male", selected: vals.sex === "male" }, "Man"))),
-      h("button", { type: "submit", class: "primary" }, "Draw strip"));
+      h("button", { type: "submit", class: "primary big" }, "Draw strip"));
     draw(vals);
     return h("main", { id: "main" },
       h("p", { class: "crumb" }, h("a", { href: "#/ecg" }, "ECG simulator"), " · build your own"),

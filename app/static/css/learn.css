@@ -19,10 +19,8 @@
 .case-stem { padding: .8rem .95rem; border: 1px solid var(--line); border-left: 4px solid var(--c-cases); border-radius: var(--r-box); background: var(--surface); }
 .case-stem p { margin: 0 0 0.6em; }
 .case-stem p:last-child { margin: 0; }
-.case-steps { padding-left: 1.4em; }
-.case-step { margin: 0 0 1.2em; }
-.case-step label { display: block; font-weight: 650; margin-bottom: 0.3em; }
-.case-step select { max-width: 100%; }
+.case-steps { list-style: none; margin: 0; padding: 0; }
+.case-step { margin: 0; }
 .case-feedback q { font-style: italic; }
 .ok { color: var(--ok); font-weight: 650; }
 .muted { color: var(--muted); }
@@ -47,3 +45,66 @@
 .case-list .calc-link { flex-direction: column; align-items: flex-start; gap: .15rem; }
 .case-list .calc-link .sub { white-space: normal; }
 @media (max-width: 640px) { .ecg-cases { columns: 1; } }
+
+/* ---- Calm Study 1.0: one question per screen, thumb-zone actions ---- */
+.case-bar { position: sticky; z-index: 12; bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom)); margin: 1rem -1rem 0; padding: .6rem 1rem; background: var(--bg); border-top: 1px solid var(--line); display: flex; gap: .5rem; }
+.case-bar:empty { display: none; }
+.case-bar > * { flex: 1; }
+button.big, a.big { min-height: 56px; font-size: 1.05rem; }
+.case-progress { margin: .5rem 0 .25rem; font-size: .95rem; color: var(--muted); font-weight: 600; }
+progress.case-meter { display: block; height: 8px; margin: 0 0 .9rem; }
+details.case-stem { padding: .2rem .95rem .8rem; }
+details.case-stem summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-weight: 650; }
+.case-step .q { font-family: var(--font-head); font-size: 1.35rem; line-height: 1.3; font-weight: 600; margin: 1.1rem 0 .8rem; }
+.case-step .q:focus { outline: none; }
+.opts { display: grid; gap: .5rem; }
+label.opt { position: relative; display: flex; align-items: center; gap: .75rem; min-height: 56px; padding: .6rem .9rem; border: 1.5px solid var(--ctl); border-radius: var(--r-ctl); background: var(--surface); color: var(--fg); font-weight: 500; line-height: 1.35; cursor: pointer; margin: 0; }
+label.opt input { appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; margin: 0; border: 2px solid var(--ctl); border-radius: 50%; background: var(--surface); }
+label.opt input:checked { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 4px var(--surface); }
+label.opt:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); background: var(--accent-soft); }
+label.opt:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+label.opt .opt-text { flex: 1; min-width: 0; }
+label.opt .opt-tag { flex: none; max-width: 40%; font-size: .85rem; font-weight: 650; text-align: right; }
+label.opt .opt-tag:empty { display: none; }
+label.opt[data-state] { cursor: default; }
+label.opt[data-state="right"], label.opt[data-state="right"]:has(input:checked) { box-shadow: none; border-color: var(--ok); border-width: 3px; background: var(--surface); }
+label.opt[data-state="right"] .opt-tag { color: var(--ok); }
+label.opt[data-state="right"] .opt-tag::before { content: "\2713  "; }
+label.opt[data-state="wrong"], label.opt[data-state="wrong"]:has(input:checked) { box-shadow: none; border-color: var(--caution-line); border-style: dashed; border-width: 3px; background: var(--caution-bg); }
+label.opt[data-state="wrong"] .opt-tag { color: var(--fg); }
+label.opt[data-state="wrong"] .opt-tag::before { content: "\2715  "; }
+.with-unit { display: flex; align-items: center; gap: .6rem; }
+input.num-in { width: 100%; min-height: 60px; font-size: 1.5rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.with-unit .unit { font-size: 1.1rem; color: var(--muted); white-space: nowrap; }
+.case-feedback { margin: .6rem 0 0; padding: .75rem .95rem; border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: var(--r-box); background: var(--surface); }
+.case-feedback[hidden] { display: none; }
+.case-feedback[data-correct="true"] { border-left-color: var(--ok); }
+.case-feedback[data-correct="false"] { border-left-color: var(--caution-line); }
+.case-feedback p { margin: 0 0 .5em; }
+.case-feedback p:last-child { margin: 0; }
+.case-feedback p.warn { padding: 0; border: 0; background: none; font-weight: 650; }
+.case-links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.case-links a { min-height: 48px; display: inline-flex; align-items: center; }
+#case-show { margin-top: 1rem; }
+.case-list .calc-link { min-height: 64px; }
+.filter button { min-height: 48px; }
+
+/* ---- ECG on a phone: full-bleed strip, big controls, big answer rows ---- */
+.ecg-rotate { display: none; margin: .25rem 0; color: var(--muted); font-size: .95rem; }
+.ecg-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.ecg-controls button { width: 100%; min-height: 48px; }
+.ecg-controls .hint { grid-column: 1 / -1; margin: 0; }
+.ecg-grade-rows { display: grid; gap: .5rem; }
+.ecg-grade-rows button { min-height: 56px; width: 100%; font-size: 1.05rem; }
+.ecg-grade-rows button[data-grade="right"] { border-color: var(--accent); }
+@media (max-width: 719px) {
+  .ecg-scroll { margin-inline: -1rem; border-radius: 0; border-inline: 0; }
+  .ecg-paper { min-width: 780px; }
+}
+@media (max-width: 719px) and (orientation: portrait) { .ecg-rotate { display: block; } }
+@media (min-width: 720px) { .ecg-controls { display: flex; flex-wrap: wrap; } .ecg-controls button { width: auto; } }
+.ecg-cases { list-style: none; padding: 0; display: grid; gap: .5rem; columns: auto; }
+.ecg-cases li { display: flex; align-items: center; gap: .5rem; min-height: 56px; padding: 0 .9rem; border: 1px solid var(--line); border-radius: var(--r-ctl); background: var(--surface); }
+.ecg-cases a { flex: 1; min-height: 56px; font-weight: 650; }
+@media (min-width: 720px) { .ecg-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { button:active { transform: none; } }
