@@ -1,0 +1,87 @@
+{
+ "id": "doxycycline",
+ "name": "Doxycycline",
+ "class": "Tetracycline",
+ "routes": [
+  "oral",
+  "IV"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "200 mg on day 1 (100 mg every 12 hours), then 100 mg a day.",
+  "More severe infections: 100 mg every 12 hours (200 mg a day) throughout."
+ ],
+ "paediatric": [
+  "Under 45 kg with severe or life-threatening infection (such as anthrax or Rocky Mountain spotted fever): 2.2 mg/kg every 12 hours, at any age (US).",
+  "Over 8 years and under 45 kg, less severe: 4.4 mg/kg on day 1 in 2 doses, then 2.2 mg/kg a day (US; UK limits this to ages 8-12 when other drugs can't be used).",
+  "45 kg or more: adult dose. UK: do not use under 8 years."
+ ],
+ "maxDose": "200 mg a day in adults; 4.4 mg/kg a day in children under 45 kg.",
+ "renal": [
+  "No change: does not build up in kidney failure (US and UK)."
+ ],
+ "hepatic": "No dose guidance; UK advises caution.",
+ "contraindications": [
+  "Allergy to any tetracycline. UK also lists pregnancy and breastfeeding."
+ ],
+ "keyWarnings": [
+  "Permanent tooth staining if used while teeth form (up to age 8)",
+  "C. difficile diarrhoea",
+  "Raised intracranial pressure",
+  "Harm to the unborn baby",
+  "Photosensitivity"
+ ],
+ "flags": [
+  "US label is a 2019 repackager copy; a newer manufacturer label should replace it.",
+  "Children under 8: US allows short courses for severe infection; UK says do not use.",
+  "US warnings list was paraphrased by the extraction (old-format label)."
+ ],
+ "evidence": "verification/evidence/doses/doxycycline.json",
+ "citations": [
+  {
+   "id": "dailymed:ee45d9e1-65f7-4c6e-87cd-c9afc8eb85c4",
+   "kind": "drug-label",
+   "title": "Doxycycline hyclate capsules (Aphena repackager)",
+   "publisher": "Aphena Pharma (repackager)",
+   "edition": "DailyMed 2019-12-26",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee45d9e1-65f7-4c6e-87cd-c9afc8eb85c4",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:13082",
+   "kind": "drug-label",
+   "title": "Doxycycline 100 mg capsules",
+   "publisher": "Waymade (Sovereign Medical)",
+   "edition": "Text revised 17/03/2026",
+   "url": "https://www.medicines.org.uk/emc/product/13082/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p58",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p53",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

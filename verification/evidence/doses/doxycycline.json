@@ -1,0 +1,186 @@
+{
+  "drug": "doxycycline",
+  "ids": {
+    "dailymedSetIds": [
+      "ee45d9e1-65f7-4c6e-87cd-c9afc8eb85c4"
+    ]
+  },
+  "facts": [
+    {
+      "id": "adult-day1",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:ee45d9e1-65f7-4c6e-87cd-c9afc8eb85c4",
+          "publisher": "Aphena Pharma (repackager)",
+          "version": "DailyMed 2019-12-26",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee45d9e1-65f7-4c6e-87cd-c9afc8eb85c4",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "200 mg day 1",
+          "value": {
+            "amount": 200,
+            "unit": "mg",
+            "per": "dose"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:13082",
+          "publisher": "Waymade (Sovereign Medical)",
+          "version": "Text revised 17/03/2026",
+          "url": "https://www.medicines.org.uk/emc/product/13082/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 200 mg day 1",
+          "value": {
+            "amount": 200,
+            "unit": "mg",
+            "per": "dose"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p58",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "200mg on day 1",
+          "value": {
+            "amount": 200,
+            "unit": "mg",
+            "per": "dose"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "adult-severe-daily",
+      "population": "adults, severe infection",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:ee45d9e1-65f7-4c6e-87cd-c9afc8eb85c4",
+          "publisher": "Aphena Pharma (repackager)",
+          "version": "DailyMed 2019-12-26",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee45d9e1-65f7-4c6e-87cd-c9afc8eb85c4",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "100 mg every 12 h",
+          "value": {
+            "maxDaily": 200,
+            "unit": "mg"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:13082",
+          "publisher": "Waymade (Sovereign Medical)",
+          "version": "Text revised 17/03/2026",
+          "url": "https://www.medicines.org.uk/emc/product/13082/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 200 mg daily",
+          "value": {
+            "maxDaily": 200,
+            "unit": "mg"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p53",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "100 mg q12h",
+          "value": {
+            "maxDaily": 200,
+            "unit": "mg"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "peds-under-45kg-severe",
+      "population": "children under 45 kg, severe",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:ee45d9e1-65f7-4c6e-87cd-c9afc8eb85c4",
+          "publisher": "Aphena Pharma (repackager)",
+          "version": "DailyMed 2019-12-26",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ee45d9e1-65f7-4c6e-87cd-c9afc8eb85c4",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "2.2 mg/kg q12h",
+          "value": {
+            "maxDaily": 4.4,
+            "unit": "mg",
+            "per": "kg"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:13082",
+          "publisher": "Waymade (Sovereign Medical)",
+          "version": "Text revised 17/03/2026",
+          "url": "https://www.medicines.org.uk/emc/product/13082/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 up to 4.4 mg/kg",
+          "value": {
+            "maxDaily": 4.4,
+            "unit": "mg",
+            "per": "kg"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}

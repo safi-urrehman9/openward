@@ -1,0 +1,326 @@
+{
+  "drug": "ciprofloxacin",
+  "ids": {
+    "dailymedSetIds": [
+      "3b3d22dc-df09-4910-8c9b-1204eeedbd68"
+    ]
+  },
+  "facts": [
+    {
+      "id": "adult-lrti",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:3b3d22dc-df09-4910-8c9b-1204eeedbd68",
+          "publisher": "Hikma Pharmaceuticals USA",
+          "version": "Revised 10/2024; DailyMed 2026-10-06",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3b3d22dc-df09-4910-8c9b-1204eeedbd68",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "LRTI 500-750 mg q12h",
+          "value": {
+            "amountLow": 500,
+            "amountHigh": 750,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 12
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:4346",
+          "publisher": "Sun Pharma UK",
+          "version": "Text revised 07/10/2026",
+          "url": "https://www.medicines.org.uk/emc/product/4346/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 LRTI 500-750 mg bd",
+          "value": {
+            "amountLow": 500,
+            "amountHigh": 750,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 12
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "adult-uti",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:3b3d22dc-df09-4910-8c9b-1204eeedbd68",
+          "publisher": "Hikma Pharmaceuticals USA",
+          "version": "Revised 10/2024; DailyMed 2026-10-06",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3b3d22dc-df09-4910-8c9b-1204eeedbd68",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "UTI 250-500 mg q12h",
+          "value": {
+            "amountLow": 250,
+            "amountHigh": 500,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 12
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:4346",
+          "publisher": "Sun Pharma UK",
+          "version": "Text revised 07/10/2026",
+          "url": "https://www.medicines.org.uk/emc/product/4346/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 uncomplicated cystitis 250-500 mg bd",
+          "value": {
+            "amountLow": 250,
+            "amountHigh": 500,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 12
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "peds-cuti",
+      "population": "children 1-17 years",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:3b3d22dc-df09-4910-8c9b-1204eeedbd68",
+          "publisher": "Hikma Pharmaceuticals USA",
+          "version": "Revised 10/2024; DailyMed 2026-10-06",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3b3d22dc-df09-4910-8c9b-1204eeedbd68",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "10-20 mg/kg q12h, max 750 mg",
+          "value": {
+            "amountLow": 10,
+            "amountHigh": 20,
+            "unit": "mg",
+            "per": "kg",
+            "intervalHours": 12,
+            "max": 750
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:4346",
+          "publisher": "Sun Pharma UK",
+          "version": "Text revised 07/10/2026",
+          "url": "https://www.medicines.org.uk/emc/product/4346/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 10-20 mg/kg, max 750 mg",
+          "value": {
+            "amountLow": 10,
+            "amountHigh": 20,
+            "unit": "mg",
+            "per": "kg",
+            "intervalHours": 12,
+            "max": 750
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-crcl-30-50",
+      "population": "adults, CrCl 30-50 (UK band 30-60)",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:3b3d22dc-df09-4910-8c9b-1204eeedbd68",
+          "publisher": "Hikma Pharmaceuticals USA",
+          "version": "Revised 10/2024; DailyMed 2026-10-06",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3b3d22dc-df09-4910-8c9b-1204eeedbd68",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Renal",
+          "value": {
+            "amountLow": 250,
+            "amountHigh": 500,
+            "unit": "mg",
+            "intervalHours": 12
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:4346",
+          "publisher": "Sun Pharma UK",
+          "version": "Text revised 07/10/2026",
+          "url": "https://www.medicines.org.uk/emc/product/4346/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 renal 30-60",
+          "value": {
+            "amountLow": 250,
+            "amountHigh": 500,
+            "unit": "mg",
+            "intervalHours": 12
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-crcl-under-30",
+      "population": "adults, CrCl under 30",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:3b3d22dc-df09-4910-8c9b-1204eeedbd68",
+          "publisher": "Hikma Pharmaceuticals USA",
+          "version": "Revised 10/2024; DailyMed 2026-10-06",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3b3d22dc-df09-4910-8c9b-1204eeedbd68",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "CrCl 5-29: q18h",
+          "value": {
+            "amountLow": 250,
+            "amountHigh": 500,
+            "unit": "mg",
+            "intervalHours": 18
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:4346",
+          "publisher": "Sun Pharma UK",
+          "version": "Text revised 07/10/2026",
+          "url": "https://www.medicines.org.uk/emc/product/4346/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 CrCl 30 or less: q24h",
+          "value": {
+            "amountLow": 250,
+            "amountHigh": 500,
+            "unit": "mg",
+            "intervalHours": 24
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "emc:4346: intervalHours: 18 vs 24"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "dialysis",
+      "population": "haemodialysis",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:3b3d22dc-df09-4910-8c9b-1204eeedbd68",
+          "publisher": "Hikma Pharmaceuticals USA",
+          "version": "Revised 10/2024; DailyMed 2026-10-06",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3b3d22dc-df09-4910-8c9b-1204eeedbd68",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "After dialysis",
+          "value": {
+            "amountLow": 250,
+            "amountHigh": 500,
+            "unit": "mg",
+            "intervalHours": 24
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:4346",
+          "publisher": "Sun Pharma UK",
+          "version": "Text revised 07/10/2026",
+          "url": "https://www.medicines.org.uk/emc/product/4346/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 after dialysis",
+          "value": {
+            "amountLow": 250,
+            "amountHigh": 500,
+            "unit": "mg",
+            "intervalHours": 24
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+ "id": "cephalexin",
+ "name": "Cephalexin (cefalexin)",
+ "class": "First-generation cephalosporin",
+ "routes": [
+  "oral"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "Usual: 250 mg every 6 hours, or 500 mg every 12 hours for some infections.",
+  "More severe infections: up to 4 g a day in 2-4 doses.",
+  "NTG skin infections: 500 mg every 6 hours."
+ ],
+ "paediatric": [
+  "Over 1 year: 25-50 mg/kg/day in divided doses (US and NTG agree).",
+  "Ear infection: 75-100 mg/kg/day (US). Severe infections: 50-100 mg/kg/day (US).",
+  "UK gives fixed doses by age instead: 125 mg every 8 hours under 5 years, 250 mg every 8 hours from 5 years."
+ ],
+ "maxDose": "4 g a day (US and UK agree).",
+ "renal": [
+  "CrCl 30-59: usual dose, but no more than 1 g a day.",
+  "CrCl 15-29: 250 mg every 8 or 12 hours.",
+  "CrCl 5-14, not on dialysis: 250 mg every 24 hours.",
+  "CrCl 1-4, not on dialysis: 250 mg every 48 or 60 hours.",
+  "Haemodialysis: the US label has too little data; the UK caps it at 500 mg a day."
+ ],
+ "hepatic": "No hepatic dose guidance in either label.",
+ "contraindications": [
+  "Known allergy to cephalexin or other cephalosporins."
+ ],
+ "keyWarnings": [
+  "Hypersensitivity",
+  "C. difficile diarrhoea",
+  "Positive direct Coombs test",
+  "Seizures, especially in kidney disease",
+  "Prolonged prothrombin time",
+  "Resistance"
+ ],
+ "flags": [
+  "Renal table is US-only; UK gives only 'reduce if markedly impaired'.",
+  "Dialysis: US says insufficient data; UK says max 500 mg/day."
+ ],
+ "evidence": "verification/evidence/doses/cephalexin.json",
+ "citations": [
+  {
+   "id": "dailymed:cb64cab2-5297-4ed2-a50a-2e5d5e14fa8d",
+   "kind": "drug-label",
+   "title": "Cephalexin capsules",
+   "publisher": "Alkem Laboratories (AHP repackager)",
+   "edition": "Revised 12/2021; DailyMed 2024-12-17",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cb64cab2-5297-4ed2-a50a-2e5d5e14fa8d",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:9140",
+   "kind": "drug-label",
+   "title": "Keflex (cefalexin) 250 mg capsules",
+   "publisher": "Flynn Pharma Limited",
+   "edition": "Text revised 02/06/2025",
+   "url": "https://www.medicines.org.uk/emc/product/9140/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p53",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

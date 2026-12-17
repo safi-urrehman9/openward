@@ -1,0 +1,79 @@
+{
+ "id": "ertapenem",
+ "name": "Ertapenem",
+ "class": "Carbapenem (beta-lactam)",
+ "routes": [
+  "IV",
+  "IM"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "1 g once a day IV or IM. Course 5-14 days depending on infection (US).",
+  "Colorectal surgery prophylaxis: 1 g IV once, 1 hour before incision."
+ ],
+ "paediatric": [
+  "3 months to 12 years: 15 mg/kg twice a day, no more than 1 g a day."
+ ],
+ "maxDose": "1 g a day.",
+ "renal": [
+  "US: CrCl 30 or less (and end-stage disease): 500 mg once a day. If given within 6 hours before haemodialysis, add 150 mg after the session.",
+  "UK: do not use in severe renal impairment or haemodialysis (not enough data)."
+ ],
+ "hepatic": "No dose recommendation possible (US); no adjustment (UK).",
+ "contraindications": [
+  "Allergy to ertapenem or other carbapenems, or anaphylaxis to any beta-lactam."
+ ],
+ "keyWarnings": [
+  "Hypersensitivity",
+  "Seizures",
+  "Valproate interaction",
+  "C. difficile diarrhoea",
+  "IM injection care (lidocaine diluent)",
+  "Resistance",
+  "Lab monitoring"
+ ],
+ "flags": [
+  "US and UK labels are from the same company (Merck/MSD), so the UK SmPC is context only. NTG is the independent source for the adult dose.",
+  "Severe renal impairment: US gives 500 mg daily; UK says do not use. Same manufacturer, different regulators.",
+  "Paediatric dose is single-source."
+ ],
+ "evidence": "verification/evidence/doses/ertapenem.json",
+ "citations": [
+  {
+   "id": "dailymed:33f3b99b-fa82-42e0-26bf-f49891ae3d22",
+   "kind": "drug-label",
+   "title": "Invanz (ertapenem) for injection",
+   "publisher": "Merck/MSD (group)",
+   "edition": "Revised 2/2026",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=33f3b99b-fa82-42e0-26bf-f49891ae3d22",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:1713",
+   "kind": "drug-label",
+   "title": "INVANZ 1 g powder for concentrate for solution for infusion (MSD UK)",
+   "publisher": "Merck/MSD (group)",
+   "edition": "Text revised 25/09/2025",
+   "url": "https://www.medicines.org.uk/emc/product/1713/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p35",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

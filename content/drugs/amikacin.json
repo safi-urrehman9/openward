@@ -1,0 +1,76 @@
+{
+ "id": "amikacin",
+ "name": "Amikacin",
+ "class": "Aminoglycoside",
+ "routes": [
+  "IV",
+  "IM"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": "US boxed warning (own words): needs close clinical watch because of toxicity. Can damage the kidneys and the inner ear and nerves (hearing loss, balance problems), and can block nerve-muscle transmission. Monitor kidney function, hearing and blood levels; avoid other kidney- or nerve-toxic drugs and strong diuretics. Safety beyond 14 days is not established.",
+ "adult": [
+  "15 mg/kg/day, as 7.5 mg/kg every 12 hours or 5 mg/kg every 8 hours. Usually 7-10 days (US). UK and NTG also allow once daily.",
+  "UK: twice daily, not once daily, for endocarditis and febrile neutropenia."
+ ],
+ "paediatric": [
+  "Children: 15 mg/kg/day (US). UK, 4 weeks to 12 years: 15-20 mg/kg/day.",
+  "Newborns: 10 mg/kg first, then 7.5 mg/kg every 12 hours, infused over 1-2 hours."
+ ],
+ "maxDose": "1.5 g a day (US and UK).",
+ "renal": [
+  "Lengthen the interval: hours = serum creatinine (mg/dL) x 9 (US). Or divide the dose by the serum creatinine.",
+  "Avoid once-daily dosing below CrCl 20 (UK). Haemodialysis: about 5 mg/kg after each session (UK)."
+ ],
+ "hepatic": "No hepatic dose guidance.",
+ "contraindications": [
+  "Allergy to amikacin. UK adds: past serious reaction to any aminoglycoside; sulfite allergy in people with asthma."
+ ],
+ "keyWarnings": [
+  "Kidney damage",
+  "Hearing and balance damage, higher risk with certain mitochondrial DNA variants",
+  "Nerve-muscle blockade and breathing paralysis",
+  "Safety beyond 14 days not established"
+ ],
+ "flags": [
+  "Renal formula is single-source (UK formula not readable).",
+  "Boxed warning re-read on DailyMed 17 Dec: opening sentence confirmed (ototoxicity and nephrotoxicity)."
+ ],
+ "evidence": "verification/evidence/doses/amikacin.json",
+ "citations": [
+  {
+   "id": "dailymed:c0f57839-1c9b-49e5-8c7a-708e2d16495d",
+   "kind": "drug-label",
+   "title": "Amikacin sulfate injection (Fresenius Kabi)",
+   "publisher": "Fresenius Kabi USA",
+   "edition": "Revised 3/2023; DailyMed 2023-05-31",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c0f57839-1c9b-49e5-8c7a-708e2d16495d",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:14512",
+   "kind": "drug-label",
+   "title": "Amikacin 250 mg/ml solution for injection/infusion",
+   "publisher": "hameln pharma ltd",
+   "edition": "Text revised 17/07/2025",
+   "url": "https://www.medicines.org.uk/emc/product/14512/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p39",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

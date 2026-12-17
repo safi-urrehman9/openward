@@ -1,0 +1,32 @@
+{
+  "name": "clinicalcalc",
+  "version": "0.9.0",
+  "private": true,
+  "description": "Open, cited, tested clinical calculators with an MCP server. Educational use; not for diagnosis.",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "scripts": {
+    "content": "node scripts/build-content.mjs",
+    "build": "node scripts/build-content.mjs && tsc -p tsconfig.json && node scripts/build-app.mjs",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "mcp:stdio": "node dist/src/mcp/stdio.js",
+    "mcp:http": "node dist/src/mcp/http.js",
+    "app:serve": "node scripts/serve-app.mjs",
+    "app:deploy": "npm run build && wrangler deploy --config wrangler.app.jsonc"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/jsdom": "30.0.0",
+    "@types/node": "22.15.0",
+    "jsdom": "31.3.0",
+    "typescript": "6.0.2",
+    "wrangler": "^4.173.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

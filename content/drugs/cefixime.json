@@ -1,0 +1,87 @@
+{
+ "id": "cefixime",
+ "name": "Cefixime",
+ "class": "Third-generation cephalosporin (oral)",
+ "routes": [
+  "oral"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "400 mg a day, once or as 200 mg every 12 hours (US). UK: 200-400 mg a day.",
+  "NTG uses 400 mg twice a day (800 mg a day) for enteric fever and other rows, and 800 mg once for gonorrhoea."
+ ],
+ "paediatric": [
+  "8 mg/kg/day of suspension, once or as 4 mg/kg every 12 hours (US). Over 45 kg or 12 years: adult dose.",
+  "NTG enteric fever: 20 mg/kg/day for 10-14 days."
+ ],
+ "maxDose": "US and UK: 400 mg a day. NTG regimens go to 800 mg a day.",
+ "renal": [
+  "CrCl 60 or more: usual dose (US).",
+  "CrCl 21-59 or haemodialysis: reduce; the 400 mg tablet is not suitable (US uses suspension). UK: normal dose down to CrCl 20.",
+  "CrCl 20 or less: 200 mg a day (US and UK agree)."
+ ],
+ "hepatic": "No guidance.",
+ "contraindications": [
+  "Allergy to cefixime or other cephalosporins."
+ ],
+ "keyWarnings": [
+  "Hypersensitivity",
+  "C. difficile diarrhoea",
+  "Dose changes in kidney impairment",
+  "Bleeding (prothrombin time)",
+  "Resistance",
+  "Phenylketonuria (chewable tablets)"
+ ],
+ "flags": [
+  "Daily dose: 400 mg (US, UK labels) vs 800 mg (NTG 400 mg BD). Children: 8 (US) vs 20 (NTG enteric fever) mg/kg/day.",
+  "CrCl 21-59: US reduces; UK gives the normal dose."
+ ],
+ "evidence": "verification/evidence/doses/cefixime.json",
+ "citations": [
+  {
+   "id": "dailymed:655a59ba-08e9-51d4-e053-2991aa0aef34",
+   "kind": "drug-label",
+   "title": "Suprax (cefixime) tablets, capsules, suspension",
+   "publisher": "Lupin (Northwind repackager)",
+   "edition": "Revised 12/2019",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=655a59ba-08e9-51d4-e053-2991aa0aef34",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:15047",
+   "kind": "drug-label",
+   "title": "Suprax 200 mg tablets",
+   "publisher": "Mercury Pharmaceuticals (Advanz)",
+   "edition": "Text revised 07/07/2026",
+   "url": "https://www.medicines.org.uk/emc/product/15047/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p33",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p28",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

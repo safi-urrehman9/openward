@@ -1,0 +1,161 @@
+{
+  "drug": "imipenem-cilastatin",
+  "ids": {
+    "dailymedSetIds": [
+      "f41d8abd-7792-4918-1b93-bd83ea01955e"
+    ]
+  },
+  "facts": [
+    {
+      "id": "adult-susceptible",
+      "population": "adults, CrCl 90 or more",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:f41d8abd-7792-4918-1b93-bd83ea01955e",
+          "publisher": "Merck Sharp & Dohme",
+          "version": "Revised 5/2022; DailyMed 2024-07-05",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f41d8abd-7792-4918-1b93-bd83ea01955e",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "500 mg q6h",
+          "value": {
+            "amount": 500,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 6
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p35",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "500mg IV q6h",
+          "value": {
+            "amount": 500,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 6
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "adult-max-daily",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:f41d8abd-7792-4918-1b93-bd83ea01955e",
+          "publisher": "Merck Sharp & Dohme",
+          "version": "Revised 5/2022; DailyMed 2024-07-05",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f41d8abd-7792-4918-1b93-bd83ea01955e",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Not over 4 g/day",
+          "value": {
+            "maxDaily": 4,
+            "unit": "g"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "single-source",
+        "diffs": [],
+        "independentSources": 1,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-crcl-30-59",
+      "population": "adults on 500 mg q6h, CrCl 30-59",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:f41d8abd-7792-4918-1b93-bd83ea01955e",
+          "publisher": "Merck Sharp & Dohme",
+          "version": "Revised 5/2022; DailyMed 2024-07-05",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f41d8abd-7792-4918-1b93-bd83ea01955e",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Table 3",
+          "value": {
+            "amount": 300,
+            "unit": "mg",
+            "intervalHours": 6
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "single-source",
+        "diffs": [],
+        "independentSources": 1,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "peds-3m-plus",
+      "population": "children 3 months and over",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:f41d8abd-7792-4918-1b93-bd83ea01955e",
+          "publisher": "Merck Sharp & Dohme",
+          "version": "Revised 5/2022; DailyMed 2024-07-05",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f41d8abd-7792-4918-1b93-bd83ea01955e",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "15-25 mg/kg q6h",
+          "value": {
+            "amountLow": 15,
+            "amountHigh": 25,
+            "unit": "mg",
+            "per": "kg",
+            "intervalHours": 6
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "single-source",
+        "diffs": [],
+        "independentSources": 1,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}

@@ -1,0 +1,438 @@
+{
+  "drug": "ceftazidime",
+  "ids": {
+    "dailymedSetIds": [
+      "78982c98-7866-49f1-989f-a289c4242358"
+    ]
+  },
+  "facts": [
+    {
+      "id": "adult-severe",
+      "population": "adults, severe infections",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:78982c98-7866-49f1-989f-a289c4242358",
+          "publisher": "Teligent Pharma",
+          "version": "DailyMed 2019-09-13 (text last updated 2017)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=78982c98-7866-49f1-989f-a289c4242358",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Very severe / meningitis 2 g every 8 h",
+          "value": {
+            "amount": 2,
+            "unit": "g",
+            "per": "dose",
+            "route": "IV",
+            "intervalHours": 8
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6346",
+          "publisher": "Wockhardt UK Ltd",
+          "version": "Text revised 02/10/2024",
+          "url": "https://www.medicines.org.uk/emc/product/6346/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 febrile neutropenia 2 g every 8 h",
+          "value": {
+            "amount": 2,
+            "unit": "g",
+            "per": "dose",
+            "route": "IV",
+            "intervalHours": 8
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p21",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "2g IV q8h",
+          "value": {
+            "amount": 2,
+            "unit": "g",
+            "per": "dose",
+            "route": "IV",
+            "intervalHours": 8
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "adult-max-daily",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:78982c98-7866-49f1-989f-a289c4242358",
+          "publisher": "Teligent Pharma",
+          "version": "DailyMed 2019-09-13 (text last updated 2017)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=78982c98-7866-49f1-989f-a289c4242358",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Maximum 6 g/day",
+          "value": {
+            "maxDaily": 6,
+            "unit": "g"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6346",
+          "publisher": "Wockhardt UK Ltd",
+          "version": "Text revised 02/10/2024",
+          "url": "https://www.medicines.org.uk/emc/product/6346/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 cystic fibrosis up to 9 g/day",
+          "value": {
+            "maxDaily": 9,
+            "unit": "g"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "emc:6346: maxDaily: 6 vs 9"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-crcl-31-50",
+      "population": "adults, CrCl 31-50",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:78982c98-7866-49f1-989f-a289c4242358",
+          "publisher": "Teligent Pharma",
+          "version": "DailyMed 2019-09-13 (text last updated 2017)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=78982c98-7866-49f1-989f-a289c4242358",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Renal table",
+          "value": {
+            "amount": 1,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 12
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6346",
+          "publisher": "Wockhardt UK Ltd",
+          "version": "Text revised 02/10/2024",
+          "url": "https://www.medicines.org.uk/emc/product/6346/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 renal table",
+          "value": {
+            "amount": 1,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 12
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-crcl-16-30",
+      "population": "adults, CrCl 16-30",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:78982c98-7866-49f1-989f-a289c4242358",
+          "publisher": "Teligent Pharma",
+          "version": "DailyMed 2019-09-13 (text last updated 2017)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=78982c98-7866-49f1-989f-a289c4242358",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Renal table",
+          "value": {
+            "amount": 1,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 24
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6346",
+          "publisher": "Wockhardt UK Ltd",
+          "version": "Text revised 02/10/2024",
+          "url": "https://www.medicines.org.uk/emc/product/6346/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 renal table",
+          "value": {
+            "amount": 1,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 24
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-crcl-6-15",
+      "population": "adults, CrCl 6-15",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:78982c98-7866-49f1-989f-a289c4242358",
+          "publisher": "Teligent Pharma",
+          "version": "DailyMed 2019-09-13 (text last updated 2017)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=78982c98-7866-49f1-989f-a289c4242358",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Renal table",
+          "value": {
+            "amount": 0.5,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 24
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6346",
+          "publisher": "Wockhardt UK Ltd",
+          "version": "Text revised 02/10/2024",
+          "url": "https://www.medicines.org.uk/emc/product/6346/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 renal table",
+          "value": {
+            "amount": 0.5,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 24
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-crcl-under-5",
+      "population": "adults, CrCl under 5",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:78982c98-7866-49f1-989f-a289c4242358",
+          "publisher": "Teligent Pharma",
+          "version": "DailyMed 2019-09-13 (text last updated 2017)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=78982c98-7866-49f1-989f-a289c4242358",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Renal table",
+          "value": {
+            "amount": 0.5,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 48
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6346",
+          "publisher": "Wockhardt UK Ltd",
+          "version": "Text revised 02/10/2024",
+          "url": "https://www.medicines.org.uk/emc/product/6346/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 renal table",
+          "value": {
+            "amount": 0.5,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 48
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "peds-max-daily",
+      "population": "children",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:78982c98-7866-49f1-989f-a289c4242358",
+          "publisher": "Teligent Pharma",
+          "version": "DailyMed 2019-09-13 (text last updated 2017)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=78982c98-7866-49f1-989f-a289c4242358",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Up to 6 g/day",
+          "value": {
+            "maxDaily": 6,
+            "unit": "g"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6346",
+          "publisher": "Wockhardt UK Ltd",
+          "version": "Text revised 02/10/2024",
+          "url": "https://www.medicines.org.uk/emc/product/6346/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 max 6 g/day",
+          "value": {
+            "maxDaily": 6,
+            "unit": "g"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "neonate",
+      "population": "neonates",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:78982c98-7866-49f1-989f-a289c4242358",
+          "publisher": "Teligent Pharma",
+          "version": "DailyMed 2019-09-13 (text last updated 2017)",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=78982c98-7866-49f1-989f-a289c4242358",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Neonates 0-4 weeks 30 mg/kg every 12 h",
+          "value": {
+            "amount": 30,
+            "unit": "mg",
+            "per": "kg",
+            "intervalHours": 12
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6346",
+          "publisher": "Wockhardt UK Ltd",
+          "version": "Text revised 02/10/2024",
+          "url": "https://www.medicines.org.uk/emc/product/6346/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 25-60 mg/kg/day in 2 doses",
+          "value": {
+            "amountLow": 12.5,
+            "amountHigh": 30,
+            "unit": "mg",
+            "per": "kg",
+            "intervalHours": 12
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "UK range per dose derived by halving the daily range; US value is the UK top end.",
+      "check": {
+        "status": "partial",
+        "diffs": [
+          "amount: given by Teligent Pharma only",
+          "amountLow: given by Wockhardt UK Ltd only",
+          "amountHigh: given by Wockhardt UK Ltd only"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}

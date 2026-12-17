@@ -1,0 +1,91 @@
+{
+ "id": "vancomycin",
+ "name": "Vancomycin (IV)",
+ "class": "Glycopeptide",
+ "routes": [
+  "IV",
+  "oral (C. difficile only)"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "US label: 2 g a day, as 500 mg every 6 hours or 1 g every 12 hours, each over at least 60 minutes.",
+  "UK and NTG: 15-20 mg/kg every 8-12 hours (no more than 2 g a dose), with a 25-30 mg/kg loading dose when seriously ill. Adjust by blood levels."
+ ],
+ "paediatric": [
+  "1 month to 12 years: 10 mg/kg every 6 hours (US); UK 10-15 mg/kg every 6 hours.",
+  "Neonates (UK): 15 mg/kg every 24 h under 29 weeks postmenstrual age, every 12 h at 29-35 weeks, every 8 h over 35 weeks."
+ ],
+ "maxDose": "UK: 2 g per dose; over 60 mg/kg/day generally not recommended.",
+ "renal": [
+  "Do not cut the first dose (at least 15 mg/kg) in any kidney impairment (US and UK).",
+  "Then lengthen the interval and follow blood levels. UK: CrCl 20-49, 15-20 mg/kg every 24 hours; below 20, by levels.",
+  "Anuric patients (US): 15 mg/kg, then about 1.9 mg/kg every 24 hours."
+ ],
+ "hepatic": "No change (UK).",
+ "contraindications": [
+  "Allergy to vancomycin. UK: never give IM."
+ ],
+ "keyWarnings": [
+  "Infusion reactions (go slowly)",
+  "Kidney damage",
+  "Hearing damage",
+  "Severe skin reactions",
+  "C. difficile diarrhoea",
+  "Hemorrhagic occlusive retinal vasculitis (intraocular use)",
+  "Neutropenia",
+  "Phlebitis",
+  "Resistance"
+ ],
+ "flags": [
+  "Dosing basis differs: fixed 2 g/day (US Glenmark) vs weight-based 15-20 mg/kg (UK, NTG).",
+  "US extraction is from labels-raw.md (not a full JSON); renal anuric line needs a re-read."
+ ],
+ "evidence": "verification/evidence/doses/vancomycin.json",
+ "citations": [
+  {
+   "id": "dailymed:0543b2b5-b1c7-4ad6-b38c-3be0086f0e06",
+   "kind": "drug-label",
+   "title": "Vancomycin injection (Glenmark)",
+   "publisher": "Glenmark",
+   "edition": "DailyMed 2025-12-23",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0543b2b5-b1c7-4ad6-b38c-3be0086f0e06",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p18",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:15737",
+   "kind": "drug-label",
+   "title": "Vancomycin 1000 mg powder for concentrate for solution for infusion",
+   "publisher": "hameln pharma ltd",
+   "edition": "Text revised 19/01/2026",
+   "url": "https://www.medicines.org.uk/emc/product/15737/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p53",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

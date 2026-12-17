@@ -1,0 +1,204 @@
+{
+  "drug": "ampicillin",
+  "ids": {
+    "dailymedSetIds": [
+      "302e6df7-37c5-4625-8a61-3e2f302addf2"
+    ]
+  },
+  "facts": [
+    {
+      "id": "adult-im-iv-respiratory",
+      "population": "40 kg or more",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:302e6df7-37c5-4625-8a61-3e2f302addf2",
+          "publisher": "Heritage Pharmaceuticals (Avet)",
+          "version": "Revised 9/2024; DailyMed 2025-11-07",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=302e6df7-37c5-4625-8a61-3e2f302addf2",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Respiratory tract",
+          "value": {
+            "amountLow": 250,
+            "amountHigh": 500,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 6
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:12892",
+          "publisher": "Chemidex Pharma Limited",
+          "version": "Text revised August 2024",
+          "url": "https://www.medicines.org.uk/emc/product/12892/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2: 500 mg four times a day (table scrambled)",
+          "value": {
+            "amountLow": 500,
+            "amountHigh": 500,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 6
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "UK SmPC table is scrambled on eMC; pairing of dose with indication is unsure.",
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "emc:12892: amountLow: 250 vs 500"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "adult-iv-serious",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "emc:12892",
+          "publisher": "Chemidex Pharma Limited",
+          "version": "Text revised August 2024",
+          "url": "https://www.medicines.org.uk/emc/product/12892/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 adult 2 g six-hourly IV",
+          "value": {
+            "amount": 2,
+            "unit": "g",
+            "per": "dose",
+            "route": "IV",
+            "intervalHours": 6
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p41",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "2g IV q6h",
+          "value": {
+            "amount": 2,
+            "unit": "g",
+            "per": "dose",
+            "route": "IV",
+            "intervalHours": 6
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "US label gives weight-based 150-200 mg/kg/day every 3-4 h for meningitis and septicaemia instead.",
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "meningitis-mgkgday",
+      "population": "adults and children",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:302e6df7-37c5-4625-8a61-3e2f302addf2",
+          "publisher": "Heritage Pharmaceuticals (Avet)",
+          "version": "Revised 9/2024; DailyMed 2025-11-07",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=302e6df7-37c5-4625-8a61-3e2f302addf2",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Bacterial meningitis (mg/kg/day, every 3-4 h)",
+          "value": {
+            "amountLow": 150,
+            "amountHigh": 200,
+            "unit": "mg",
+            "per": "kg"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:12892",
+          "publisher": "Chemidex Pharma Limited",
+          "version": "Text revised August 2024",
+          "url": "https://www.medicines.org.uk/emc/product/12892/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 children 150 mg/kg daily IV",
+          "value": {
+            "amountLow": 150,
+            "amountHigh": 150,
+            "unit": "mg",
+            "per": "kg"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "UK value is the US low end; UK gives a child figure only.",
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "emc:12892: amountHigh: 200 vs 150"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal",
+      "population": "renal impairment",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:302e6df7-37c5-4625-8a61-3e2f302addf2",
+          "publisher": "Heritage Pharmaceuticals (Avet)",
+          "version": "Revised 9/2024; DailyMed 2025-11-07",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=302e6df7-37c5-4625-8a61-3e2f302addf2",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "No renal dose table",
+          "value": {}
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "Neither label gives a renal table. UK says reduce dose or extend interval.",
+      "check": {
+        "status": "single-source",
+        "diffs": [],
+        "independentSources": 1,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+ "id": "fosfomycin",
+ "name": "Fosfomycin (oral)",
+ "class": "Phosphonic acid",
+ "routes": [
+  "oral",
+  "IV (not in US)"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "Uncomplicated cystitis in women: one 3 g sachet once. Do not repeat for the same episode (US).",
+  "UK: 3 g before and 3 g 24 hours after transrectal prostate biopsy.",
+  "IV (India, not US): NTG uses 4 g every 6 hours for resistant infections."
+ ],
+ "paediatric": [
+  "Not established at 12 and under (US); not for under 12 (UK)."
+ ],
+ "maxDose": "One 3 g dose per episode of cystitis.",
+ "renal": [
+  "US: no dose change stated; excretion falls in kidney failure. UK: not recommended below CrCl 10."
+ ],
+ "hepatic": "No guidance.",
+ "contraindications": [
+  "Allergy to fosfomycin."
+ ],
+ "keyWarnings": [
+  "C. difficile diarrhoea"
+ ],
+ "flags": [
+  "IV fosfomycin dose is NTG-only.",
+  "Renal: UK sets a CrCl 10 limit; US label sets none."
+ ],
+ "evidence": "verification/evidence/doses/fosfomycin.json",
+ "citations": [
+  {
+   "id": "dailymed:36bca22f-49ea-42ce-926b-035c42eb6038",
+   "kind": "drug-label",
+   "title": "Fosfomycin tromethamine granules (ANI)",
+   "publisher": "ANI Pharmaceuticals",
+   "edition": "DailyMed 2026-09-10",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36bca22f-49ea-42ce-926b-035c42eb6038",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:7329",
+   "kind": "drug-label",
+   "title": "Monuril 3 g granules for oral solution",
+   "publisher": "Zambon",
+   "edition": "Text revised 17/05/2021",
+   "url": "https://www.medicines.org.uk/emc/product/7329/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p111",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p107",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "id": "cotrimoxazole",
+ "name": "Co-trimoxazole (trimethoprim-sulfamethoxazole)",
+ "class": "Sulfonamide + dihydrofolate reductase inhibitor",
+ "routes": [
+  "oral",
+  "IV"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "Urinary and most other infections: 160/800 mg (one double-strength tablet) every 12 hours.",
+  "Pneumocystis treatment: 15-20 mg/kg/day of trimethoprim in 3-4 doses for 14-21 days (US; NTG agrees). UK: 20 mg/kg/day.",
+  "Pneumocystis prevention: one double-strength tablet daily (US); UK also allows three times a week."
+ ],
+ "paediatric": [
+  "2 months and over: 8 mg/kg/day trimethoprim (40 mg/kg sulfamethoxazole) in 2 doses (US). UK over 12 years: about 6 mg/kg/day.",
+  "Pneumocystis prevention: 150 mg/m2/day trimethoprim in 2 doses, no more than 320 mg a day (US).",
+  "Contraindicated under 2 months (US) / first 6 weeks (UK)."
+ ],
+ "maxDose": "Children's prophylaxis: no more than 320 mg trimethoprim a day.",
+ "renal": [
+  "CrCl over 30: usual dose.",
+  "CrCl 15-30: half the usual dose.",
+  "CrCl under 15: not recommended."
+ ],
+ "hepatic": "Avoid in liver impairment (US); contraindicated in severe liver impairment (UK).",
+ "contraindications": [
+  "Allergy to trimethoprim or sulfonamides.",
+  "Past drug-induced immune thrombocytopenia from either drug.",
+  "Megaloblastic anaemia from folate deficiency.",
+  "Babies under 2 months (US) or 6 weeks (UK).",
+  "Marked liver damage; severe kidney failure without level monitoring; dofetilide (US). UK adds acute porphyria."
+ ],
+ "keyWarnings": [
+  "Harm to the unborn baby",
+  "Severe and fatal reactions (skin, liver, blood)",
+  "Lung hypersensitivity and respiratory failure",
+  "Shock",
+  "HLH",
+  "Low platelets",
+  "Not for strep throat",
+  "C. difficile diarrhoea",
+  "Leucovorin in Pneumocystis",
+  "Folate deficiency, haemolysis, low blood sugar, high potassium, crystals in urine"
+ ],
+ "flags": [
+  "Pneumocystis treatment low end: 15 (US, NTG) vs 20 (UK) mg/kg/day.",
+  "Paediatric daily dose: 8 (US) vs about 6 (UK) mg/kg trimethoprim.",
+  "Minimum age: 2 months (US) vs 6 weeks (UK)."
+ ],
+ "evidence": "verification/evidence/doses/cotrimoxazole.json",
+ "citations": [
+  {
+   "id": "dailymed:3233c54d-484d-4550-b172-db8af47d1b7f",
+   "kind": "drug-label",
+   "title": "Sulfamethoxazole and trimethoprim tablets (Amneal)",
+   "publisher": "Amneal Pharmaceuticals",
+   "edition": "DailyMed 2025-02-26",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3233c54d-484d-4550-b172-db8af47d1b7f",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:11465",
+   "kind": "drug-label",
+   "title": "Co-trimoxazole 80/400 mg tablets",
+   "publisher": "Tillomed Laboratories",
+   "edition": "Text revised 16/08/2025",
+   "url": "https://www.medicines.org.uk/emc/product/11465/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p39",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p104",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

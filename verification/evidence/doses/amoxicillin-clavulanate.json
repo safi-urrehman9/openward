@@ -1,0 +1,347 @@
+{
+  "drug": "amoxicillin-clavulanate",
+  "ids": {
+    "dailymedSetIds": [
+      "c4a6deb5-0bcd-4fa3-b19b-a82fa1dd14f3"
+    ]
+  },
+  "facts": [
+    {
+      "id": "adult-oral-q8h",
+      "population": "adults and children 40 kg or more",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:c4a6deb5-0bcd-4fa3-b19b-a82fa1dd14f3",
+          "publisher": "USAntibiotics, LLC",
+          "version": "Revised 5/2024; DailyMed 2026-07-07",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c4a6deb5-0bcd-4fa3-b19b-a82fa1dd14f3",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Adults: 500 mg tablet every 8 h (amoxicillin component)",
+          "value": {
+            "amount": 500,
+            "unit": "mg",
+            "per": "dose",
+            "route": "oral",
+            "intervalHours": 8
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6544",
+          "publisher": "Sandoz Ltd",
+          "version": "Text revised 15/04/2026",
+          "url": "https://www.medicines.org.uk/emc/product/6544/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 500/125 mg three times a day",
+          "value": {
+            "amount": 500,
+            "unit": "mg",
+            "per": "dose",
+            "route": "oral",
+            "intervalHours": 8
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p52",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "SSTI table: 625 mg q8h (read as 500 mg amoxicillin + 125 mg clavulanate)",
+          "value": {
+            "amount": 500,
+            "unit": "mg",
+            "per": "dose",
+            "route": "oral",
+            "intervalHours": 8
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "NTG prints the combined tablet weight (625 mg). Reading it as 500 mg amoxicillin is our interpretation.",
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "adult-oral-q12h",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:c4a6deb5-0bcd-4fa3-b19b-a82fa1dd14f3",
+          "publisher": "USAntibiotics, LLC",
+          "version": "Revised 5/2024; DailyMed 2026-07-07",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c4a6deb5-0bcd-4fa3-b19b-a82fa1dd14f3",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Adults: 875 mg tablet every 12 h",
+          "value": {
+            "amount": 875,
+            "unit": "mg",
+            "per": "dose",
+            "route": "oral",
+            "intervalHours": 12
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p47",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "URTI table: 875/125 mg q12h",
+          "value": {
+            "amount": 875,
+            "unit": "mg",
+            "per": "dose",
+            "route": "oral",
+            "intervalHours": 12
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "peds-oral-daily",
+      "population": "children 12 weeks or older, under 40 kg",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:c4a6deb5-0bcd-4fa3-b19b-a82fa1dd14f3",
+          "publisher": "USAntibiotics, LLC",
+          "version": "Revised 5/2024; DailyMed 2026-07-07",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c4a6deb5-0bcd-4fa3-b19b-a82fa1dd14f3",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Pediatric (mg/kg/day, amoxicillin)",
+          "value": {
+            "amountLow": 40,
+            "amountHigh": 45,
+            "unit": "mg",
+            "per": "kg",
+            "route": "oral"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6544",
+          "publisher": "Sandoz Ltd",
+          "version": "Text revised 15/04/2026",
+          "url": "https://www.medicines.org.uk/emc/product/6544/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 children <40 kg (mg/kg/day)",
+          "value": {
+            "amountLow": 20,
+            "amountHigh": 60,
+            "unit": "mg",
+            "per": "kg",
+            "route": "oral"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p78",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "ENT table: 90/6.4 mg/kg/day BID",
+          "value": {
+            "amount": 90,
+            "unit": "mg",
+            "per": "kg",
+            "route": "oral"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "NTG's 90 mg/kg/day uses a 14:1 high-dose suspension, a different product from the US 4:1/7:1 and UK 4:1 tablets. No shared numeric field: not comparable.",
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "emc:6544: amountLow: 40 vs 20",
+          "emc:6544: amountHigh: 45 vs 60"
+        ],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-gfr-10-30",
+      "population": "adults, GFR 10-30 mL/min",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:c4a6deb5-0bcd-4fa3-b19b-a82fa1dd14f3",
+          "publisher": "USAntibiotics, LLC",
+          "version": "Revised 5/2024; DailyMed 2026-07-07",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c4a6deb5-0bcd-4fa3-b19b-a82fa1dd14f3",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Renal impairment",
+          "value": {
+            "amountHigh": 500,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 12
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6544",
+          "publisher": "Sandoz Ltd",
+          "version": "Text revised 15/04/2026",
+          "url": "https://www.medicines.org.uk/emc/product/6544/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 renal table",
+          "value": {
+            "amountHigh": 500,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 12
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-gfr-under-10",
+      "population": "adults, GFR under 10 mL/min",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:c4a6deb5-0bcd-4fa3-b19b-a82fa1dd14f3",
+          "publisher": "USAntibiotics, LLC",
+          "version": "Revised 5/2024; DailyMed 2026-07-07",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c4a6deb5-0bcd-4fa3-b19b-a82fa1dd14f3",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Renal impairment",
+          "value": {
+            "amountHigh": 500,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 24
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6544",
+          "publisher": "Sandoz Ltd",
+          "version": "Text revised 15/04/2026",
+          "url": "https://www.medicines.org.uk/emc/product/6544/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 renal table",
+          "value": {
+            "amountHigh": 500,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 24
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "adult-iv",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "guideline",
+          "id": "ntg-2025:p84",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "1.2 g IV q8h",
+          "value": {
+            "amount": 1.2,
+            "unit": "g",
+            "per": "dose",
+            "route": "IV",
+            "intervalHours": 8
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "No IV product in the US; UK IV SmPC not read yet. Single source.",
+      "check": {
+        "status": "single-source",
+        "diffs": [],
+        "independentSources": 1,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "piperacillin-tazobactam",
+ "name": "Piperacillin-tazobactam",
+ "class": "Ureidopenicillin + beta-lactamase inhibitor",
+ "routes": [
+  "IV"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "Usual: 3.375 g every 6 hours (US), 4.5 g every 8 hours (UK), 4.5 g every 6 hours (NTG). Sources differ, see flags.",
+  "Hospital-acquired pneumonia and neutropenic fever: 4.5 g every 6 hours (all three agree)."
+ ],
+ "paediatric": [
+  "2-12 years: 100 mg/kg (piperacillin part) every 8 hours for intra-abdominal infection; 80 mg/kg every 6 hours for neutropenic fever; no more than 4.5 g per dose (UK).",
+  "Neonates: NTG page 113 doses by postmenstrual age.",
+  "US paediatric dosing: not yet extracted."
+ ],
+ "maxDose": "UK: no more than 4 g/0.5 g per paediatric dose.",
+ "renal": [
+  "US: CrCl 20-40 gives 2.25 g every 6 hours (3.375 g for pneumonia); under 20 gives 2.25 g every 8 hours (every 6 for pneumonia); haemodialysis 2.25 g every 12 hours (every 8 hours for pneumonia).",
+  "UK: CrCl 20-40 up to 4.5 g every 8 hours; under 20 up to 4.5 g every 12 hours."
+ ],
+ "hepatic": "No dose change in liver disease (US and UK).",
+ "contraindications": [
+  "Past allergic reaction to penicillins, cephalosporins or beta-lactamase inhibitors."
+ ],
+ "keyWarnings": [
+  "Hypersensitivity",
+  "Severe skin reactions",
+  "Haemophagocytic lymphohistiocytosis",
+  "Rhabdomyolysis",
+  "Bleeding and low blood counts",
+  "Nervous system effects",
+  "Kidney injury in critically ill patients",
+  "Electrolyte effects",
+  "C. difficile diarrhoea",
+  "Resistance"
+ ],
+ "flags": [
+  "Usual adult dose differs across US, UK and NTG.",
+  "Renal doses differ: US reduces each dose; UK keeps 4.5 g and lengthens the interval.",
+  "US paediatric dosing not yet extracted; UK is the only paediatric source."
+ ],
+ "evidence": "verification/evidence/doses/piperacillin-tazobactam.json",
+ "citations": [
+  {
+   "id": "dailymed:bbd1e6ae-e19a-4572-a0ec-e78c8aa31d2a",
+   "kind": "drug-label",
+   "title": "Piperacillin and tazobactam for injection",
+   "publisher": "Armas Pharmaceuticals",
+   "edition": "DailyMed 2024-09-27",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bbd1e6ae-e19a-4572-a0ec-e78c8aa31d2a",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:6526",
+   "kind": "drug-label",
+   "title": "Piperacillin/Tazobactam 4 g/0.5 g powder for solution for infusion",
+   "publisher": "Wockhardt UK Limited",
+   "edition": "Text revised 04/07/2025",
+   "url": "https://www.medicines.org.uk/emc/product/6526/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p36",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p34",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

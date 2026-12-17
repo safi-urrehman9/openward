@@ -1,0 +1,349 @@
+{
+  "drug": "cefuroxime",
+  "ids": {
+    "dailymedSetIds": [
+      "79f5cf6f-a5e2-49a2-9704-fa1bd21338c3",
+      "fd79c41e-b0e9-47dc-a3ce-caacdc66bc96"
+    ]
+  },
+  "facts": [
+    {
+      "id": "adult-iv-range",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:79f5cf6f-a5e2-49a2-9704-fa1bd21338c3",
+          "publisher": "Hikma Pharmaceuticals USA",
+          "version": "Revised 11/2021; DailyMed 2022-02-16",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=79f5cf6f-a5e2-49a2-9704-fa1bd21338c3",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Usual 750 mg-1.5 g every 8 h",
+          "value": {
+            "amountLow": 0.75,
+            "amountHigh": 1.5,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 8
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:14843",
+          "publisher": "Sandoz Pharmaceuticals d.d.",
+          "version": "Text revised 14/06/2024",
+          "url": "https://www.medicines.org.uk/emc/product/14843/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 750 mg-1.5 g every 8 h",
+          "value": {
+            "amountLow": 0.75,
+            "amountHigh": 1.5,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 8
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p53",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "1.5g q8h",
+          "value": {
+            "amount": 1.5,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 8
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "NTG gives the top of the range only.",
+      "check": {
+        "status": "partial",
+        "diffs": [
+          "amount: given by NCDC/ICMR only",
+          "amountLow: given by Hikma Pharmaceuticals USA, Sandoz Pharmaceuticals d.d. only",
+          "amountHigh: given by Hikma Pharmaceuticals USA, Sandoz Pharmaceuticals d.d. only"
+        ],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "adult-severe",
+      "population": "adults, life-threatening infection",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:79f5cf6f-a5e2-49a2-9704-fa1bd21338c3",
+          "publisher": "Hikma Pharmaceuticals USA",
+          "version": "Revised 11/2021; DailyMed 2022-02-16",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=79f5cf6f-a5e2-49a2-9704-fa1bd21338c3",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "1.5 g every 6 h",
+          "value": {
+            "amount": 1.5,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 6
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:14843",
+          "publisher": "Sandoz Pharmaceuticals d.d.",
+          "version": "Text revised 14/06/2024",
+          "url": "https://www.medicines.org.uk/emc/product/14843/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 750 mg every 6 h IV (or 1.5 g every 8 h)",
+          "value": {
+            "amount": 0.75,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 6
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "Table partly scrambled on eMC; recheck.",
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "emc:14843: amount: 1.5 vs 0.75"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-crcl-10-20",
+      "population": "adults, CrCl 10-20 mL/min",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:79f5cf6f-a5e2-49a2-9704-fa1bd21338c3",
+          "publisher": "Hikma Pharmaceuticals USA",
+          "version": "Revised 11/2021; DailyMed 2022-02-16",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=79f5cf6f-a5e2-49a2-9704-fa1bd21338c3",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Renal table",
+          "value": {
+            "amount": 750,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 12
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:14843",
+          "publisher": "Sandoz Pharmaceuticals d.d.",
+          "version": "Text revised 14/06/2024",
+          "url": "https://www.medicines.org.uk/emc/product/14843/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 renal: 750 mg twice daily",
+          "value": {
+            "amount": 750,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 12
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-crcl-under-10",
+      "population": "adults, CrCl under 10 mL/min",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:79f5cf6f-a5e2-49a2-9704-fa1bd21338c3",
+          "publisher": "Hikma Pharmaceuticals USA",
+          "version": "Revised 11/2021; DailyMed 2022-02-16",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=79f5cf6f-a5e2-49a2-9704-fa1bd21338c3",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Renal table",
+          "value": {
+            "amount": 750,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 24
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:14843",
+          "publisher": "Sandoz Pharmaceuticals d.d.",
+          "version": "Text revised 14/06/2024",
+          "url": "https://www.medicines.org.uk/emc/product/14843/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 renal: 750 mg once daily",
+          "value": {
+            "amount": 750,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 24
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "peds-iv-daily",
+      "population": "children over 3 months",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:79f5cf6f-a5e2-49a2-9704-fa1bd21338c3",
+          "publisher": "Hikma Pharmaceuticals USA",
+          "version": "Revised 11/2021; DailyMed 2022-02-16",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=79f5cf6f-a5e2-49a2-9704-fa1bd21338c3",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Pediatric mg/kg/day",
+          "value": {
+            "amountLow": 50,
+            "amountHigh": 100,
+            "unit": "mg",
+            "per": "kg"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:14843",
+          "publisher": "Sandoz Pharmaceuticals d.d.",
+          "version": "Text revised 14/06/2024",
+          "url": "https://www.medicines.org.uk/emc/product/14843/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 children <40 kg mg/kg/day",
+          "value": {
+            "amountLow": 30,
+            "amountHigh": 100,
+            "unit": "mg",
+            "per": "kg"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "Low end differs; high end agrees.",
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "emc:14843: amountLow: 50 vs 30"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "adult-oral",
+      "population": "adults and 13 years or older",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:fd79c41e-b0e9-47dc-a3ce-caacdc66bc96",
+          "publisher": "NorthStar Rx",
+          "version": "Revised 4/2021",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fd79c41e-b0e9-47dc-a3ce-caacdc66bc96",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "AECB / Lyme 500 mg every 12 h",
+          "value": {
+            "amount": 500,
+            "unit": "mg",
+            "per": "dose",
+            "route": "oral",
+            "intervalHours": 12
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p81",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "Tab Cefuroxime 500 mg BD",
+          "value": {
+            "amount": 500,
+            "unit": "mg",
+            "per": "dose",
+            "route": "oral",
+            "intervalHours": 12
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}

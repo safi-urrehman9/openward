@@ -1,0 +1,88 @@
+{
+ "id": "linezolid",
+ "name": "Linezolid",
+ "class": "Oxazolidinone",
+ "routes": [
+  "IV",
+  "oral"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "600 mg every 12 hours IV or by mouth, no change when switching (pneumonia, complicated skin infection: 10-14 days; VRE: 14-28 days).",
+  "Uncomplicated skin infection: 400 mg every 12 hours (adults), 600 mg (adolescents).",
+  "UK: maximum course 28 days."
+ ],
+ "paediatric": [
+  "Birth to 11 years: 10 mg/kg every 8 hours (US). Uncomplicated skin, 5-11 years: every 12 hours.",
+  "Preterm babies under 7 days: start at 10 mg/kg every 12 hours (US).",
+  "UK: not recommended under 18."
+ ],
+ "maxDose": "600 mg every 12 hours; UK limits a course to 28 days.",
+ "renal": [
+  "No change, including severe impairment; give after haemodialysis (UK). US renal section not yet read."
+ ],
+ "hepatic": "No change (UK); limited data.",
+ "contraindications": [
+  "Allergy to linezolid.",
+  "Taking an MAO inhibitor now or in the past 2 weeks."
+ ],
+ "keyWarnings": [
+  "Bone marrow suppression",
+  "Peripheral and optic nerve damage",
+  "Serotonin syndrome",
+  "Higher deaths in a catheter-infection study",
+  "C. difficile diarrhoea",
+  "Blood pressure rise with some drugs",
+  "Lactic acidosis",
+  "Seizures",
+  "Rhabdomyolysis",
+  "Low blood sugar",
+  "Low sodium / SIADH",
+  "Phenylketonuria",
+  "Resistance"
+ ],
+ "flags": [
+  "US and UK labels are both Pfizer: UK is context only. NTG is the independent source for the adult dose.",
+  "Paediatric dose is US-only; UK does not recommend under 18.",
+  "US renal and hepatic text not reached (page truncated)."
+ ],
+ "evidence": "verification/evidence/doses/linezolid.json",
+ "citations": [
+  {
+   "id": "dailymed:6e70e63b-bfd5-478d-a8ee-8ba22c9efabd",
+   "kind": "drug-label",
+   "title": "Zyvox (linezolid) injection, tablets, suspension",
+   "publisher": "Pfizer (group)",
+   "edition": "Revised 10/2026",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6e70e63b-bfd5-478d-a8ee-8ba22c9efabd",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "emc:2931",
+   "kind": "drug-label",
+   "title": "Zyvox 2 mg/ml solution for infusion",
+   "publisher": "Pfizer (group)",
+   "edition": "Text revised 11/2026",
+   "url": "https://www.medicines.org.uk/emc/product/2931/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p53",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

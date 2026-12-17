@@ -1,0 +1,61 @@
+{
+  "drug": "moxifloxacin",
+  "ids": {
+    "dailymedSetIds": [
+      "815d71cf-02de-4190-9bd1-3fdc67ef0f06"
+    ]
+  },
+  "facts": [
+    {
+      "id": "adult",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:815d71cf-02de-4190-9bd1-3fdc67ef0f06",
+          "publisher": "Aurobindo Pharma USA",
+          "version": "Revised 9/2025; DailyMed 2026-11-20",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=815d71cf-02de-4190-9bd1-3fdc67ef0f06",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "400 mg q24h",
+          "value": {
+            "amount": 400,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 24
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:11701",
+          "publisher": "Brown & Burk UK",
+          "version": "Text revised 12/05/2025",
+          "url": "https://www.medicines.org.uk/emc/product/11701/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 400 mg once daily",
+          "value": {
+            "amount": 400,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 24
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}

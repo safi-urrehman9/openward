@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openward/verification/dose-evidence",
+  "title": "OpenWard dose evidence (one file per drug)",
+  "type": "object",
+  "required": ["drug", "facts"],
+  "properties": {
+    "drug": { "type": "string" },
+    "ids": {
+      "type": "object",
+      "description": "Cross-reference ids filled from enrichment sources. Facts only, no prose.",
+      "properties": {
+        "rxcui": { "type": "string" },
+        "chembl": { "type": "string" },
+        "pubchemCid": { "type": "integer" },
+        "chebi": { "type": "string" },
+        "dailymedSetIds": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "population", "sources", "review"],
+        "properties": {
+          "id": { "type": "string", "description": "e.g. adult-iv-standard, renal-crcl-30-59, peds-neonate" },
+          "population": { "type": "string" },
+          "indication": { "type": "string" },
+          "tolerance": { "type": "number", "default": 0, "description": "Relative tolerance for numeric fields. Default exact." },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["role", "kind", "id", "publisher", "retrieved", "value"],
+              "properties": {
+                "role": { "enum": ["primary", "second", "context"] },
+                "kind": { "enum": ["label", "guideline", "paper", "formulary", "textbook"] },
+                "id": { "type": "string", "description": "dailymed:<setid> | pmid:<n> | doi:<x> | ntg-2025:<table> | who-eml-2025:<x>" },
+                "publisher": { "type": "string" },
+                "rldSetId": { "type": "string", "description": "For generic labels: the reference-listed-drug label it copies, so copies are not counted as independent." },
+                "version": { "type": "string" },
+                "section": { "type": "string", "description": "Label section or guideline table/page" },
+                "url": { "type": "string" },
+                "pmid": { "type": "string" },
+                "doi": { "type": "string" },
+                "retrieved": { "type": "string", "format": "date" },
+                "via": { "type": "string", "description": "Tool used, e.g. openFDA, sci-chem-drug-research, PubMed MCP. Provenance only; never a source by itself." },
+                "value": {
+                  "type": "object",
+                  "properties": {
+                    "amount": { "type": "number" }, "amountLow": { "type": "number" }, "amountHigh": { "type": "number" },
+                    "unit": { "type": "string", "description": "mg, g, units, mcg" },
+                    "per": { "enum": ["dose", "kg", "m2"] },
+                    "route": { "type": "string" },
+                    "intervalHours": { "type": "number" },
+                    "durationDays": { "type": "number" },
+                    "max": { "type": "number" }, "maxDaily": { "type": "number" }
+                  }
+                }
+              }
+            }
+          },
+          "check": { "type": "object", "description": "Written by cross-check-doses.mjs. Do not edit by hand." },
+          "review": {
+            "type": "object",
+            "required": ["status"],
+            "properties": {
+              "status": { "enum": ["unreviewed", "signed"] },
+              "reviewer": { "type": ["string", "null"] },
+              "date": { "type": ["string", "null"], "format": "date" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

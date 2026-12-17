@@ -1,0 +1,101 @@
+{
+ "id": "meropenem",
+ "name": "Meropenem",
+ "class": "Carbapenem (beta-lactam)",
+ "routes": [
+  "IV"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "Complicated skin infection: 500 mg every 8 hours (1 g if Pseudomonas) (US).",
+  "Complicated intra-abdominal infection: 1 g every 8 hours (US; NTG agrees). UK: 500 mg or 1 g.",
+  "Meningitis and cystic fibrosis: 2 g every 8 hours (UK and NTG). Febrile neutropenia: 1 g every 8 hours (UK)."
+ ],
+ "paediatric": [
+  "3 months and over: skin 10 mg/kg (UK allows 20), intra-abdominal 20 mg/kg, meningitis 40 mg/kg, each every 8 hours.",
+  "Per-dose caps (US): 500 mg skin, 1 g intra-abdominal, 2 g meningitis. Over 50 kg: adult dose."
+ ],
+ "maxDose": "2 g every 8 hours (6 g a day).",
+ "renal": [
+  "CrCl 26-50: usual dose every 12 hours.",
+  "CrCl 10-25: half dose every 12 hours.",
+  "CrCl under 10: half dose every 24 hours.",
+  "Removed by haemodialysis: give after the session (UK)."
+ ],
+ "hepatic": "No dose change.",
+ "contraindications": [
+  "Allergy to meropenem or other carbapenems, or anaphylaxis to any beta-lactam."
+ ],
+ "keyWarnings": [
+  "Hypersensitivity",
+  "Severe skin reactions",
+  "Seizures",
+  "Valproate levels fall: breakthrough seizures",
+  "C. difficile diarrhoea",
+  "Resistance",
+  "Overgrowth",
+  "Low platelets",
+  "Impaired ability to drive or use machines"
+ ],
+ "flags": [
+  "US contraindication wording beyond 'this product' was completed from usual wording in the extraction; our page summarises it in our own words.",
+  "Paediatric skin dose: US 10 mg/kg; UK 10 or 20 mg/kg."
+ ],
+ "evidence": "verification/evidence/doses/meropenem.json",
+ "citations": [
+  {
+   "id": "dailymed:b0075b72-c3cc-f844-e053-2a95a90a417f",
+   "kind": "drug-label",
+   "title": "Meropenem for injection (Civica)",
+   "publisher": "Civica",
+   "edition": "DailyMed 2026-11-02",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0075b72-c3cc-f844-e053-2a95a90a417f",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:6731",
+   "kind": "drug-label",
+   "title": "Meronem IV 500 mg powder for solution for injection or infusion",
+   "publisher": "Pfizer Limited",
+   "edition": "Text revised 03/2026",
+   "url": "https://www.medicines.org.uk/emc/product/6731/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p35",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p18",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p24",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

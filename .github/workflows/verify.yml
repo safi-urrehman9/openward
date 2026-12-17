@@ -1,0 +1,31 @@
+name: verify-content
+# Free on public repos. Runs the source checks against public APIs at build time only.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 2 * * 1'   # weekly: re-check citations for new retractions, labels for new versions
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Unit tests for the checkers
+        run: node --test verification/test/*.test.mjs
+      - run: npm ci
+      - name: Build OpenWard
+        run: npx tsc -p tsconfig.json
+      - name: Independent formula sweep (OpenWard vs reference written from the papers)
+        run: node verification/scripts/formula-sweep.mjs
+      - name: Dose second-source cross-check
+        run: node verification/scripts/cross-check-doses.mjs
+      - name: Citations resolve and are not retracted
+        run: node verification/scripts/check-citations.mjs
+      - name: Release gate
+        run: node verification/scripts/gate.mjs ${{ github.event_name == 'pull_request' && '--draft' || '' }}

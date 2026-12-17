@@ -1,0 +1,321 @@
+{
+  "drug": "ceftriaxone",
+  "ids": {
+    "dailymedSetIds": [
+      "2b662308-1d22-4f44-9d4f-088db5883212"
+    ]
+  },
+  "facts": [
+    {
+      "id": "adult-daily",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:2b662308-1d22-4f44-9d4f-088db5883212",
+          "publisher": "Xellia Pharmaceuticals",
+          "version": "DailyMed 2022-04-07",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b662308-1d22-4f44-9d4f-088db5883212",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "1-2 g once daily",
+          "value": {
+            "amountLow": 1,
+            "amountHigh": 2,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 24
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:7932",
+          "publisher": "Roche Products Limited",
+          "version": "Text revised 03/01/2025",
+          "url": "https://www.medicines.org.uk/emc/product/7932/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 1-2 g once daily",
+          "value": {
+            "amountLow": 1,
+            "amountHigh": 2,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 24
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p34",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "2g IV OD",
+          "value": {
+            "amount": 2,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 24
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "partial",
+        "diffs": [
+          "amount: given by NCDC/ICMR only",
+          "amountLow: given by Xellia Pharmaceuticals, Roche Products Limited only",
+          "amountHigh: given by Xellia Pharmaceuticals, Roche Products Limited only"
+        ],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "adult-max-daily",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:2b662308-1d22-4f44-9d4f-088db5883212",
+          "publisher": "Xellia Pharmaceuticals",
+          "version": "DailyMed 2022-04-07",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b662308-1d22-4f44-9d4f-088db5883212",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Not more than 4 g/day",
+          "value": {
+            "maxDaily": 4,
+            "unit": "g"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:7932",
+          "publisher": "Roche Products Limited",
+          "version": "Text revised 03/01/2025",
+          "url": "https://www.medicines.org.uk/emc/product/7932/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 2-4 g once daily",
+          "value": {
+            "maxDaily": 4,
+            "unit": "g"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p18",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "2g IV q12h",
+          "value": {
+            "maxDaily": 4,
+            "unit": "g"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "gonorrhoea-im",
+      "population": "adults, uncomplicated gonorrhoea",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:2b662308-1d22-4f44-9d4f-088db5883212",
+          "publisher": "Xellia Pharmaceuticals",
+          "version": "DailyMed 2022-04-07",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b662308-1d22-4f44-9d4f-088db5883212",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "250 mg IM single dose",
+          "value": {
+            "amount": 250,
+            "unit": "mg",
+            "per": "dose",
+            "route": "IM"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p42",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "500mg IM Stat",
+          "value": {
+            "amount": 500,
+            "unit": "mg",
+            "per": "dose",
+            "route": "IM"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "ntg-2025:p42: amount: 250 vs 500"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "peds-meningitis",
+      "population": "children, meningitis",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:2b662308-1d22-4f44-9d4f-088db5883212",
+          "publisher": "Xellia Pharmaceuticals",
+          "version": "DailyMed 2022-04-07",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b662308-1d22-4f44-9d4f-088db5883212",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "100 mg/kg/day, not over 4 g",
+          "value": {
+            "amount": 100,
+            "unit": "mg",
+            "per": "kg",
+            "maxDaily": 4
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:7932",
+          "publisher": "Roche Products Limited",
+          "version": "Text revised 03/01/2025",
+          "url": "https://www.medicines.org.uk/emc/product/7932/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 80-100 mg/kg once daily, max 4 g (top of range)",
+          "value": {
+            "amount": 100,
+            "unit": "mg",
+            "per": "kg",
+            "maxDaily": 4
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p24",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "CNS table 50 mg/kg 12 hrly",
+          "value": {
+            "amount": 100,
+            "unit": "mg",
+            "per": "kg"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "partial",
+        "diffs": [
+          "maxDaily: given by Xellia Pharmaceuticals, Roche Products Limited only"
+        ],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "peds-other",
+      "population": "children, other serious infections",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:2b662308-1d22-4f44-9d4f-088db5883212",
+          "publisher": "Xellia Pharmaceuticals",
+          "version": "DailyMed 2022-04-07",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b662308-1d22-4f44-9d4f-088db5883212",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "50-75 mg/kg/day",
+          "value": {
+            "amountLow": 50,
+            "amountHigh": 75,
+            "unit": "mg",
+            "per": "kg"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:7932",
+          "publisher": "Roche Products Limited",
+          "version": "Text revised 03/01/2025",
+          "url": "https://www.medicines.org.uk/emc/product/7932/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 50-80 mg/kg once daily",
+          "value": {
+            "amountLow": 50,
+            "amountHigh": 80,
+            "unit": "mg",
+            "per": "kg"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "emc:7932: amountHigh: 75 vs 80"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}

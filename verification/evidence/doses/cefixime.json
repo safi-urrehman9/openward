@@ -1,0 +1,172 @@
+{
+  "drug": "cefixime",
+  "ids": {
+    "dailymedSetIds": [
+      "655a59ba-08e9-51d4-e053-2991aa0aef34"
+    ]
+  },
+  "facts": [
+    {
+      "id": "adult-daily-max",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:655a59ba-08e9-51d4-e053-2991aa0aef34",
+          "publisher": "Lupin (Northwind repackager)",
+          "version": "Revised 12/2019",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=655a59ba-08e9-51d4-e053-2991aa0aef34",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "400 mg daily",
+          "value": {
+            "maxDaily": 400,
+            "unit": "mg"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:15047",
+          "publisher": "Mercury Pharmaceuticals (Advanz)",
+          "version": "Text revised 07/07/2026",
+          "url": "https://www.medicines.org.uk/emc/product/15047/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 200-400 mg daily",
+          "value": {
+            "maxDaily": 400,
+            "unit": "mg"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p33",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "400mg BD",
+          "value": {
+            "maxDaily": 800,
+            "unit": "mg"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "ntg-2025:p33: maxDaily: 400 vs 800"
+        ],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "peds-daily",
+      "population": "children",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:655a59ba-08e9-51d4-e053-2991aa0aef34",
+          "publisher": "Lupin (Northwind repackager)",
+          "version": "Revised 12/2019",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=655a59ba-08e9-51d4-e053-2991aa0aef34",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "8 mg/kg/day",
+          "value": {
+            "amount": 8,
+            "unit": "mg",
+            "per": "kg"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p28",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "20mg/kg/day (enteric fever)",
+          "value": {
+            "amount": 20,
+            "unit": "mg",
+            "per": "kg"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "ntg-2025:p28: amount: 8 vs 20"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-under-20",
+      "population": "CrCl 20 or less",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:655a59ba-08e9-51d4-e053-2991aa0aef34",
+          "publisher": "Lupin (Northwind repackager)",
+          "version": "Revised 12/2019",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=655a59ba-08e9-51d4-e053-2991aa0aef34",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Half tablet (200 mg) daily",
+          "value": {
+            "maxDaily": 200,
+            "unit": "mg"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:15047",
+          "publisher": "Mercury Pharmaceuticals (Advanz)",
+          "version": "Text revised 07/07/2026",
+          "url": "https://www.medicines.org.uk/emc/product/15047/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 not over 200 mg once daily",
+          "value": {
+            "maxDaily": 200,
+            "unit": "mg"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+ "id": "metronidazole",
+ "name": "Metronidazole",
+ "class": "Nitroimidazole",
+ "routes": [
+  "oral",
+  "IV"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "Trichomoniasis: 2 g once (or split into two 1 g doses the same day), or 250 mg three times a day for 7 days (US). UK: 2 g once, or 200 mg three times or 400 mg twice a day for 5-7 days.",
+  "Amoebic dysentery: 750 mg three times a day for 5-10 days; liver abscess 500-750 mg three times a day (US).",
+  "Anaerobic infection: US 7.5 mg/kg every 6 hours (about 500 mg). UK oral: 800 mg, then 400 mg every 8 hours. NTG: 500 mg IV every 8 hours or 400 mg three times a day."
+ ],
+ "paediatric": [
+  "Amoebiasis: 35-50 mg/kg/day in 3 doses for 10 days (US); UK same range for 5-10 days, max 2.4 g a day.",
+  "Anaerobic infection (UK): 8 weeks to 12 years 20-30 mg/kg/day (up to 40); under 8 weeks 15 mg/kg/day. NTG CNS table: 10 mg/kg every 8 hours."
+ ],
+ "maxDose": "4 g in 24 hours (US).",
+ "renal": [
+  "No routine change. Removed by haemodialysis: consider a top-up after the session (US). No change on CAPD."
+ ],
+ "hepatic": "Severe liver disease (Child-Pugh C): halve the dose (US). Severe, sometimes fatal liver injury in Cockayne syndrome.",
+ "contraindications": [
+  "Cockayne syndrome.",
+  "Allergy to metronidazole or other nitroimidazoles; first-trimester trichomoniasis; disulfiram in the past 2 weeks; alcohol during and for 3 days after (US, extraction paraphrased)."
+ ],
+ "keyWarnings": [
+  "Carcinogenic in rodents: avoid needless use",
+  "Hypersensitivity",
+  "Severe skin reactions",
+  "Brain and nerve effects (encephalopathy, neuropathy, seizures)",
+  "Liver failure in Cockayne syndrome",
+  "Candida overgrowth",
+  "Blood disorders"
+ ],
+ "flags": [
+  "Anaerobic adult dose interval differs: every 6 h (US) vs every 8 h (UK, NTG). Not directly comparable (weight-based vs fixed).",
+  "Some US contraindications came from a paraphrased extraction; re-read before use."
+ ],
+ "evidence": "verification/evidence/doses/metronidazole.json",
+ "citations": [
+  {
+   "id": "dailymed:291a45f6-ed27-4dcc-8364-358d08623797",
+   "kind": "drug-label",
+   "title": "Metronidazole tablets (Teva)",
+   "publisher": "Teva Pharmaceuticals USA",
+   "edition": "DailyMed 2024-07-01",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=291a45f6-ed27-4dcc-8364-358d08623797",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:12817",
+   "kind": "drug-label",
+   "title": "Metronidazole 400 mg tablets",
+   "publisher": "Milpharm (Aurobindo)",
+   "edition": "Text revised 17/04/2025",
+   "url": "https://www.medicines.org.uk/emc/product/12817/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p35",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

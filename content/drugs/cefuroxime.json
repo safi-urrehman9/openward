@@ -1,0 +1,99 @@
+{
+ "id": "cefuroxime",
+ "name": "Cefuroxime",
+ "class": "Second-generation cephalosporin",
+ "routes": [
+  "IV",
+  "IM",
+  "oral (axetil)"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "IV/IM: 750 mg-1.5 g every 8 hours. 750 mg for uncomplicated infections, 1.5 g for severe ones.",
+  "Life-threatening infections: 1.5 g every 6 hours (US). UK: 750 mg every 6 hours or 1.5 g every 8 hours.",
+  "Surgical prophylaxis: 1.5 g IV just before surgery.",
+  "Oral (axetil): 250-500 mg every 12 hours depending on infection; uncomplicated gonorrhoea 1 g once; early Lyme disease 500 mg every 12 hours for 20 days (US)."
+ ],
+ "paediatric": [
+  "Over 3 months: 50-100 mg/kg/day IV split every 6-8 hours (US). UK: 30-100 mg/kg/day, 60 mg/kg/day for most.",
+  "Bone and joint: 150 mg/kg/day (US). Meningitis: 200-240 mg/kg/day (US).",
+  "Newborns to 3 weeks: 30-100 mg/kg/day in 2-3 doses (UK)."
+ ],
+ "maxDose": "Meningitis: no more than 3 g every 8 hours (US). UK: no more than 750 mg per IM site; doses over 1.5 g go IV.",
+ "renal": [
+  "CrCl over 20: usual dose.",
+  "CrCl 10-20: 750 mg every 12 hours.",
+  "CrCl under 10: 750 mg every 24 hours.",
+  "Haemodialysis: an extra dose at the end of each session."
+ ],
+ "hepatic": "No hepatic dose guidance in the US label. UK: liver disease is not expected to change levels.",
+ "contraindications": [
+  "Known allergy to cephalosporins. UK adds: severe reaction to any other beta-lactam."
+ ],
+ "keyWarnings": [
+  "Hypersensitivity",
+  "C. difficile diarrhoea"
+ ],
+ "flags": [
+  "Severe adult dose differs: 1.5 g every 6 h (US) vs 750 mg every 6 h or 1.5 g every 8 h (UK). UK table partly scrambled on eMC.",
+  "Paediatric low end: 50 (US) vs 30 (UK) mg/kg/day.",
+  "NTG page 58 gives 1.5 g every 12 h for one row; other rows give every 8 h."
+ ],
+ "evidence": "verification/evidence/doses/cefuroxime.json",
+ "citations": [
+  {
+   "id": "dailymed:79f5cf6f-a5e2-49a2-9704-fa1bd21338c3",
+   "kind": "drug-label",
+   "title": "Cefuroxime for injection",
+   "publisher": "Hikma Pharmaceuticals USA",
+   "edition": "Revised 11/2021; DailyMed 2022-02-16",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=79f5cf6f-a5e2-49a2-9704-fa1bd21338c3",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:14843",
+   "kind": "drug-label",
+   "title": "Zinacef 1.5 g powder for solution for injection or infusion",
+   "publisher": "Sandoz Pharmaceuticals d.d.",
+   "edition": "Text revised 14/06/2024",
+   "url": "https://www.medicines.org.uk/emc/product/14843/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p53",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "dailymed:fd79c41e-b0e9-47dc-a3ce-caacdc66bc96",
+   "kind": "drug-label",
+   "title": "Cefuroxime axetil tablets",
+   "publisher": "NorthStar Rx",
+   "edition": "Revised 4/2021",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fd79c41e-b0e9-47dc-a3ce-caacdc66bc96",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p81",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

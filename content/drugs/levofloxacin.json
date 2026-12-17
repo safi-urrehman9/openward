@@ -1,0 +1,79 @@
+{
+ "id": "levofloxacin",
+ "name": "Levofloxacin",
+ "class": "Fluoroquinolone",
+ "routes": [
+  "oral",
+  "IV"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": "US boxed warning (own words): serious reactions including tendon inflammation and rupture, nerve damage and central nervous system effects, and worsening of myasthenia gravis.",
+ "adult": [
+  "250, 500 or 750 mg once a day depending on infection.",
+  "Pneumonia: 500 mg daily for 7-14 days or 750 mg daily for 5 days; hospital pneumonia 750 mg daily for 7-14 days (US). UK allows 500 mg twice daily.",
+  "Complicated urinary infection or pyelonephritis: 750 mg daily for 5 days (US); UK 500 mg daily for 7-14 days.",
+  "Sinusitis: 750 mg for 5 days or 500 mg for 10-14 days."
+ ],
+ "paediatric": [
+  "US: only for anthrax or plague: 50 kg or more, 500 mg every 24 hours; 30-49 kg, 250 mg every 12 hours; not tablets under 30 kg.",
+  "UK: contraindicated under 18."
+ ],
+ "maxDose": "Highest listed dose: 750 mg a day (US); 500 mg twice a day (UK).",
+ "renal": [
+  "On 500 mg daily: CrCl 20-49, 500 mg first then 250 mg every 24 hours (US and UK agree).",
+  "CrCl 10-19: 250 mg every 48 hours (US) vs 125 mg every 24 hours (UK).",
+  "On 750 mg daily (US): CrCl 20-49, 750 mg every 48 hours; CrCl 10-19, 750 mg first then 500 mg every 48 hours."
+ ],
+ "hepatic": "Not studied (US). UK: no change; mostly cleared by the kidney.",
+ "contraindications": [
+  "Allergy to levofloxacin or other quinolones. UK adds: epilepsy, past fluoroquinolone tendon problems, children and growing adolescents, pregnancy, breastfeeding."
+ ],
+ "keyWarnings": [
+  "Disabling, possibly permanent reactions: tendon inflammation and rupture, nerve damage, CNS effects",
+  "Worsening of myasthenia gravis",
+  "Hypersensitivity",
+  "Liver injury",
+  "Aortic aneurysm and dissection",
+  "C. difficile diarrhoea",
+  "QT prolongation",
+  "Joint and musculoskeletal problems in children",
+  "Photosensitivity",
+  "Blood sugar swings"
+ ],
+ "flags": [
+  "Complicated UTI: 750 mg x5 days (US) vs 500 mg x7-14 days (UK).",
+  "Renal CrCl 10-19: US vs UK differ; UK table scrambled on eMC.",
+  "US renal rows mapped to CrCl columns by the extraction from table order; HD/CAPD cells not returned.",
+  "US label is a repackager copy (NuCare) of a 2019 text.",
+  "No NTG systemic levofloxacin row; NTG lists only eye drops."
+ ],
+ "evidence": "verification/evidence/doses/levofloxacin.json",
+ "citations": [
+  {
+   "id": "dailymed:05d179f5-b200-8597-e063-6394a90a10cc",
+   "kind": "drug-label",
+   "title": "Levofloxacin tablets (NuCare repackager)",
+   "publisher": "NuCare (repackager)",
+   "edition": "Revised 1/2019; DailyMed 2025-03-04",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05d179f5-b200-8597-e063-6394a90a10cc",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:12153",
+   "kind": "drug-label",
+   "title": "Levofloxacin 500 mg film-coated tablets",
+   "publisher": "Ipca Laboratories UK",
+   "edition": "Text revised 05/2026",
+   "url": "https://www.medicines.org.uk/emc/product/12153/smpc",
+   "accessed": "2026-12-17"
+  }
+ ]
+}

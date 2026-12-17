@@ -1,0 +1,89 @@
+{
+ "id": "amoxicillin",
+ "name": "Amoxicillin",
+ "class": "Aminopenicillin (beta-lactam)",
+ "routes": [
+  "oral"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "250-500 mg every 8 hours, or 500-875 mg every 12 hours, depending on site and severity (US label).",
+  "UK and NTG regimens go up to 1 g every 8 hours."
+ ],
+ "paediatric": [
+  "Over 3 months and under 40 kg: 20-45 mg/kg/day in 2-3 doses (US label). UK SmPC: 40-90 mg/kg/day. NTG skin infections: 25-50 mg/kg/day.",
+  "3 months or younger: up to 30 mg/kg/day in 2 doses (US label).",
+  "40 kg or more: adult dose."
+ ],
+ "maxDose": "No single daily maximum in the US label. UK SmPC caps early Lyme disease at 4 g/day.",
+ "renal": [
+  "GFR 10-30: 250-500 mg every 12 hours. Do not use 875 mg tablets below GFR 30.",
+  "GFR under 10: 250-500 mg every 24 hours.",
+  "Haemodialysis: 250-500 mg every 24 hours, with an extra dose during and at the end of dialysis."
+ ],
+ "hepatic": "The US label gives no liver guidance. UK SmPC: use with caution and check liver tests regularly.",
+ "contraindications": [
+  "Past serious allergic reaction (such as anaphylaxis or Stevens-Johnson syndrome) to amoxicillin or other beta-lactams."
+ ],
+ "keyWarnings": [
+  "Anaphylaxis",
+  "Severe skin reactions",
+  "Drug-induced enterocolitis syndrome",
+  "C. difficile diarrhoea",
+  "Rash in infectious mononucleosis",
+  "Resistance"
+ ],
+ "flags": [
+  "US and UK labels are both from the Sandoz group, so the UK SmPC is not counted as independent of the US label. NTG is the independent source here.",
+  "Paediatric daily range differs across all three sources (20-45 vs 40-90 vs 25-50 mg/kg/day).",
+  "Adult top dose: US 500 mg every 8 h; UK and NTG 1 g every 8 h."
+ ],
+ "evidence": "verification/evidence/doses/amoxicillin.json",
+ "citations": [
+  {
+   "id": "dailymed:13bd4214-9b7f-425b-af5f-fc1ddc678230",
+   "kind": "drug-label",
+   "title": "Amoxicillin capsules, tablets, oral suspension (Sandoz Inc)",
+   "publisher": "Sandoz (group)",
+   "edition": "Revised 2/2024; DailyMed 2026-11-24",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13bd4214-9b7f-425b-af5f-fc1ddc678230",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:15728",
+   "kind": "drug-label",
+   "title": "Amoxicillin 500 mg hard capsules (Sandoz Ltd)",
+   "publisher": "Sandoz (group)",
+   "edition": "Text revised 13/03/2026",
+   "url": "https://www.medicines.org.uk/emc/product/15728/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p47",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p52",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "id": "daptomycin",
+ "name": "Daptomycin",
+ "class": "Cyclic lipopeptide",
+ "routes": [
+  "IV"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "Complicated skin infection: 4 mg/kg once a day for 7-14 days.",
+  "S. aureus bloodstream infection including right-sided endocarditis: 6 mg/kg once a day for 2-6 weeks.",
+  "NTG endocarditis rows use 10 mg/kg once a day."
+ ],
+ "paediatric": [
+  "Skin infection, once daily: 12-17 years 5 mg/kg; 7-11 years 7 mg/kg; 2-6 years 9 mg/kg; 1 to under 2 years 10 mg/kg.",
+  "S. aureus bacteraemia: 12-17 years 7 mg/kg; 7-11 years 9 mg/kg; 1-6 years 12 mg/kg.",
+  "Not under 1 year (muscle and nerve effects in animal studies)."
+ ],
+ "maxDose": "Label doses go to 6 mg/kg/day in adults; NTG uses 10 mg/kg/day for endocarditis.",
+ "renal": [
+  "CrCl 30 or more: no change.",
+  "CrCl under 30, haemodialysis or CAPD: same dose every 48 hours (after dialysis on dialysis days).",
+  "Children with kidney impairment: not established."
+ ],
+ "hepatic": "No change in mild to moderate disease; no data in severe.",
+ "contraindications": [
+  "Allergy to daptomycin."
+ ],
+ "keyWarnings": [
+  "Anaphylaxis",
+  "Muscle damage and rhabdomyolysis (check CK weekly)",
+  "Eosinophilic pneumonia",
+  "DRESS",
+  "Interstitial nephritis",
+  "Peripheral neuropathy",
+  "Under 12 months: muscle and nerve effects",
+  "C. difficile diarrhoea",
+  "Persistent S. aureus bacteraemia",
+  "Less effective with moderate kidney impairment",
+  "False INR rise"
+ ],
+ "flags": [
+  "NTG endocarditis dose (10 mg/kg) is higher than both labels (6 mg/kg)."
+ ],
+ "evidence": "verification/evidence/doses/daptomycin.json",
+ "citations": [
+  {
+   "id": "dailymed:1a7c9f52-7b58-49e9-93d7-5a26a7d1ef09",
+   "kind": "drug-label",
+   "title": "Daptomycin for injection (Hikma)",
+   "publisher": "Hikma Pharmaceuticals USA",
+   "edition": "DailyMed 2022-04-29",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1a7c9f52-7b58-49e9-93d7-5a26a7d1ef09",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:100525",
+   "kind": "drug-label",
+   "title": "Daptomycin 500 mg powder for solution for injection or infusion",
+   "publisher": "Amarox Limited",
+   "edition": "Text revised 20/10/2025",
+   "url": "https://www.medicines.org.uk/emc/product/100525/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p14",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

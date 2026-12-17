@@ -1,0 +1,79 @@
+{
+ "id": "ceftazidime",
+ "name": "Ceftazidime",
+ "class": "Third-generation cephalosporin (antipseudomonal)",
+ "routes": [
+  "IV",
+  "IM"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "Usual: 1 g every 8-12 hours (US). UK: 1-2 g every 8 hours.",
+  "Severe infections, meningitis, febrile neutropenia: 2 g IV every 8 hours (US, UK and NTG agree).",
+  "Uncomplicated urinary infection: 250 mg every 12 hours; complicated: 500 mg every 8-12 hours (US).",
+  "Bone and joint: 2 g every 12 hours (US)."
+ ],
+ "paediatric": [
+  "1 month to 12 years: 30-50 mg/kg every 8 hours, up to 6 g a day (US). UK: 100-150 mg/kg/day in 3 doses, up to 6 g a day.",
+  "Newborns up to 4 weeks: 30 mg/kg every 12 hours (US). UK: 25-60 mg/kg/day in 2 doses."
+ ],
+ "maxDose": "US: 6 g a day. UK: up to 9 g a day in cystic fibrosis; over 80 years usually no more than 3 g a day.",
+ "renal": [
+  "CrCl 31-50: 1 g every 12 hours.",
+  "CrCl 16-30: 1 g every 24 hours.",
+  "CrCl 6-15: 500 mg every 24 hours.",
+  "CrCl under 5: 500 mg every 48 hours."
+ ],
+ "hepatic": "No dose change in liver disease (US). UK: no change in mild to moderate disease; no data in severe.",
+ "contraindications": [
+  "Allergy to ceftazidime or other cephalosporins. UK adds: severe reaction to another beta-lactam."
+ ],
+ "keyWarnings": [
+  "Hypersensitivity",
+  "C. difficile diarrhoea"
+ ],
+ "flags": [
+  "Adult maximum: 6 g/day (US) vs 9 g/day in cystic fibrosis (UK).",
+  "US label text dates from 2017. A newer US label (Tazicef, Hospira) exists and should replace it.",
+  "Renal table identical in US and UK."
+ ],
+ "evidence": "verification/evidence/doses/ceftazidime.json",
+ "citations": [
+  {
+   "id": "dailymed:78982c98-7866-49f1-989f-a289c4242358",
+   "kind": "drug-label",
+   "title": "Fortaz (ceftazidime) for injection",
+   "publisher": "Teligent Pharma",
+   "edition": "DailyMed 2019-09-13 (text last updated 2017)",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=78982c98-7866-49f1-989f-a289c4242358",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:6346",
+   "kind": "drug-label",
+   "title": "Ceftazidime 1 g powder for solution for injection or infusion",
+   "publisher": "Wockhardt UK Ltd",
+   "edition": "Text revised 02/10/2024",
+   "url": "https://www.medicines.org.uk/emc/product/6346/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p21",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

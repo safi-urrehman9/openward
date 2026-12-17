@@ -1,0 +1,77 @@
+{
+ "id": "ciprofloxacin",
+ "name": "Ciprofloxacin",
+ "class": "Fluoroquinolone",
+ "routes": [
+  "oral",
+  "IV"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": "US boxed warning (own words): fluoroquinolones can cause disabling and possibly permanent tendon inflammation and rupture, nerve damage and central nervous system effects, and can worsen myasthenia gravis.",
+ "adult": [
+  "Respiratory, skin, bone and joint: 500-750 mg every 12 hours.",
+  "Urinary infection: 250-500 mg every 12 hours.",
+  "Intra-abdominal (with other drugs): 500 mg every 12 hours (US). Infectious diarrhoea: 500 mg every 12 hours for 5-7 days (US)."
+ ],
+ "paediatric": [
+  "Complicated urinary infection or pyelonephritis, 1-17 years: 10-20 mg/kg every 12 hours, no more than 750 mg a dose.",
+  "Anthrax after exposure: 15 mg/kg every 12 hours (max 500 mg a dose) for 60 days. Plague: 15 mg/kg every 8-12 hours (max 500 mg).",
+  "NTG neonates: 10 mg/kg IV every 12 hours, and suggests avoiding it in neonates."
+ ],
+ "maxDose": "Highest listed adult dose: 750 mg every 12 hours. Children: 750 mg a dose.",
+ "renal": [
+  "CrCl 30-50: 250-500 mg every 12 hours (UK band is 30-60).",
+  "CrCl under 30: every 18 hours (US) vs every 24 hours (UK).",
+  "Dialysis: 250-500 mg every 24 hours, after the session."
+ ],
+ "hepatic": "UK: no change. US: not extracted.",
+ "contraindications": [
+  "Allergy to ciprofloxacin or other quinolones.",
+  "Taking tizanidine."
+ ],
+ "keyWarnings": [
+  "Disabling, possibly permanent reactions: tendon inflammation and rupture, nerve damage, CNS effects",
+  "Worsening of myasthenia gravis",
+  "Hypersensitivity",
+  "Liver injury",
+  "Aortic aneurysm and dissection",
+  "C. difficile diarrhoea",
+  "QT prolongation",
+  "Joint and musculoskeletal problems in children",
+  "Photosensitivity",
+  "Theophylline toxicity"
+ ],
+ "flags": [
+  "Renal: below CrCl 30 the interval is 18 h (US) vs 24 h (UK); the CrCl bands also differ (US 30-50 vs UK 30-60).",
+  "US hepatic section not extracted."
+ ],
+ "evidence": "verification/evidence/doses/ciprofloxacin.json",
+ "citations": [
+  {
+   "id": "dailymed:3b3d22dc-df09-4910-8c9b-1204eeedbd68",
+   "kind": "drug-label",
+   "title": "Ciprofloxacin tablets (Hikma)",
+   "publisher": "Hikma Pharmaceuticals USA",
+   "edition": "Revised 10/2024; DailyMed 2026-10-06",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3b3d22dc-df09-4910-8c9b-1204eeedbd68",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:4346",
+   "kind": "drug-label",
+   "title": "Ciprofloxacin 500 mg film-coated tablets",
+   "publisher": "Sun Pharma UK",
+   "edition": "Text revised 07/10/2026",
+   "url": "https://www.medicines.org.uk/emc/product/4346/smpc",
+   "accessed": "2026-12-17"
+  }
+ ]
+}

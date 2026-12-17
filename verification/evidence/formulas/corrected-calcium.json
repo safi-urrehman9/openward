@@ -1,0 +1,13 @@
+{
+  "id": "corrected-calcium",
+  "formula": "adjusted Ca (mg/dL) = Ca (mg/dL) - albumin (g/dL) + 4.0",
+  "sources": [
+    { "kind": "paper", "id": "pmid:4758544", "pmid": "4758544", "doi": "10.1136/bmj.4.5893.643",
+      "title": "Interpretation of serum calcium in patients with abnormal serum proteins",
+      "publisher": "Br Med J 4(5893):643-6", "retrieved": "2026-12-17", "via": "PubMed MCP get_article_metadata" }
+  ],
+  "sourceCheckedOn": "2026-12-17",
+  "notes": "Payne's abstract gives factor 1.0 per g/dL. The widely used 0.8 factor is a different, later convention and needs its own source if OpenWard offers it.",
+  "tests": ["sweep:corrected-calcium", "openward:test/vectors.ts#corrected-calcium"],
+  "review": { "status": "unreviewed", "reviewer": null, "date": null }
+}

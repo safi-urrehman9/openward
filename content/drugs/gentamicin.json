@@ -1,0 +1,78 @@
+{
+ "id": "gentamicin",
+ "name": "Gentamicin",
+ "class": "Aminoglycoside",
+ "routes": [
+  "IV",
+  "IM"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": "US boxed warning (own words): needs close clinical watch because of toxicity. Can damage the kidneys and the inner ear and nerves (hearing loss, balance problems), and can block nerve-muscle transmission. Monitor kidney function, hearing and blood levels; avoid other kidney- or nerve-toxic drugs and strong diuretics. Can harm the unborn baby.",
+ "adult": [
+  "Serious infections: 3 mg/kg/day in 3 doses every 8 hours; up to 5 mg/kg/day in 3-4 doses for life-threatening infection, cut back as soon as possible (US).",
+  "NTG uses 5 mg/kg once daily for many infections, and 1 mg/kg every 8 hours with other drugs for endocarditis."
+ ],
+ "paediatric": [
+  "Children: 6-7.5 mg/kg/day in 3 doses (US). UK: 3-6 mg/kg/day, once daily preferred.",
+  "Infants and neonates: 7.5 mg/kg/day in 3 doses (US). UK: 4.5-7.5 mg/kg/day after the first month.",
+  "Neonates 1 week old or less: 5 mg/kg/day in 2 doses (US). UK: 4-7 mg/kg once daily. NTG neonates: 5 mg/kg every 24-48 hours by postmenstrual age."
+ ],
+ "maxDose": "US: up to 5 mg/kg/day, only for life-threatening infection.",
+ "renal": [
+  "Lengthen the interval: hours between doses = serum creatinine (mg/dL) x 8 (US and UK agree). Or keep the interval and divide the dose by the serum creatinine (US).",
+  "Use blood levels to guide dosing."
+ ],
+ "hepatic": "No hepatic dose guidance.",
+ "contraindications": [
+  "Allergy to gentamicin. UK also lists myasthenia gravis."
+ ],
+ "keyWarnings": [
+  "Kidney damage",
+  "Hearing and balance damage, higher risk with certain mitochondrial DNA variants",
+  "Nerve-muscle blockade",
+  "Harm to the unborn baby"
+ ],
+ "flags": [
+  "Paediatric daily dose differs: 6-7.5 (US) vs 3-6 (UK) mg/kg/day.",
+  "Once-daily dosing appears in NTG and the UK SmPC but not in the US label extraction.",
+  "Boxed warning re-read on DailyMed 17 Dec: opening sentence confirmed (close observation because of potential toxicity)."
+ ],
+ "evidence": "verification/evidence/doses/gentamicin.json",
+ "citations": [
+  {
+   "id": "dailymed:977180b3-a222-4282-d485-4a3217674305",
+   "kind": "drug-label",
+   "title": "Gentamicin sulfate injection (Hospira)",
+   "publisher": "Hospira (Pfizer)",
+   "edition": "Revised 10/2022; DailyMed 2026-05-20",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=977180b3-a222-4282-d485-4a3217674305",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:2394",
+   "kind": "drug-label",
+   "title": "Gentamicin 40 mg/ml solution for injection or infusion",
+   "publisher": "Wockhardt UK Ltd",
+   "edition": "Text revised 02/04/2024",
+   "url": "https://www.medicines.org.uk/emc/product/2394/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p41",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

@@ -1,0 +1,455 @@
+{
+  "drug": "meropenem",
+  "ids": {
+    "dailymedSetIds": [
+      "b0075b72-c3cc-f844-e053-2a95a90a417f"
+    ]
+  },
+  "facts": [
+    {
+      "id": "adult-ciai",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:b0075b72-c3cc-f844-e053-2a95a90a417f",
+          "publisher": "Civica",
+          "version": "DailyMed 2026-11-02",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0075b72-c3cc-f844-e053-2a95a90a417f",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Complicated intra-abdominal 1 g q8h",
+          "value": {
+            "amount": 1,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 8
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6731",
+          "publisher": "Pfizer Limited",
+          "version": "Text revised 03/2026",
+          "url": "https://www.medicines.org.uk/emc/product/6731/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 cIAI 500 mg or 1 g q8h",
+          "value": {
+            "amountLow": 0.5,
+            "amountHigh": 1,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 8
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p35",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "1g IV q8h",
+          "value": {
+            "amount": 1,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 8
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "partial",
+        "diffs": [
+          "amount: given by Civica, NCDC/ICMR only",
+          "amountLow: given by Pfizer Limited only",
+          "amountHigh: given by Pfizer Limited only"
+        ],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "adult-meningitis",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "emc:6731",
+          "publisher": "Pfizer Limited",
+          "version": "Text revised 03/2026",
+          "url": "https://www.medicines.org.uk/emc/product/6731/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 meningitis 2 g q8h",
+          "value": {
+            "amount": 2,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 8
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p18",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "2g IV q8h",
+          "value": {
+            "amount": 2,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 8
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "US label lists meningitis for children only.",
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "peds-meningitis",
+      "population": "children 3 months and over",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:b0075b72-c3cc-f844-e053-2a95a90a417f",
+          "publisher": "Civica",
+          "version": "DailyMed 2026-11-02",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0075b72-c3cc-f844-e053-2a95a90a417f",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Meningitis 40 mg/kg q8h, up to 2 g",
+          "value": {
+            "amount": 40,
+            "unit": "mg",
+            "per": "kg",
+            "intervalHours": 8,
+            "max": 2
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6731",
+          "publisher": "Pfizer Limited",
+          "version": "Text revised 03/2026",
+          "url": "https://www.medicines.org.uk/emc/product/6731/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 40 mg/kg q8h",
+          "value": {
+            "amount": 40,
+            "unit": "mg",
+            "per": "kg",
+            "intervalHours": 8
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p24",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "CNS dose table 40 mg/kg 8 hrly",
+          "value": {
+            "amount": 40,
+            "unit": "mg",
+            "per": "kg",
+            "intervalHours": 8
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "partial",
+        "diffs": [
+          "max: given by Civica only"
+        ],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "peds-cssti",
+      "population": "children 3 months and over",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:b0075b72-c3cc-f844-e053-2a95a90a417f",
+          "publisher": "Civica",
+          "version": "DailyMed 2026-11-02",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0075b72-c3cc-f844-e053-2a95a90a417f",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "cSSSI 10 mg/kg q8h, up to 500 mg",
+          "value": {
+            "amountLow": 10,
+            "amountHigh": 10,
+            "unit": "mg",
+            "per": "kg",
+            "intervalHours": 8
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6731",
+          "publisher": "Pfizer Limited",
+          "version": "Text revised 03/2026",
+          "url": "https://www.medicines.org.uk/emc/product/6731/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 cSSTI 10 or 20 mg/kg q8h",
+          "value": {
+            "amountLow": 10,
+            "amountHigh": 20,
+            "unit": "mg",
+            "per": "kg",
+            "intervalHours": 8
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "emc:6731: amountHigh: 10 vs 20"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "adult-max-daily",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:b0075b72-c3cc-f844-e053-2a95a90a417f",
+          "publisher": "Civica",
+          "version": "DailyMed 2026-11-02",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0075b72-c3cc-f844-e053-2a95a90a417f",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Largest trial dose 2 g q8h",
+          "value": {
+            "maxDaily": 6,
+            "unit": "g"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6731",
+          "publisher": "Pfizer Limited",
+          "version": "Text revised 03/2026",
+          "url": "https://www.medicines.org.uk/emc/product/6731/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 up to 2 g three times daily",
+          "value": {
+            "maxDaily": 6,
+            "unit": "g"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-crcl-26-50",
+      "population": "adults, CrCl 26-50",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:b0075b72-c3cc-f844-e053-2a95a90a417f",
+          "publisher": "Civica",
+          "version": "DailyMed 2026-11-02",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0075b72-c3cc-f844-e053-2a95a90a417f",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Renal",
+          "value": {
+            "amount": 1,
+            "unit": "x unit dose",
+            "intervalHours": 12
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6731",
+          "publisher": "Pfizer Limited",
+          "version": "Text revised 03/2026",
+          "url": "https://www.medicines.org.uk/emc/product/6731/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 renal",
+          "value": {
+            "amount": 1,
+            "unit": "x unit dose",
+            "intervalHours": 12
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-crcl-10-25",
+      "population": "adults, CrCl 10-25",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:b0075b72-c3cc-f844-e053-2a95a90a417f",
+          "publisher": "Civica",
+          "version": "DailyMed 2026-11-02",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0075b72-c3cc-f844-e053-2a95a90a417f",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Renal",
+          "value": {
+            "amount": 0.5,
+            "unit": "x unit dose",
+            "intervalHours": 12
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6731",
+          "publisher": "Pfizer Limited",
+          "version": "Text revised 03/2026",
+          "url": "https://www.medicines.org.uk/emc/product/6731/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 renal",
+          "value": {
+            "amount": 0.5,
+            "unit": "x unit dose",
+            "intervalHours": 12
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-crcl-under-10",
+      "population": "adults, CrCl under 10",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:b0075b72-c3cc-f844-e053-2a95a90a417f",
+          "publisher": "Civica",
+          "version": "DailyMed 2026-11-02",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b0075b72-c3cc-f844-e053-2a95a90a417f",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Renal",
+          "value": {
+            "amount": 0.5,
+            "unit": "x unit dose",
+            "intervalHours": 24
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6731",
+          "publisher": "Pfizer Limited",
+          "version": "Text revised 03/2026",
+          "url": "https://www.medicines.org.uk/emc/product/6731/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 renal",
+          "value": {
+            "amount": 0.5,
+            "unit": "x unit dose",
+            "intervalHours": 24
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}

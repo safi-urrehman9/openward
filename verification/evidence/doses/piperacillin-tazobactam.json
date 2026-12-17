@@ -1,0 +1,302 @@
+{
+  "drug": "piperacillin-tazobactam",
+  "ids": {
+    "dailymedSetIds": [
+      "bbd1e6ae-e19a-4572-a0ec-e78c8aa31d2a"
+    ]
+  },
+  "facts": [
+    {
+      "id": "adult-usual",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:bbd1e6ae-e19a-4572-a0ec-e78c8aa31d2a",
+          "publisher": "Armas Pharmaceuticals",
+          "version": "DailyMed 2024-09-27",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bbd1e6ae-e19a-4572-a0ec-e78c8aa31d2a",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Usual adult dose",
+          "value": {
+            "amount": 3.375,
+            "unit": "g",
+            "per": "dose",
+            "route": "IV",
+            "intervalHours": 6
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6526",
+          "publisher": "Wockhardt UK Limited",
+          "version": "Text revised 04/07/2025",
+          "url": "https://www.medicines.org.uk/emc/product/6526/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 usual dose 4 g/0.5 g q8h",
+          "value": {
+            "amount": 4.5,
+            "unit": "g",
+            "per": "dose",
+            "route": "IV",
+            "intervalHours": 8
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p36",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "4.5g IV q6h",
+          "value": {
+            "amount": 4.5,
+            "unit": "g",
+            "per": "dose",
+            "route": "IV",
+            "intervalHours": 6
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "Three different usual regimens: 3.375 g q6h (US), 4.5 g q8h (UK), 4.5 g q6h (NTG).",
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "emc:6526: amount: 3.375 vs 4.5",
+          "emc:6526: intervalHours: 6 vs 8",
+          "ntg-2025:p36: amount: 3.375 vs 4.5"
+        ],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "adult-hap",
+      "population": "adults, nosocomial pneumonia",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:bbd1e6ae-e19a-4572-a0ec-e78c8aa31d2a",
+          "publisher": "Armas Pharmaceuticals",
+          "version": "DailyMed 2024-09-27",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bbd1e6ae-e19a-4572-a0ec-e78c8aa31d2a",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Nosocomial pneumonia",
+          "value": {
+            "amount": 4.5,
+            "unit": "g",
+            "per": "dose",
+            "route": "IV",
+            "intervalHours": 6
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6526",
+          "publisher": "Wockhardt UK Limited",
+          "version": "Text revised 04/07/2025",
+          "url": "https://www.medicines.org.uk/emc/product/6526/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 severe pneumonia q6h (table scrambled)",
+          "value": {
+            "amount": 4.5,
+            "unit": "g",
+            "per": "dose",
+            "route": "IV",
+            "intervalHours": 6
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p34",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "4.5g IV q6h",
+          "value": {
+            "amount": 4.5,
+            "unit": "g",
+            "per": "dose",
+            "route": "IV",
+            "intervalHours": 6
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-crcl-20-40",
+      "population": "adults, CrCl 20-40 mL/min",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:bbd1e6ae-e19a-4572-a0ec-e78c8aa31d2a",
+          "publisher": "Armas Pharmaceuticals",
+          "version": "DailyMed 2024-09-27",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bbd1e6ae-e19a-4572-a0ec-e78c8aa31d2a",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Renal table, usual",
+          "value": {
+            "amount": 2.25,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 6
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6526",
+          "publisher": "Wockhardt UK Limited",
+          "version": "Text revised 04/07/2025",
+          "url": "https://www.medicines.org.uk/emc/product/6526/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 renal: max 4 g/0.5 g q8h",
+          "value": {
+            "amount": 4.5,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 8
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "emc:6526: amount: 2.25 vs 4.5",
+          "emc:6526: intervalHours: 6 vs 8"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-crcl-under-20",
+      "population": "adults, CrCl under 20 mL/min",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:bbd1e6ae-e19a-4572-a0ec-e78c8aa31d2a",
+          "publisher": "Armas Pharmaceuticals",
+          "version": "DailyMed 2024-09-27",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bbd1e6ae-e19a-4572-a0ec-e78c8aa31d2a",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Renal table, usual",
+          "value": {
+            "amount": 2.25,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 8
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:6526",
+          "publisher": "Wockhardt UK Limited",
+          "version": "Text revised 04/07/2025",
+          "url": "https://www.medicines.org.uk/emc/product/6526/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 renal: max 4 g/0.5 g q12h",
+          "value": {
+            "amount": 4.5,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 12
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "emc:6526: amount: 2.25 vs 4.5",
+          "emc:6526: intervalHours: 8 vs 12"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "peds-2-12y",
+      "population": "children 2-12 years",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "emc:6526",
+          "publisher": "Wockhardt UK Limited",
+          "version": "Text revised 04/07/2025",
+          "url": "https://www.medicines.org.uk/emc/product/6526/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 cIAI 100 mg/kg piperacillin q8h",
+          "value": {
+            "amount": 100,
+            "unit": "mg",
+            "per": "kg",
+            "route": "IV",
+            "intervalHours": 8,
+            "max": 4.5
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "US paediatric section not yet extracted. Single source.",
+      "check": {
+        "status": "single-source",
+        "diffs": [],
+        "independentSources": 1,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}

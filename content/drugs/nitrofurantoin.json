@@ -1,0 +1,76 @@
+{
+ "id": "nitrofurantoin",
+ "name": "Nitrofurantoin (modified release)",
+ "class": "Nitrofuran",
+ "routes": [
+  "oral"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "100 mg every 12 hours with food for 7 days (US, UK). NTG uses 5 days."
+ ],
+ "paediatric": [
+  "Over 12 years: adult dose. Not established under 12 (US). Contraindicated under 1 month (US) / 3 months (UK)."
+ ],
+ "maxDose": "100 mg every 12 hours.",
+ "renal": [
+  "Contraindicated with CrCl under 60 (US) or eGFR under 45 (UK; short courses at 30-44 with caution)."
+ ],
+ "hepatic": "No dose change; stop if hepatitis develops. Contraindicated after past nitrofurantoin jaundice (US).",
+ "contraindications": [
+  "Reduced kidney function (thresholds above).",
+  "Pregnancy at term (38-42 weeks) and labour.",
+  "Babies under 1 month (US) / 3 months (UK).",
+  "Past nitrofurantoin jaundice or liver injury (US). UK adds G6PD deficiency and acute porphyria."
+ ],
+ "keyWarnings": [
+  "Lung reactions, acute and chronic",
+  "Liver injury",
+  "Peripheral neuropathy",
+  "Haemolytic anaemia",
+  "C. difficile diarrhoea"
+ ],
+ "flags": [
+  "Course length: 7 days (US, UK) vs 5 days (NTG).",
+  "Kidney cut-off: CrCl 60 (US) vs eGFR 45 (UK)."
+ ],
+ "evidence": "verification/evidence/doses/nitrofurantoin.json",
+ "citations": [
+  {
+   "id": "dailymed:8f270a9f-12a1-44d4-bc7e-873613555801",
+   "kind": "drug-label",
+   "title": "Macrobid (nitrofurantoin monohydrate/macrocrystals) capsules",
+   "publisher": "Almatica Pharma",
+   "edition": "Revised 2/2025; DailyMed 2025-10-14",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8f270a9f-12a1-44d4-bc7e-873613555801",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:102026",
+   "kind": "drug-label",
+   "title": "Nitrofurantoin 100 mg prolonged-release capsules",
+   "publisher": "Glenmark Pharmaceuticals Europe",
+   "edition": "Text revised 02/09/2026",
+   "url": "https://www.medicines.org.uk/emc/product/102026/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p39",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

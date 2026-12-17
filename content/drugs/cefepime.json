@@ -1,0 +1,78 @@
+{
+ "id": "cefepime",
+ "name": "Cefepime",
+ "class": "Fourth-generation cephalosporin",
+ "routes": [
+  "IV",
+  "IM"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "Pneumonia: 1-2 g every 8-12 hours. Febrile neutropenia: 2 g every 8 hours.",
+  "Mild to moderate urinary infection: 0.5-1 g every 12 hours; severe: 2 g every 12 hours.",
+  "Complicated intra-abdominal (with metronidazole): 2 g every 8-12 hours."
+ ],
+ "paediatric": [
+  "Over 2 months, up to 40 kg: 50 mg/kg every 12 hours (urinary, skin, pneumonia) or every 8 hours (Pseudomonas pneumonia, febrile neutropenia). Never more than the adult dose.",
+  "1-2 months (UK): 30 mg/kg every 8-12 hours with monitoring. NTG neonates: 30-50 mg/kg every 12 hours by gestational age."
+ ],
+ "maxDose": "2 g every 8 hours.",
+ "renal": [
+  "Dose by the usual regimen and CrCl (US Table). For the 2 g every 8 h regimen: CrCl 30-60, 2 g every 12 h; 11-29, 2 g every 24 h; under 11, 1 g every 24 h.",
+  "Haemodialysis: 1 g on day 1, then 500 mg daily (1 g daily in febrile neutropenia), after dialysis."
+ ],
+ "hepatic": "No change.",
+ "contraindications": [
+  "Immediate allergy to cefepime, cephalosporins, penicillins or other beta-lactams."
+ ],
+ "keyWarnings": [
+  "Hypersensitivity",
+  "Neurotoxicity (encephalopathy, seizures), mostly when the dose is not cut in kidney impairment",
+  "C. difficile diarrhoea",
+  "Resistance",
+  "Lab test interference"
+ ],
+ "flags": [
+  "Renal band edges differ: US normal above CrCl 60, UK above 50. UK table scrambled on eMC; columns matched by order.",
+  "NTG p49 prints 'Cefepime or Ceftazidime 2g IV OD': once daily looks unusual; check the print."
+ ],
+ "evidence": "verification/evidence/doses/cefepime.json",
+ "citations": [
+  {
+   "id": "dailymed:dd641c7f-b857-48ff-bd9d-747e0c3cc89f",
+   "kind": "drug-label",
+   "title": "Cefepime for injection (Apotex)",
+   "publisher": "Apotex Corp.",
+   "edition": "Revised 11/2021; DailyMed 2023-05-10",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dd641c7f-b857-48ff-bd9d-747e0c3cc89f",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:9671",
+   "kind": "drug-label",
+   "title": "Renapime (cefepime) 1 g powder for solution for injection/infusion",
+   "publisher": "Renascience Pharma",
+   "edition": "Text revised 02/09/2025",
+   "url": "https://www.medicines.org.uk/emc/product/9671/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p21",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

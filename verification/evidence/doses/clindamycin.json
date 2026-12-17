@@ -1,0 +1,195 @@
+{
+  "drug": "clindamycin",
+  "ids": {
+    "dailymedSetIds": [
+      "05a75685-0af5-407c-ac57-e380c882b49d"
+    ]
+  },
+  "facts": [
+    {
+      "id": "adult-severe-daily",
+      "population": "adults, more severe infection",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:05a75685-0af5-407c-ac57-e380c882b49d",
+          "publisher": "Pfizer (group)",
+          "version": "Revised 3/2026; DailyMed 2026-07-29",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05a75685-0af5-407c-ac57-e380c882b49d",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "1.2-2.7 g/day in 2-4 doses",
+          "value": {
+            "amountLow": 1.2,
+            "amountHigh": 2.7,
+            "unit": "g"
+          }
+        },
+        {
+          "role": "context",
+          "kind": "label",
+          "id": "emc:1078",
+          "publisher": "Pfizer (group)",
+          "version": "Text revised 03/2026",
+          "url": "https://www.medicines.org.uk/emc/product/1078/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 1.2-2.7 g/day (same company)",
+          "value": {
+            "amountLow": 1.2,
+            "amountHigh": 2.7,
+            "unit": "g"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p53",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "600-900 mg IV TDS (1.8-2.7 g/day)",
+          "value": {
+            "amountHigh": 2.7,
+            "unit": "g"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "partial",
+        "diffs": [
+          "amountLow: given by Pfizer (group) only"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "adult-max-daily",
+      "population": "adults, life-threatening",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:05a75685-0af5-407c-ac57-e380c882b49d",
+          "publisher": "Pfizer (group)",
+          "version": "Revised 3/2026; DailyMed 2026-07-29",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05a75685-0af5-407c-ac57-e380c882b49d",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Up to 4.8 g/day IV given",
+          "value": {
+            "maxDaily": 4.8,
+            "unit": "g"
+          }
+        },
+        {
+          "role": "context",
+          "kind": "label",
+          "id": "emc:1078",
+          "publisher": "Pfizer (group)",
+          "version": "Text revised 03/2026",
+          "url": "https://www.medicines.org.uk/emc/product/1078/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 up to 4.8 g/day",
+          "value": {
+            "maxDaily": 4.8,
+            "unit": "g"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "single-source",
+        "diffs": [],
+        "independentSources": 1,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "peds-daily",
+      "population": "children over 1 month",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:05a75685-0af5-407c-ac57-e380c882b49d",
+          "publisher": "Pfizer (group)",
+          "version": "Revised 3/2026; DailyMed 2026-07-29",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05a75685-0af5-407c-ac57-e380c882b49d",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "20-40 mg/kg/day",
+          "value": {
+            "amountLow": 20,
+            "amountHigh": 40,
+            "unit": "mg",
+            "per": "kg"
+          }
+        },
+        {
+          "role": "context",
+          "kind": "label",
+          "id": "emc:1078",
+          "publisher": "Pfizer (group)",
+          "version": "Text revised 03/2026",
+          "url": "https://www.medicines.org.uk/emc/product/1078/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 15-40 mg/kg/day",
+          "value": {
+            "amountLow": 15,
+            "amountHigh": 40,
+            "unit": "mg",
+            "per": "kg"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p53",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "20mg/kg/day",
+          "value": {
+            "amount": 20,
+            "unit": "mg",
+            "per": "kg"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "No shared numeric field: not comparable.",
+      "check": {
+        "status": "partial",
+        "diffs": [
+          "amount: given by NCDC/ICMR only",
+          "amountLow: given by Pfizer (group) only",
+          "amountHigh: given by Pfizer (group) only"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}

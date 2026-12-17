@@ -1,0 +1,92 @@
+{
+ "id": "azithromycin",
+ "name": "Azithromycin",
+ "class": "Macrolide",
+ "routes": [
+  "oral"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "Pneumonia, throat (second line), skin: 500 mg on day 1, then 250 mg daily on days 2-5. Or 500 mg daily for 3 days (UK, NTG). Same 1.5 g total.",
+  "Sinusitis: 500 mg daily for 3 days (US).",
+  "Chlamydia and non-gonococcal urethritis: 1 g once. Gonorrhoea: 2 g once (US); UK allows 1 or 2 g."
+ ],
+ "paediatric": [
+  "Ear infection: 30 mg/kg once, or 10 mg/kg daily for 3 days.",
+  "Pneumonia: 10 mg/kg on day 1, then 5 mg/kg on days 2-5.",
+  "Throat infection: 12 mg/kg daily for 5 days (US).",
+  "NTG enteric fever rows use 20 mg/kg/day for 7 days (up to 1 g a day)."
+ ],
+ "maxDose": "No daily maximum in the US label; children over about 42 kg got the adult 500 mg a day in trials.",
+ "renal": [
+  "No US renal guidance in the extraction. UK: no change if GFR is 10 or more; caution below 10."
+ ],
+ "hepatic": "US: not studied. UK: no change in Child-Pugh A or B; caution in C.",
+ "contraindications": [
+  "Allergy to azithromycin, erythromycin, any macrolide or ketolide.",
+  "Past jaundice or liver problems with azithromycin (US)."
+ ],
+ "keyWarnings": [
+  "Hypersensitivity",
+  "Liver injury",
+  "Pyloric stenosis in infants",
+  "QT prolongation",
+  "Cardiovascular death",
+  "C. difficile diarrhoea",
+  "Worsening of myasthenia gravis",
+  "Resistance in STIs",
+  "Resistance"
+ ],
+ "flags": [
+  "Gonorrhoea single dose: 2 g (US) vs 1 or 2 g (UK).",
+  "Paediatric doses are US-only (UK tablet SmPC has none)."
+ ],
+ "evidence": "verification/evidence/doses/azithromycin.json",
+ "citations": [
+  {
+   "id": "dailymed:db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+   "kind": "drug-label",
+   "title": "Zithromax (azithromycin) tablets and oral suspension",
+   "publisher": "Pfizer",
+   "edition": "Revised 7/2026",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:2276",
+   "kind": "drug-label",
+   "title": "Azithromycin 500 mg film-coated tablets",
+   "publisher": "Milpharm (Aurobindo)",
+   "edition": "Text revised 13/05/2026",
+   "url": "https://www.medicines.org.uk/emc/product/2276/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p33",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p42",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "id": "clindamycin",
+ "name": "Clindamycin",
+ "class": "Lincosamide",
+ "routes": [
+  "IV",
+  "IM",
+  "oral"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": "US boxed warning (own words): C. difficile diarrhoea, from mild to fatal colitis, has been reported; keep clindamycin for serious infections where less toxic drugs are not suitable.",
+ "adult": [
+  "IV/IM: 600 mg-1.2 g a day for serious infections, 1.2-2.7 g a day for more severe ones, in 2-4 doses. NTG often uses 600-900 mg IV every 8 hours.",
+  "Oral: 150-300 mg every 6 hours; 300-450 mg every 6 hours for more severe infections (US capsule label).",
+  "No more than 600 mg in one IM injection or 1.2 g in one 1-hour infusion (UK)."
+ ],
+ "paediatric": [
+  "Over 1 month: 20-40 mg/kg/day in 3-4 doses (US); UK 15-40.",
+  "Under 1 month: 15-20 mg/kg/day in 3-4 doses (US). UK: injection with benzyl alcohol is contraindicated in neonates."
+ ],
+ "maxDose": "Up to 4.8 g a day IV has been given in life-threatening infection.",
+ "renal": [
+  "No dose change in kidney disease (US)."
+ ],
+ "hepatic": "Half-life longer in moderate to severe liver disease; no set dose change. Check liver tests on long courses.",
+ "contraindications": [
+  "Allergy to clindamycin or lincomycin.",
+  "UK: premature babies and neonates (benzyl alcohol)."
+ ],
+ "keyWarnings": [
+  "C. difficile diarrhoea, can be severe or fatal",
+  "Anaphylaxis and severe skin reactions",
+  "Benzyl alcohol 'gasping syndrome' in neonates",
+  "Kidney injury",
+  "Does not reach CSF well: not for meningitis"
+ ],
+ "flags": [
+  "US and UK labels are both Pfizer: UK is context only; NTG is the independent source.",
+  "Paediatric low end: 20 (US) vs 15 (UK) mg/kg/day.",
+  "US boxed warning text was cut off in the extraction; our summary needs a re-read."
+ ],
+ "evidence": "verification/evidence/doses/clindamycin.json",
+ "citations": [
+  {
+   "id": "dailymed:05a75685-0af5-407c-ac57-e380c882b49d",
+   "kind": "drug-label",
+   "title": "Cleocin Phosphate (clindamycin injection)",
+   "publisher": "Pfizer (group)",
+   "edition": "Revised 3/2026; DailyMed 2026-07-29",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05a75685-0af5-407c-ac57-e380c882b49d",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:1078",
+   "kind": "drug-label",
+   "title": "Dalacin C Phosphate sterile solution 150 mg/ml",
+   "publisher": "Pfizer (group)",
+   "edition": "Text revised 03/2026",
+   "url": "https://www.medicines.org.uk/emc/product/1078/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p53",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

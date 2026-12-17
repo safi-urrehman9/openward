@@ -1,0 +1,71 @@
+{
+ "id": "moxifloxacin",
+ "name": "Moxifloxacin",
+ "class": "Fluoroquinolone",
+ "routes": [
+  "oral",
+  "IV"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": "US boxed warning (own words): fluoroquinolones can cause disabling and possibly permanent tendon inflammation and rupture, nerve damage and central nervous system effects, and can worsen myasthenia gravis.",
+ "adult": [
+  "400 mg once a day. Pneumonia 7-14 days, complicated skin 7-21 days, complicated intra-abdominal 5-14 days, sinusitis 10 days (US); UK sinusitis 7 days, PID 14 days."
+ ],
+ "paediatric": [
+  "Not established under 18 (US); contraindicated under 18 (UK)."
+ ],
+ "maxDose": "400 mg a day.",
+ "renal": [
+  "No change, including dialysis (US and UK)."
+ ],
+ "hepatic": "US: no change at any severity. UK: contraindicated in Child-Pugh C or transaminases over 5 times normal.",
+ "contraindications": [
+  "Allergy to moxifloxacin or other quinolones.",
+  "UK adds: pregnancy and breastfeeding; under 18; past quinolone tendon problems; QT prolongation, low potassium, slow heart rate, heart failure with low ejection fraction, past arrhythmia, other QT-prolonging drugs; severe liver disease."
+ ],
+ "keyWarnings": [
+  "Disabling, possibly permanent reactions: tendon inflammation and rupture, nerve damage, CNS effects",
+  "Worsening of myasthenia gravis",
+  "Hypersensitivity",
+  "Liver injury",
+  "Aortic aneurysm and dissection",
+  "C. difficile diarrhoea",
+  "QT prolongation",
+  "Joint and musculoskeletal problems in children",
+  "Photosensitivity",
+  "Blood sugar swings"
+ ],
+ "flags": [
+  "Severe liver disease: US says no change; UK contraindicates. Not a numeric fact, so the gate does not catch it.",
+  "No NTG systemic moxifloxacin row (eye drops only)."
+ ],
+ "evidence": "verification/evidence/doses/moxifloxacin.json",
+ "citations": [
+  {
+   "id": "dailymed:815d71cf-02de-4190-9bd1-3fdc67ef0f06",
+   "kind": "drug-label",
+   "title": "Moxifloxacin tablets (Aurobindo, Major packager)",
+   "publisher": "Aurobindo Pharma USA",
+   "edition": "Revised 9/2025; DailyMed 2026-11-20",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=815d71cf-02de-4190-9bd1-3fdc67ef0f06",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:11701",
+   "kind": "drug-label",
+   "title": "Moxifloxacin 400 mg film-coated tablets",
+   "publisher": "Brown & Burk UK",
+   "edition": "Text revised 12/05/2025",
+   "url": "https://www.medicines.org.uk/emc/product/11701/smpc",
+   "accessed": "2026-12-17"
+  }
+ ]
+}

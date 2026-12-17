@@ -1,0 +1,76 @@
+{
+ "id": "ampicillin",
+ "name": "Ampicillin (injection)",
+ "class": "Aminopenicillin (beta-lactam)",
+ "routes": [
+  "IV",
+  "IM"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "Respiratory and soft tissue (40 kg or more): 250-500 mg every 6 hours IV/IM (US).",
+  "GI and urinary infections: 500 mg every 6 hours (US).",
+  "Meningitis and septicaemia: 150-200 mg/kg/day IV split every 3-4 hours (US). NTG uses 2 g IV every 6 hours (and 2 g every 4 hours for endocarditis and Listeria)."
+ ],
+ "paediatric": [
+  "Under 40 kg: 25-50 mg/kg/day split every 6-8 hours (US).",
+  "Meningitis: 150-200 mg/kg/day (US), 150 mg/kg/day (UK).",
+  "Neonates: dose by gestational and postnatal age (US Table 3, not yet transcribed; NTG page 113 has its own neonatal table)."
+ ],
+ "maxDose": "No maximum stated in either label.",
+ "renal": [
+  "No dose table in the US or UK label. The UK label says to reduce the dose or lengthen the interval. Removed by haemodialysis, not peritoneal dialysis (US)."
+ ],
+ "hepatic": "No hepatic dose guidance in either label.",
+ "contraindications": [
+  "Past allergic reaction to any penicillin."
+ ],
+ "keyWarnings": [
+  "Anaphylaxis",
+  "C. difficile diarrhoea"
+ ],
+ "flags": [
+  "UK SmPC dose table is scrambled on eMC; read the print version before relying on it.",
+  "Neonatal US Table 3 not transcribed.",
+  "No renal table in any source read. Needs a third source."
+ ],
+ "evidence": "verification/evidence/doses/ampicillin.json",
+ "citations": [
+  {
+   "id": "dailymed:302e6df7-37c5-4625-8a61-3e2f302addf2",
+   "kind": "drug-label",
+   "title": "Ampicillin for injection",
+   "publisher": "Heritage Pharmaceuticals (Avet)",
+   "edition": "Revised 9/2024; DailyMed 2025-11-07",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=302e6df7-37c5-4625-8a61-3e2f302addf2",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:12892",
+   "kind": "drug-label",
+   "title": "Ampicillin 500 mg powder for solution for injection",
+   "publisher": "Chemidex Pharma Limited",
+   "edition": "Text revised August 2024",
+   "url": "https://www.medicines.org.uk/emc/product/12892/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p41",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

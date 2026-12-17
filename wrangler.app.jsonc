@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers config for the OpenWard website: static files only, no server code.
+  // Served free at https://openward.clinicalcalc.workers.dev (chosen by the owner on 2026-12-15).
+  // app/build/_headers sets the security headers and keeps sw.js uncached.
+  "name": "openward",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./app/build" },
+  "observability": { "enabled": false },
+  "workers_dev": true
+}

@@ -1,0 +1,68 @@
+{
+ "id": "imipenem-cilastatin",
+ "name": "Imipenem-cilastatin",
+ "class": "Carbapenem + renal dehydropeptidase inhibitor",
+ "routes": [
+  "IV"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "Susceptible organisms: 500 mg every 6 hours or 1 g every 8 hours (US). NTG uses 500 mg every 6 hours, sometimes after a 1 g first dose.",
+  "Intermediate susceptibility: 1 g every 6 hours (US)."
+ ],
+ "paediatric": [
+  "3 months and over: 15-25 mg/kg every 6 hours (US).",
+  "4 weeks to 3 months: 25 mg/kg every 6 hours (US).",
+  "Children: no more than 4 g a day."
+ ],
+ "maxDose": "4 g a day.",
+ "renal": [
+  "Dose falls in steps as CrCl falls below 90. Example for the 500 mg every 6 h regimen: CrCl 60-89 gives 400 mg, 30-59 gives 300 mg, 15-29 gives 200 mg, each every 6 hours (US Table 3).",
+  "Below CrCl 15: not recommended unless dialysis starts within 48 hours (extraction note, re-read)."
+ ],
+ "hepatic": "No hepatic dose guidance in the US label.",
+ "contraindications": [
+  "Allergy to any component."
+ ],
+ "keyWarnings": [
+  "Hypersensitivity",
+  "Seizures",
+  "Valproate levels fall: breakthrough seizures",
+  "C. difficile diarrhoea",
+  "Resistance"
+ ],
+ "flags": [
+  "No independent second source for renal or paediatric doses: the UK eMC page found was Recarbrio (with relebactam), a different product, and the Primaxin SmPC page did not load.",
+  "CrCl under 15 rule not confirmed word for word."
+ ],
+ "evidence": "verification/evidence/doses/imipenem-cilastatin.json",
+ "citations": [
+  {
+   "id": "dailymed:f41d8abd-7792-4918-1b93-bd83ea01955e",
+   "kind": "drug-label",
+   "title": "Primaxin (imipenem and cilastatin) for injection",
+   "publisher": "Merck Sharp & Dohme",
+   "edition": "Revised 5/2022; DailyMed 2024-07-05",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f41d8abd-7792-4918-1b93-bd83ea01955e",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p35",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

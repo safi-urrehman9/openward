@@ -1,0 +1,74 @@
+{
+ "id": "aztreonam",
+ "name": "Aztreonam",
+ "class": "Monobactam (beta-lactam)",
+ "routes": [
+  "IV",
+  "IM"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "Urinary infection: 500 mg or 1 g every 8-12 hours.",
+  "Moderately severe infection: 1-2 g every 8-12 hours.",
+  "Severe or life-threatening infection, Pseudomonas: 2 g every 6-8 hours (NTG uses 2 g every 8 hours for brain abscess)."
+ ],
+ "paediatric": [
+  "30 mg/kg every 6-8 hours; up to 120 mg/kg a day (US). UK: 50 mg/kg every 6-8 hours for severe infection from age 2. No UK dose under 1 week old."
+ ],
+ "maxDose": "8 g a day.",
+ "renal": [
+  "CrCl 10-30: after a normal first dose, halve the dose.",
+  "CrCl under 10 (UK): normal first dose, then a quarter of it every 6-12 hours; in serious infection add an eighth after each haemodialysis session."
+ ],
+ "hepatic": "US: half-life only slightly longer. UK: reduce by 20-25% for long-term use in cirrhosis.",
+ "contraindications": [
+  "Allergy to aztreonam. UK also lists pregnancy."
+ ],
+ "keyWarnings": [
+  "Hypersensitivity",
+  "C. difficile diarrhoea"
+ ],
+ "flags": [
+  "US and UK labels are both Bristol-Myers Squibb, so UK is context only. NTG is the independent source for 2 g severe dose; max and paediatric doses are single-source.",
+  "Pregnancy: contraindicated in the UK SmPC, not in the US label."
+ ],
+ "evidence": "verification/evidence/doses/aztreonam.json",
+ "citations": [
+  {
+   "id": "dailymed:9a105eaf-ee77-4016-beeb-d425a5565db2",
+   "kind": "drug-label",
+   "title": "Azactam (aztreonam) for injection (E.R. Squibb)",
+   "publisher": "Bristol-Myers Squibb (group)",
+   "edition": "Revised 3/2023; DailyMed 2025-12-15",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a105eaf-ee77-4016-beeb-d425a5565db2",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:3773",
+   "kind": "drug-label",
+   "title": "Azactam 1 g and 2 g powder for solution for injection or infusion",
+   "publisher": "Bristol-Myers Squibb (group)",
+   "edition": "Text revised 12/01/2023",
+   "url": "https://www.medicines.org.uk/emc/product/3773/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p18",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "id": "ceftriaxone",
+ "name": "Ceftriaxone",
+ "class": "Third-generation cephalosporin",
+ "routes": [
+  "IV",
+  "IM"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "1-2 g once a day, or the same total split twice a day. Up to 4 g a day.",
+  "Meningitis and other CNS infections: NTG uses 2 g IV every 12 hours.",
+  "Uncomplicated gonorrhoea: 250 mg IM once (US label); NTG uses 500 mg IM once.",
+  "Surgical prophylaxis: 1 g IV once before surgery (US)."
+ ],
+ "paediatric": [
+  "Serious infections other than meningitis: 50-75 mg/kg/day (US); 50-80 mg/kg once daily (UK).",
+  "Meningitis: 100 mg/kg/day, no more than 4 g (US and UK agree; NTG 50 mg/kg every 12 hours).",
+  "Newborns 0-14 days (UK): 20-50 mg/kg once daily, never over 50 mg/kg/day."
+ ],
+ "maxDose": "4 g a day.",
+ "renal": [
+  "No change for kidney or liver disease alone.",
+  "With both significant kidney and liver disease: no more than 2 g a day (US). UK: no more than 2 g a day when CrCl is under 10."
+ ],
+ "hepatic": "No change in mild to moderate liver disease if kidneys are normal.",
+ "contraindications": [
+  "Allergy to ceftriaxone or other cephalosporins (UK adds other beta-lactams).",
+  "Premature newborns up to 41 weeks postmenstrual age.",
+  "Newborns with jaundice (high bilirubin).",
+  "Newborns up to 28 days who need IV calcium, including calcium-containing drips.",
+  "Lidocaine-containing solutions: IM only, never IV."
+ ],
+ "keyWarnings": [
+  "Hypersensitivity",
+  "Precipitates with calcium products",
+  "Neurological reactions",
+  "C. difficile diarrhoea",
+  "Haemolytic anaemia"
+ ],
+ "flags": [
+  "Gonorrhoea dose: 250 mg (US label) vs 500 mg (NTG).",
+  "Combined renal and hepatic cap: wording differs (US: both impaired; UK: CrCl under 10).",
+  "US label is the Xellia generic of 2022; US quotes were browser-checked against print on 15 Dec."
+ ],
+ "evidence": "verification/evidence/doses/ceftriaxone.json",
+ "citations": [
+  {
+   "id": "dailymed:2b662308-1d22-4f44-9d4f-088db5883212",
+   "kind": "drug-label",
+   "title": "Ceftriaxone for injection (Xellia)",
+   "publisher": "Xellia Pharmaceuticals",
+   "edition": "DailyMed 2022-04-07",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b662308-1d22-4f44-9d4f-088db5883212",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:7932",
+   "kind": "drug-label",
+   "title": "Rocephin 2 g powder for solution for injection or infusion",
+   "publisher": "Roche Products Limited",
+   "edition": "Text revised 03/01/2025",
+   "url": "https://www.medicines.org.uk/emc/product/7932/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p34",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p18",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p42",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p24",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

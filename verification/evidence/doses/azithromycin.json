@@ -1,0 +1,224 @@
+{
+  "drug": "azithromycin",
+  "ids": {
+    "dailymedSetIds": [
+      "db52b91e-79f7-4cc1-9564-f2eee8e31c45"
+    ]
+  },
+  "facts": [
+    {
+      "id": "adult-3-5-day-course",
+      "population": "adults, respiratory and skin",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+          "publisher": "Pfizer",
+          "version": "Revised 7/2026",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "500 mg day 1 then 250 mg days 2-5",
+          "value": {
+            "amount": 1.5,
+            "unit": "g total course"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:2276",
+          "publisher": "Milpharm (Aurobindo)",
+          "version": "Text revised 13/05/2026",
+          "url": "https://www.medicines.org.uk/emc/product/2276/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 1,500 mg total",
+          "value": {
+            "amount": 1.5,
+            "unit": "g total course"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p33",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "500mg OD for 3 days",
+          "value": {
+            "amount": 1.5,
+            "unit": "g total course"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "sti-single",
+      "population": "adults, chlamydia / non-gonococcal urethritis",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+          "publisher": "Pfizer",
+          "version": "Revised 7/2026",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Single 1 g",
+          "value": {
+            "amount": 1,
+            "unit": "g",
+            "per": "dose"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:2276",
+          "publisher": "Milpharm (Aurobindo)",
+          "version": "Text revised 13/05/2026",
+          "url": "https://www.medicines.org.uk/emc/product/2276/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 1,000 mg",
+          "value": {
+            "amount": 1,
+            "unit": "g",
+            "per": "dose"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p42",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "1g stat",
+          "value": {
+            "amount": 1,
+            "unit": "g",
+            "per": "dose"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "gonorrhoea-single",
+      "population": "adults, gonococcal urethritis",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+          "publisher": "Pfizer",
+          "version": "Revised 7/2026",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Single 2 g",
+          "value": {
+            "amountLow": 2,
+            "amountHigh": 2,
+            "unit": "g",
+            "per": "dose"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:2276",
+          "publisher": "Milpharm (Aurobindo)",
+          "version": "Text revised 13/05/2026",
+          "url": "https://www.medicines.org.uk/emc/product/2276/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 1,000 or 2,000 mg",
+          "value": {
+            "amountLow": 1,
+            "amountHigh": 2,
+            "unit": "g",
+            "per": "dose"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "emc:2276: amountLow: 2 vs 1"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "peds-cap",
+      "population": "children, pneumonia",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+          "publisher": "Pfizer",
+          "version": "Revised 7/2026",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "10 mg/kg day 1 then 5 mg/kg days 2-5",
+          "value": {
+            "amount": 10,
+            "unit": "mg",
+            "per": "kg"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "UK tablet SmPC has no child dose.",
+      "check": {
+        "status": "single-source",
+        "diffs": [],
+        "independentSources": 1,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}

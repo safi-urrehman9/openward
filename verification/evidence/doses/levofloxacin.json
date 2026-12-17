@@ -1,0 +1,218 @@
+{
+  "drug": "levofloxacin",
+  "ids": {
+    "dailymedSetIds": [
+      "05d179f5-b200-8597-e063-6394a90a10cc"
+    ]
+  },
+  "facts": [
+    {
+      "id": "adult-cap",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:05d179f5-b200-8597-e063-6394a90a10cc",
+          "publisher": "NuCare (repackager)",
+          "version": "Revised 1/2019; DailyMed 2025-03-04",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05d179f5-b200-8597-e063-6394a90a10cc",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "CAP 500 mg daily 7-14 days",
+          "value": {
+            "amount": 500,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 24
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:12153",
+          "publisher": "Ipca Laboratories UK",
+          "version": "Text revised 05/2026",
+          "url": "https://www.medicines.org.uk/emc/product/12153/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 CAP 500 mg once (or twice) daily",
+          "value": {
+            "amount": 500,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 24
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "adult-cuti",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:05d179f5-b200-8597-e063-6394a90a10cc",
+          "publisher": "NuCare (repackager)",
+          "version": "Revised 1/2019; DailyMed 2025-03-04",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05d179f5-b200-8597-e063-6394a90a10cc",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "cUTI 750 mg x5 days",
+          "value": {
+            "amount": 750,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 24,
+            "durationDays": 5
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:12153",
+          "publisher": "Ipca Laboratories UK",
+          "version": "Text revised 05/2026",
+          "url": "https://www.medicines.org.uk/emc/product/12153/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 cUTI 500 mg daily 7-14 days (low end)",
+          "value": {
+            "amount": 500,
+            "unit": "mg",
+            "per": "dose",
+            "intervalHours": 24,
+            "durationDays": 7
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "emc:12153: amount: 750 vs 500",
+          "emc:12153: durationDays: 5 vs 7"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-20-49-500",
+      "population": "adults on 500 mg daily, CrCl 20-49",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:05d179f5-b200-8597-e063-6394a90a10cc",
+          "publisher": "NuCare (repackager)",
+          "version": "Revised 1/2019; DailyMed 2025-03-04",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05d179f5-b200-8597-e063-6394a90a10cc",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "500 mg first, then 250 mg q24h",
+          "value": {
+            "amount": 250,
+            "unit": "mg",
+            "intervalHours": 24
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:12153",
+          "publisher": "Ipca Laboratories UK",
+          "version": "Text revised 05/2026",
+          "url": "https://www.medicines.org.uk/emc/product/12153/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 500 then 250 mg/24h",
+          "value": {
+            "amount": 250,
+            "unit": "mg",
+            "intervalHours": 24
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-10-19-500",
+      "population": "adults on 500 mg daily, CrCl 10-19",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:05d179f5-b200-8597-e063-6394a90a10cc",
+          "publisher": "NuCare (repackager)",
+          "version": "Revised 1/2019; DailyMed 2025-03-04",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=05d179f5-b200-8597-e063-6394a90a10cc",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "500 first, then 250 mg q48h",
+          "value": {
+            "amount": 250,
+            "unit": "mg",
+            "intervalHours": 48
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:12153",
+          "publisher": "Ipca Laboratories UK",
+          "version": "Text revised 05/2026",
+          "url": "https://www.medicines.org.uk/emc/product/12153/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 then 125 mg/24h (table scrambled)",
+          "value": {
+            "amount": 125,
+            "unit": "mg",
+            "intervalHours": 24
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "emc:12153: amount: 250 vs 125",
+          "emc:12153: intervalHours: 48 vs 24"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}

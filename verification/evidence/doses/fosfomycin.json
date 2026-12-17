@@ -1,0 +1,110 @@
+{
+  "drug": "fosfomycin",
+  "ids": {
+    "dailymedSetIds": [
+      "36bca22f-49ea-42ce-926b-035c42eb6038"
+    ]
+  },
+  "facts": [
+    {
+      "id": "cystitis-single",
+      "population": "women, acute cystitis",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:36bca22f-49ea-42ce-926b-035c42eb6038",
+          "publisher": "ANI Pharmaceuticals",
+          "version": "DailyMed 2026-09-10",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36bca22f-49ea-42ce-926b-035c42eb6038",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "One 3 g sachet",
+          "value": {
+            "amount": 3,
+            "unit": "g",
+            "per": "dose"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:7329",
+          "publisher": "Zambon",
+          "version": "Text revised 17/05/2021",
+          "url": "https://www.medicines.org.uk/emc/product/7329/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 3 g once",
+          "value": {
+            "amount": 3,
+            "unit": "g",
+            "per": "dose"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p111",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "3g stat PO",
+          "value": {
+            "amount": 3,
+            "unit": "g",
+            "per": "dose"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "iv",
+      "population": "adults (IV, India)",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "guideline",
+          "id": "ntg-2025:p107",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "4g IV q6h",
+          "value": {
+            "amount": 4,
+            "unit": "g",
+            "per": "dose",
+            "intervalHours": 6
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "No IV product in the US; UK IV SmPC not read. Single source.",
+      "check": {
+        "status": "single-source",
+        "diffs": [],
+        "independentSources": 1,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+ "id": "tigecycline",
+ "name": "Tigecycline",
+ "class": "Glycylcycline (tetracycline class)",
+ "routes": [
+  "IV"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": "US boxed warning (own words): an analysis of trials found more deaths from any cause with tigecycline than with comparator drugs. Use only when other options are not suitable.",
+ "adult": [
+  "100 mg first, then 50 mg every 12 hours for 5-14 days (US and UK, same company).",
+  "NTG uses a double dose for resistant infections: 200 mg first, then 100 mg every 12 hours."
+ ],
+ "paediatric": [
+  "Only when nothing else works. 8-11 years: 1.2 mg/kg every 12 hours, no more than 50 mg a dose. 12-17 years: 50 mg every 12 hours. Not under 8."
+ ],
+ "maxDose": "Label: 50 mg every 12 hours after the first dose. NTG: 100 mg every 12 hours.",
+ "renal": [
+  "No change, including haemodialysis."
+ ],
+ "hepatic": "Child-Pugh C: 100 mg first, then 25 mg every 12 hours.",
+ "contraindications": [
+  "Allergy to tigecycline. Possible cross-allergy with tetracyclines."
+ ],
+ "keyWarnings": [
+  "Higher death rate than comparators",
+  "More deaths and lower cure in hospital pneumonia",
+  "Anaphylaxis",
+  "Liver injury",
+  "Pancreatitis",
+  "Clotting tests",
+  "Tooth staining and bone growth effects in children",
+  "C. difficile diarrhoea",
+  "Sepsis after bowel perforation",
+  "Tetracycline-class effects",
+  "Resistance"
+ ],
+ "flags": [
+  "US and UK labels are both Pfizer: UK is context only.",
+  "NTG high dose (100 mg every 12 h after 200 mg) is double the label dose.",
+  "US boxed warning text was cut off in the extraction after 'clinical trials'; our summary covers its known subject (mortality) and needs a re-read."
+ ],
+ "evidence": "verification/evidence/doses/tigecycline.json",
+ "citations": [
+  {
+   "id": "dailymed:2ccdb48e-c14a-4eeb-348c-4920ccfd7465",
+   "kind": "drug-label",
+   "title": "Tygacil (tigecycline) for injection (Wyeth/Pfizer)",
+   "publisher": "Pfizer (group)",
+   "edition": "Revised 3/2025; DailyMed 2025-11-18",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2ccdb48e-c14a-4eeb-348c-4920ccfd7465",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:100741",
+   "kind": "drug-label",
+   "title": "Tygacil 50 mg powder for solution for infusion",
+   "publisher": "Pfizer (group)",
+   "edition": "Text revised 09/2025",
+   "url": "https://www.medicines.org.uk/emc/product/100741/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p107",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

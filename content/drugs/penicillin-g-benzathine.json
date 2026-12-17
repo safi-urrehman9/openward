@@ -1,0 +1,80 @@
+{
+ "id": "penicillin-g-benzathine",
+ "name": "Benzathine penicillin G",
+ "class": "Long-acting penicillin (beta-lactam)",
+ "routes": [
+  "deep IM only"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": "US boxed warning: for deep intramuscular use only. Never give intravenously.",
+ "adult": [
+  "Streptococcal throat infection: 1.2 million units once.",
+  "Primary, secondary or early latent syphilis: 2.4 million units once.",
+  "Late or tertiary syphilis: 2.4 million units weekly for 3 doses.",
+  "Yaws, bejel, pinta: 1.2 million units once.",
+  "Rheumatic fever prevention: 1.2 million units every 3-4 weeks (sources differ, see flags)."
+ ],
+ "paediatric": [
+  "Smaller children: 300,000-600,000 units once (US, under 27 kg). Older children: 900,000 units (US) or 1.2 million units (UK above 30 kg, NTG above 27 kg).",
+  "Congenital syphilis: 50,000 units/kg once."
+ ],
+ "maxDose": "UK: children's syphilis doses capped at 2.4 million units; no more than 5 mL per injection site.",
+ "renal": [
+  "US label: no dose table; toxicity risk may be higher in renal impairment.",
+  "UK SmPC: CrCl 15-59 give 75% of the dose; under 15 give 20-50% (max 1-3 million units/day)."
+ ],
+ "hepatic": "No hepatic dose guidance. UK: caution; clearance may be delayed in severe combined liver and kidney failure.",
+ "contraindications": [
+  "Past allergic reaction to any penicillin.",
+  "UK adds: severe immediate reaction to another beta-lactam."
+ ],
+ "keyWarnings": [
+  "Never inject into a vein or artery. UK: shock-like reactions after injection into a vein; blocked vessels and gangrene after injection into an artery, especially in children",
+  "Anaphylaxis",
+  "Severe skin reactions",
+  "C. difficile diarrhoea"
+ ],
+ "flags": [
+  "Child weight band differs: 27 kg (US, NTG) vs 30 kg (UK); older-child dose 900,000 (US) vs 1.2 million (UK, NTG).",
+  "Rheumatic fever prophylaxis interval differs: monthly (US) vs every 3 weeks (NTG) vs 3-4 weeks (UK).",
+  "Renal adjustment is UK-only."
+ ],
+ "evidence": "verification/evidence/doses/penicillin-g-benzathine.json",
+ "citations": [
+  {
+   "id": "dailymed:012d46f1-d0a0-4676-a879-cd320297ab16",
+   "kind": "drug-label",
+   "title": "Bicillin L-A (penicillin G benzathine injectable suspension)",
+   "publisher": "Pfizer",
+   "edition": "Revised 6/2026; DailyMed 2026-07-21",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=012d46f1-d0a0-4676-a879-cd320297ab16",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:11044",
+   "kind": "drug-label",
+   "title": "Benzylpenicillin benzathine 2.4 million IU powder for suspension for injection",
+   "publisher": "Brancaster Pharma Limited",
+   "edition": "Text revised 05/12/2025",
+   "url": "https://www.medicines.org.uk/emc/product/11044/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p17",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

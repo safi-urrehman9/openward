@@ -1,0 +1,113 @@
+{
+ "id": "amoxicillin-clavulanate",
+ "name": "Amoxicillin-clavulanate (co-amoxiclav)",
+ "class": "Aminopenicillin + beta-lactamase inhibitor",
+ "routes": [
+  "oral",
+  "IV (not in US)"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "Oral: 500/125 mg every 8 hours, or 875/125 mg every 12 hours for more severe and respiratory infections. Milder infections: 250/125 mg every 8 hours or 500/125 mg every 12 hours (US label).",
+  "IV (India and UK, not US): NTG regimens use 1.2 g IV every 8 hours."
+ ],
+ "paediatric": [
+  "12 weeks or older, under 40 kg: 40-45 mg/kg/day (amoxicillin part) in 2-3 doses (US). UK: 20-60 mg/kg/day in 3 doses. NTG ear and sinus rows: 90/6.4 mg/kg/day in 2 doses, using a high-dose suspension.",
+  "Under 12 weeks: 30 mg/kg/day in 2 doses, suspension only (US).",
+  "40 kg or more: adult dose."
+ ],
+ "maxDose": "US: 875 mg every 12 hours is the highest adult oral dose. UK: 2,400 mg amoxicillin per day in children under 40 kg.",
+ "renal": [
+  "GFR 10-30: 250-500 mg every 12 hours. An older brand label also says not to use the 875 mg tablet below GFR 30 (not confirmed in the current label).",
+  "GFR under 10: 250-500 mg every 24 hours.",
+  "Haemodialysis: every 24 hours, with an extra dose during and at the end of dialysis."
+ ],
+ "hepatic": "Check liver function regularly in liver disease. Contraindicated after previous co-amoxiclav liver injury.",
+ "contraindications": [
+  "Past serious allergic reaction to amoxicillin-clavulanate or other beta-lactams.",
+  "Past jaundice or liver injury from amoxicillin-clavulanate."
+ ],
+ "keyWarnings": [
+  "Hypersensitivity",
+  "Severe skin reactions",
+  "Drug-induced enterocolitis syndrome",
+  "Liver injury",
+  "C. difficile diarrhoea",
+  "Rash in mononucleosis",
+  "Overgrowth",
+  "Phenylketonuria",
+  "Resistance"
+ ],
+ "flags": [
+  "Strength notation differs: NTG prints combined tablet weight (625 mg, 1 g, 1.2 g); US and UK print the amoxicillin part. Matched by our interpretation.",
+  "Paediatric range differs across sources; NTG's 90 mg/kg/day needs a high-dose suspension.",
+  "The 'no 875 mg below GFR 30' line was seen in the older brand label, not confirmed in this generic label.",
+  "IV dose is single-source (NTG) until a UK IV SmPC is read."
+ ],
+ "evidence": "verification/evidence/doses/amoxicillin-clavulanate.json",
+ "citations": [
+  {
+   "id": "dailymed:c4a6deb5-0bcd-4fa3-b19b-a82fa1dd14f3",
+   "kind": "drug-label",
+   "title": "Amoxicillin and clavulanate potassium tablets / suspension",
+   "publisher": "USAntibiotics, LLC",
+   "edition": "Revised 5/2024; DailyMed 2026-07-07",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c4a6deb5-0bcd-4fa3-b19b-a82fa1dd14f3",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:6544",
+   "kind": "drug-label",
+   "title": "Co-amoxiclav 500/125 mg tablets",
+   "publisher": "Sandoz Ltd",
+   "edition": "Text revised 15/04/2026",
+   "url": "https://www.medicines.org.uk/emc/product/6544/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p52",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p47",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p78",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "ntg-2025:p84",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

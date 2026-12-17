@@ -1,0 +1,146 @@
+{
+  "about": "Registry of every source OpenWard draws on or verifies against. role: core = content may be extracted from it (in our own words); verify = used only to confirm or reject a fact from a core source; enrich = adds non-dose facts (ids, mechanism, class); never = not used. runtime is always false: nothing here is called by the live app, so running cost stays zero.",
+  "checked": "2026-12-17",
+  "sources": [
+    {
+      "id": "dailymed-openfda",
+      "name": "US drug labels (DailyMed SPL via openFDA drug/label)",
+      "role": "core",
+      "covers": [
+        "dose",
+        "renal adjustment",
+        "boxed warning",
+        "contraindications",
+        "pediatric"
+      ],
+      "access": {
+        "ci": "api.fda.gov + dailymed.nlm.nih.gov, free, no key",
+        "claude": "skill sci-chem-drug-research (openFDA, Drugs@FDA)"
+      },
+      "script": "scripts/fetch-label.mjs",
+      "licence": "US government database; label text authored by manufacturers. Extract facts, write our own wording.",
+      "runtime": false
+    },
+    {
+      "id": "ncdc-ntg-2025",
+      "name": "NCDC/ICMR National Treatment Guidelines for Antimicrobial Use v2.0 (Nov 2025)",
+      "role": "core+verify",
+      "covers": [
+        "empirical regimens",
+        "India dosing",
+        "duration"
+      ],
+      "access": {
+        "claude": "sci-core-pdf-explore on the NTG PDF (ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf); OpenWard's own guides/antibiotics.ts is the transcription, not a second source"
+      },
+      "citeAs": "the guideline PDF and page, never the connector",
+      "runtime": false
+    },
+    {
+      "id": "who-eml",
+      "name": "WHO Model List / AWaRe antibiotic book",
+      "role": "verify",
+      "covers": [
+        "second-source antibiotic dosing",
+        "AWaRe class"
+      ],
+      "access": {
+        "claude": "sci-core-pdf-explore on the PDF"
+      },
+      "runtime": false
+    },
+    {
+      "id": "pubmed",
+      "name": "PubMed / PMC / Europe PMC",
+      "role": "core+verify",
+      "covers": [
+        "formula origin papers",
+        "citation resolution",
+        "retraction status"
+      ],
+      "access": {
+        "ci": "eutils.ncbi.nlm.nih.gov + ebi.ac.uk/europepmc, free",
+        "claude": "PubMed MCP, skills sci-bio-literature, sci-core-lit-review, claude-science:citation-check"
+      },
+      "script": "scripts/check-citations.mjs",
+      "runtime": false
+    },
+    {
+      "id": "rxnorm",
+      "name": "RxNorm (NLM)",
+      "role": "enrich",
+      "covers": [
+        "rxcui",
+        "synonyms",
+        "brand to generic"
+      ],
+      "access": {
+        "ci": "rxnav.nlm.nih.gov, free"
+      },
+      "runtime": false
+    },
+    {
+      "id": "chembl",
+      "name": "ChEMBL v34",
+      "role": "enrich",
+      "covers": [
+        "mechanism of action",
+        "target",
+        "max phase"
+      ],
+      "access": {
+        "claude": "ChEMBL MCP get_mechanism, drug_search"
+      },
+      "licence": "CC BY-SA 3.0: attribute; share-alike applies to any ChEMBL data we redistribute",
+      "runtime": false
+    },
+    {
+      "id": "pubchem-chebi",
+      "name": "PubChem / ChEBI",
+      "role": "enrich",
+      "covers": [
+        "CID",
+        "class",
+        "molecular weight for unit conversion"
+      ],
+      "access": {
+        "claude": "skill sci-chem-small-molecules"
+      },
+      "licence": "PubChem public domain; ChEBI CC BY 4.0",
+      "runtime": false
+    },
+    {
+      "id": "clinicalcalc-mcp",
+      "name": "Clinicalcalc MCP",
+      "role": "never",
+      "why": "It is OpenWard's own earlier connector build (same code, data 2026.12.15-5), so it cannot verify OpenWard. Removed 2026-12-17 on Safi's instruction."
+    },
+    {
+      "id": "clinicaltrials-gov",
+      "name": "ClinicalTrials.gov",
+      "role": "enrich",
+      "covers": [
+        "learning pages: landmark trial links"
+      ],
+      "access": {
+        "claude": "Clinical_Trials MCP"
+      },
+      "runtime": false
+    },
+    {
+      "id": "biorxiv-medrxiv",
+      "name": "bioRxiv / medRxiv preprints",
+      "role": "never",
+      "why": "Not peer reviewed. Not a source for any dose or formula. Allowed only as a 'newer evidence' pointer in learning content, labelled as preprint."
+    },
+    {
+      "id": "claude-science-compute",
+      "name": "claude-science:analysis / report",
+      "role": "verify",
+      "covers": [
+        "recorded, reproducible runs for formula derivations and dose-range sweeps"
+      ],
+      "runtime": false
+    }
+  ]
+}

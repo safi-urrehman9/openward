@@ -1,0 +1,131 @@
+{
+  "cockcroft-gault": {
+    "verdict": "exact",
+    "comparisons": 168,
+    "worstRelDiff": 0,
+    "worstCase": null,
+    "errors": []
+  },
+  "ckd-epi-2021": {
+    "verdict": "exact",
+    "comparisons": 88,
+    "worstRelDiff": 0,
+    "worstCase": null,
+    "errors": []
+  },
+  "bsa": {
+    "verdict": "exact",
+    "comparisons": 32,
+    "worstRelDiff": 0,
+    "worstCase": null,
+    "errors": []
+  },
+  "bmi": {
+    "verdict": "exact",
+    "comparisons": 9,
+    "worstRelDiff": 0,
+    "worstCase": null,
+    "errors": []
+  },
+  "qtc": {
+    "verdict": "exact",
+    "comparisons": 36,
+    "worstRelDiff": 0,
+    "worstCase": null,
+    "errors": []
+  },
+  "corrected-calcium": {
+    "verdict": "exact",
+    "comparisons": 16,
+    "worstRelDiff": 0,
+    "worstCase": null,
+    "errors": []
+  },
+  "corrected-sodium": {
+    "verdict": "exact",
+    "comparisons": 48,
+    "worstRelDiff": 0,
+    "worstCase": null,
+    "errors": []
+  },
+  "osmolal-gap": {
+    "verdict": "close",
+    "comparisons": 40,
+    "worstRelDiff": 0.009469212748578893,
+    "worstCase": {
+      "input": {
+        "sodium": 130,
+        "glucoseUnit": "mg/dL",
+        "glucose": 600,
+        "measured": 300,
+        "ureaUnit": "mg/dL BUN",
+        "urea": 10
+      },
+      "output": "gap",
+      "openward": 3.0966666666666924,
+      "reference": 3.126269982238
+    },
+    "errors": []
+  },
+  "alteplase-stroke": {
+    "verdict": "exact",
+    "comparisons": 28,
+    "worstRelDiff": 1.5949331891360272e-16,
+    "worstCase": {
+      "input": {
+        "weightKg": 55
+      },
+      "output": "infusionMg",
+      "openward": 44.55,
+      "reference": 44.550000000000004
+    },
+    "errors": []
+  },
+  "maintenance-fluids": {
+    "verdict": "exact",
+    "comparisons": 24,
+    "worstRelDiff": 0,
+    "worstCase": null,
+    "errors": []
+  },
+  "free-water-deficit": {
+    "verdict": "exact",
+    "comparisons": 72,
+    "worstRelDiff": 2.044220172325681e-15,
+    "worstCase": {
+      "input": {
+        "serumNa": 150,
+        "desiredNa": 145,
+        "weightKg": 70,
+        "sex": "female",
+        "ageYears": 70,
+        "onset": "chronic or unknown"
+      },
+      "output": "deficit",
+      "openward": 1.0862068965517242,
+      "reference": 1.0862068965517264
+    },
+    "errors": []
+  },
+  "sodium-correction": {
+    "verdict": "exact",
+    "comparisons": 1440,
+    "worstRelDiff": 0,
+    "worstCase": null,
+    "errors": []
+  },
+  "meld-na": {
+    "verdict": "exact",
+    "comparisons": 164,
+    "worstRelDiff": 0,
+    "worstCase": null,
+    "errors": []
+  },
+  "aa-gradient": {
+    "verdict": "exact",
+    "comparisons": 162,
+    "worstRelDiff": 0,
+    "worstCase": null,
+    "errors": []
+  }
+}

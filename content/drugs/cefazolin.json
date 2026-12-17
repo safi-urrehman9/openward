@@ -1,0 +1,83 @@
+{
+ "id": "cefazolin",
+ "name": "Cefazolin",
+ "class": "First-generation cephalosporin",
+ "routes": [
+  "IV",
+  "IM"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "Moderate to severe infections: 500 mg-1 g every 6-8 hours.",
+  "Mild Gram-positive infections: 250-500 mg every 8 hours.",
+  "Uncomplicated urinary infection: 1 g every 12 hours.",
+  "Severe infections such as endocarditis or septicaemia: 1-1.5 g every 6 hours (US). NTG: 1-2 g every 8 hours."
+ ],
+ "paediatric": [
+  "25-50 mg/kg/day in 3-4 doses; up to 100 mg/kg/day for severe infections (US and UK agree).",
+  "Not recommended in premature babies or under 1 month."
+ ],
+ "maxDose": "Usually up to 6 g/day. The US label notes up to 12 g/day has been used rarely.",
+ "renal": [
+  "CrCl 55 or more: usual dose.",
+  "CrCl 35-54: usual dose, at least 8 hours apart (UK; US row not extracted).",
+  "CrCl 11-34: half the usual dose every 12 hours.",
+  "CrCl 10 or less: half the usual dose every 18-24 hours.",
+  "Children (UK): CrCl 20-40 give 25% of the daily dose split 12-hourly; CrCl 5-20 give 10% once daily."
+ ],
+ "hepatic": "No hepatic dose guidance in either label.",
+ "contraindications": [
+  "Known allergy to cephalosporins. UK adds: severe reaction to any other beta-lactam.",
+  "Lidocaine-containing solutions are for IM use only, never IV."
+ ],
+ "keyWarnings": [
+  "Hypersensitivity",
+  "Pseudomembranous colitis",
+  "Seizures in renal impairment (newer US label)",
+  "Low prothrombin activity (newer US label)"
+ ],
+ "flags": [
+  "NTG page 89 prints 'Cefazolin (1-2mg 8h)': mg looks like a print error for g. Not used as a source.",
+  "US CrCl 35-54 row not extracted; page uses the UK row.",
+  "Paediatric renal rows are UK-only."
+ ],
+ "evidence": "verification/evidence/doses/cefazolin.json",
+ "citations": [
+  {
+   "id": "dailymed:18e7366a-1b3e-4010-8f4a-dd559d4f2146",
+   "kind": "drug-label",
+   "title": "Cefazolin for injection (Sandoz Inc)",
+   "publisher": "Sandoz (group)",
+   "edition": "Revised 2/2025; DailyMed 2025-02-05",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=18e7366a-1b3e-4010-8f4a-dd559d4f2146",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:102464",
+   "kind": "drug-label",
+   "title": "Cefazolin 2 g powder for solution for injection/infusion",
+   "publisher": "ACS Dobfar S.p.A.",
+   "edition": "Text revised 22/04/2026",
+   "url": "https://www.medicines.org.uk/emc/product/102464/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p53",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

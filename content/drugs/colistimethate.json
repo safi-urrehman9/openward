@@ -1,0 +1,77 @@
+{
+ "id": "colistimethate",
+ "name": "Colistimethate sodium (colistin)",
+ "class": "Polymyxin",
+ "routes": [
+  "IV",
+  "IM",
+  "inhaled"
+ ],
+ "status": "draft",
+ "review": {
+  "status": "unreviewed",
+  "reviewer": null,
+  "date": null
+ },
+ "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
+ "sourceCheckedOn": "2026-12-17",
+ "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+ "boxedWarning": null,
+ "adult": [
+  "US: 2.5-5 mg/kg/day of colistin base activity (CBA) in 2-4 doses, no more than 5 mg/kg/day.",
+  "UK and NTG: 9 million IU first (critically ill), then 9 million IU a day in 2-3 doses (NTG: 4.5 million IU every 12 hours).",
+  "Units trap: 1 million IU is about 80 mg CBA or 34 mg colistimethate (UK SmPC). Always check which unit a dose uses."
+ ],
+ "paediatric": [
+  "US: same mg/kg as adults, with close monitoring.",
+  "UK, 40 kg or less: 75,000-150,000 IU/kg/day in 3 doses, by lean body weight."
+ ],
+ "maxDose": "US: 5 mg CBA/kg/day with normal kidneys. UK: up to 12 MIU/day modelled but safety not established.",
+ "renal": [
+  "US (mg CBA/kg/day): CrCl 50-79, 2.5-3.8 in 2 doses; 30-49, 2.5 once or twice daily; 10-29, 1.5 every 36 hours.",
+  "UK (MIU/day, twice daily): CrCl 30-49, 5.5-7.5; 10-29, 4.5-5.5; under 10, 3.5."
+ ],
+ "hepatic": "No data (UK); no US guidance.",
+ "contraindications": [
+  "Allergy to colistimethate. UK adds colistin and polymyxin B allergy."
+ ],
+ "keyWarnings": [
+  "Kidney damage",
+  "Nerve toxicity and breathing arrest (nerve-muscle blockade)",
+  "Electrolyte and acid-base problems"
+ ],
+ "flags": [
+  "Dose units differ (mg CBA vs IU). By the UK's own conversion, UK/NTG daily doses are about twice the US maximum. A doctor must decide which standard the app shows.",
+  "US warnings list from the extraction is incomplete (old-format label)."
+ ],
+ "evidence": "verification/evidence/doses/colistimethate.json",
+ "citations": [
+  {
+   "id": "dailymed:8ec7dc90-825c-422e-9f4b-c8ace9d93af5",
+   "kind": "drug-label",
+   "title": "Colistimethate for injection (Xellia)",
+   "publisher": "Xellia Pharmaceuticals USA",
+   "edition": "DailyMed 2026-03-26",
+   "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8ec7dc90-825c-422e-9f4b-c8ace9d93af5",
+   "accessed": "2026-12-15"
+  },
+  {
+   "id": "emc:9664",
+   "kind": "drug-label",
+   "title": "Colomycin 2 million IU powder for solution for injection, infusion or inhalation",
+   "publisher": "Teva UK",
+   "edition": "Text revised 19/04/2023",
+   "url": "https://www.medicines.org.uk/emc/product/9664/smpc",
+   "accessed": "2026-12-17"
+  },
+  {
+   "id": "ntg-2025:p29",
+   "kind": "guideline",
+   "title": "National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes",
+   "publisher": "NCDC/ICMR",
+   "edition": "NTG v2.0, November 2025",
+   "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+   "accessed": "2026-12-15"
+  }
+ ]
+}

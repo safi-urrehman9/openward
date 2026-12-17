@@ -1,0 +1,146 @@
+{
+  "drug": "polymyxin-b",
+  "ids": {
+    "dailymedSetIds": [
+      "18daf0d1-b6f5-46f4-ab2f-01a594f3959c"
+    ]
+  },
+  "facts": [
+    {
+      "id": "iv-daily-mgkg",
+      "population": "adults and children, normal kidneys",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:18daf0d1-b6f5-46f4-ab2f-01a594f3959c",
+          "publisher": "Hikma Pharmaceuticals USA",
+          "version": "Revised 9/2020; DailyMed 2022-04-28",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=18daf0d1-b6f5-46f4-ab2f-01a594f3959c",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "15,000-25,000 units/kg/day IV",
+          "value": {
+            "amountLow": 15000,
+            "amountHigh": 25000,
+            "unit": "units",
+            "per": "kg"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "hc-dpd:00026886",
+          "publisher": "SteriMax Inc. (Health Canada product monograph)",
+          "version": "Revised 28 Oct 2011",
+          "url": "https://pdf.hres.ca/dpd_pm/00026886.PDF",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of Health Canada DPD monograph PDF",
+          "section": "IV 15,000-25,000 units/kg/day",
+          "value": {
+            "amountLow": 15000,
+            "amountHigh": 25000,
+            "unit": "units",
+            "per": "kg"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "iv-max-daily",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:18daf0d1-b6f5-46f4-ab2f-01a594f3959c",
+          "publisher": "Hikma Pharmaceuticals USA",
+          "version": "Revised 9/2020; DailyMed 2022-04-28",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=18daf0d1-b6f5-46f4-ab2f-01a594f3959c",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Not over 25,000 units/kg/day",
+          "value": {
+            "max": 25000,
+            "unit": "units",
+            "per": "kg"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "hc-dpd:00026886",
+          "publisher": "SteriMax Inc. (Health Canada product monograph)",
+          "version": "Revised 28 Oct 2011",
+          "url": "https://pdf.hres.ca/dpd_pm/00026886.PDF",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of Health Canada DPD monograph PDF",
+          "section": "Max 25,000 units/kg/day (and 2 million units/day)",
+          "value": {
+            "max": 25000,
+            "unit": "units",
+            "per": "kg"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "ntg-fixed",
+      "population": "adults (NTG regimen)",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "guideline",
+          "id": "ntg-2025:p29",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "15-20 lakh stat then 7.5-10 lakh q12h",
+          "value": {
+            "amountLow": 750000,
+            "amountHigh": 1000000,
+            "unit": "units",
+            "per": "dose",
+            "intervalHours": 12
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "note": "NTG uses fixed doses with a loading dose; labels give units/kg/day without a load. Not directly comparable (for 70 kg, NTG maintenance is about 21,000-29,000 units/kg/day).",
+      "check": {
+        "status": "single-source",
+        "diffs": [],
+        "independentSources": 1,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}

@@ -1,0 +1,246 @@
+{
+  "drug": "cotrimoxazole",
+  "ids": {
+    "dailymedSetIds": [
+      "3233c54d-484d-4550-b172-db8af47d1b7f"
+    ]
+  },
+  "facts": [
+    {
+      "id": "adult-standard",
+      "population": "adults",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:3233c54d-484d-4550-b172-db8af47d1b7f",
+          "publisher": "Amneal Pharmaceuticals",
+          "version": "DailyMed 2025-02-26",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3233c54d-484d-4550-b172-db8af47d1b7f",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "1 DS tablet q12h",
+          "value": {
+            "amount": 160,
+            "unit": "mg TMP",
+            "per": "dose",
+            "intervalHours": 12
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:11465",
+          "publisher": "Tillomed Laboratories",
+          "version": "Text revised 16/08/2025",
+          "url": "https://www.medicines.org.uk/emc/product/11465/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 2 tablets (160/800) q12h",
+          "value": {
+            "amount": 160,
+            "unit": "mg TMP",
+            "per": "dose",
+            "intervalHours": 12
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p39",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "960 mg BD",
+          "value": {
+            "amount": 160,
+            "unit": "mg TMP",
+            "per": "dose",
+            "intervalHours": 12
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "pcp-treatment",
+      "population": "adults, Pneumocystis pneumonia",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:3233c54d-484d-4550-b172-db8af47d1b7f",
+          "publisher": "Amneal Pharmaceuticals",
+          "version": "DailyMed 2025-02-26",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3233c54d-484d-4550-b172-db8af47d1b7f",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "15-20 mg/kg/day TMP",
+          "value": {
+            "amountLow": 15,
+            "amountHigh": 20,
+            "unit": "mg TMP",
+            "per": "kg"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:11465",
+          "publisher": "Tillomed Laboratories",
+          "version": "Text revised 16/08/2025",
+          "url": "https://www.medicines.org.uk/emc/product/11465/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 20 mg/kg/day TMP",
+          "value": {
+            "amountLow": 20,
+            "amountHigh": 20,
+            "unit": "mg TMP",
+            "per": "kg"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "guideline",
+          "id": "ntg-2025:p104",
+          "publisher": "NCDC/ICMR",
+          "version": "NTG v2.0, November 2025",
+          "url": "https://ncdc.mohfw.gov.in/uploads/pdf/amr17.pdf",
+          "retrieved": "2026-12-15",
+          "via": "OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)",
+          "section": "15-20 mg/kg of TMP",
+          "value": {
+            "amountLow": 15,
+            "amountHigh": 20,
+            "unit": "mg TMP",
+            "per": "kg"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "emc:11465: amountLow: 15 vs 20"
+        ],
+        "independentSources": 3,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "renal-15-30",
+      "population": "CrCl 15-30",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:3233c54d-484d-4550-b172-db8af47d1b7f",
+          "publisher": "Amneal Pharmaceuticals",
+          "version": "DailyMed 2025-02-26",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3233c54d-484d-4550-b172-db8af47d1b7f",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "Half the usual regimen",
+          "value": {
+            "amount": 0.5,
+            "unit": "x usual regimen"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:11465",
+          "publisher": "Tillomed Laboratories",
+          "version": "Text revised 16/08/2025",
+          "url": "https://www.medicines.org.uk/emc/product/11465/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 1 tablet q12h (half)",
+          "value": {
+            "amount": 0.5,
+            "unit": "x usual regimen"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "agree",
+        "diffs": [],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    },
+    {
+      "id": "peds-daily",
+      "population": "children",
+      "sources": [
+        {
+          "role": "primary",
+          "kind": "label",
+          "id": "dailymed:3233c54d-484d-4550-b172-db8af47d1b7f",
+          "publisher": "Amneal Pharmaceuticals",
+          "version": "DailyMed 2025-02-26",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3233c54d-484d-4550-b172-db8af47d1b7f",
+          "retrieved": "2026-12-15",
+          "via": "WebFetch of DailyMed drugInfo page (content-gap extraction, 15 Dec 2026)",
+          "section": "8 mg/kg/day TMP in 2 doses",
+          "value": {
+            "amount": 8,
+            "unit": "mg TMP",
+            "per": "kg"
+          }
+        },
+        {
+          "role": "second",
+          "kind": "label",
+          "id": "emc:11465",
+          "publisher": "Tillomed Laboratories",
+          "version": "Text revised 16/08/2025",
+          "url": "https://www.medicines.org.uk/emc/product/11465/smpc",
+          "retrieved": "2026-12-17",
+          "via": "WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied",
+          "section": "4.2 over 12 years about 6 mg/kg/day TMP",
+          "value": {
+            "amount": 6,
+            "unit": "mg TMP",
+            "per": "kg"
+          }
+        }
+      ],
+      "review": {
+        "status": "unreviewed",
+        "reviewer": null,
+        "date": null
+      },
+      "check": {
+        "status": "disagree",
+        "diffs": [
+          "emc:11465: amount: 8 vs 6"
+        ],
+        "independentSources": 2,
+        "checkedOn": "2026-12-17"
+      }
+    }
+  ]
+}
