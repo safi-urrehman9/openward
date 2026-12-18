@@ -64,7 +64,7 @@ export function shareIcon(doc: Document): SVGSVGElement {
 export function footer(h: H): HTMLElement {
   return h("footer", { class: "site-foot", id: "site-foot" },
     h("nav", { "aria-label": "Legal" },
-      h("a", { href: "./privacy" }, "Privacy"), h("a", { href: "./terms" }, "Terms"), h("a", { href: "./disclaimer" }, "Medical disclaimer")));
+      h("a", { href: "./privacy/" }, "Privacy"), h("a", { href: "./terms/" }, "Terms"), h("a", { href: "./disclaimer/" }, "Medical disclaimer")));
 }
 /** Puts the footer at the bottom of Home and About, once. Called after each render. */
 export function addFooter(doc: Document, h: H): void {

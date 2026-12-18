@@ -189,7 +189,7 @@ test("pwa: the offer's buttons are at least 48 px and it sits above the tab bar"
 
 test("pwa: Home and About end with links to Privacy, Terms and the Medical disclaimer, once", () => {
   const f = footer((tag, attrs, ...kids) => h(tag, attrs, ...kids));
-  assert.deepEqual([...f.querySelectorAll("a")].map((a) => [a.getAttribute("href"), a.textContent]), [["./privacy", "Privacy"], ["./terms", "Terms"], ["./disclaimer", "Medical disclaimer"]]);
+  assert.deepEqual([...f.querySelectorAll("a")].map((a) => [a.getAttribute("href"), a.textContent]), [["./privacy/", "Privacy"], ["./terms/", "Terms"], ["./disclaimer/", "Medical disclaimer"]]);
   for (const view of ["home", "about"]) {
     const p = page({ view });
     addFooter(p.doc, h); addFooter(p.doc, h);

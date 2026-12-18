@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { deflateSync, gzipSync } from "node:zlib";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -71,6 +71,47 @@ writeFileSync(join(out, "icons", "apple-touch-icon.png"), iconPng(180, SHAPES.fu
 cpSync(join(root, "assets", "icon.svg"), join(out, "icons", "icon.svg"));
 // Portrait phones, device pixels. index.html names each one with a media query for its CSS size and pixel ratio.
 for (const [w, h] of [[1320, 2868], [1206, 2622], [1290, 2796], [1179, 2556], [1284, 2778], [1170, 2532], [1125, 2436], [1242, 2688], [828, 1792], [1242, 2208], [750, 1334]]) writeFileSync(join(out, "icons", `splash-${w}x${h}.png`), splashPng(w, h));
+
+// ---- legal pages: plain HTML at /privacy/, /terms/ and /disclaimer/ (readable without JavaScript, for store listings) ----
+// The text comes from the same module the in-app screens use, so the two cannot differ.
+{
+  const legal = await import(pathToFileURL(join(out, "js", "app", "src", "pages", "legal-text.js")).href);
+  const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const link = (t) => esc(t).replace(/https:\/\/[^\s<]+?(?=[.,;:)]*(?:\s|$|<))/g, (u) => `<a href="${u}" rel="noopener noreferrer">${u}</a>`);
+  for (const slug of legal.LEGAL_SLUGS) {
+    const d = legal.LEGAL_DOCS[slug];
+    const body = d.sections.map((s) => `<h2>${esc(s.h)}</h2>\n` + s.body.map((b) => typeof b === "string" ? `<p>${link(b)}</p>` : `<ul>${b.map((li) => `<li>${link(li)}</li>`).join("")}</ul>`).join("\n")).join("\n");
+    const others = legal.LEGAL_SLUGS.filter((x) => x !== slug).map((x) => `<a href="../${x}/">${esc(legal.LEGAL_TITLES[x])}</a>`).join(" · ");
+    const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FAF5EA">
+<meta name="description" content="${esc(d.lede)}">
+<title>${esc(d.title)} · OpenWard</title>
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div id="app">
+<main id="main" class="legal">
+<p><a href="../">← OpenWard</a></p>
+<h1>${esc(d.title)}</h1>
+<p class="lede">${esc(d.lede)}</p>
+<p class="legal-meta">Version ${legal.LEGAL_VERSION} · updated ${legal.LEGAL_UPDATED} · draft, not legal advice</p>
+${body}
+<p class="legal-links">${others}</p>
+</main>
+</div>
+</body>
+</html>
+`;
+    mkdirSync(join(out, slug), { recursive: true });
+    writeFileSync(join(out, slug, "index.html"), html);
+  }
+}
 
 // ---- service worker ----
 const files = [];

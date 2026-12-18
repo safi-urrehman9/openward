@@ -67,18 +67,18 @@ export function mount(root: HTMLElement, env: Env) {
     const mine = ++renderCount;
     pending = [];
     const TITLES: Record<string, string> = { home: "", emergency: "On the ward", calcs: "Calculators", fluids: "Fluids", about: "About", abx: "Antibiotic guide", ecg: "ECG simulator", cases: "Neurology cases", study: "Study", world: "Tour", drugs: "Drugs" };
-    const title = route.view === "calc" ? CALCULATORS.find((c) => c.id === route.id)!.name : route.view === "drugs" && route.mode === "page" ? route.id.replace(/-/g, " ").replace(/^./, (x) => x.toUpperCase()) : TITLES[route.view] ?? "";
+    const title = route.view === "legal" ? ({ privacy: "Privacy policy", terms: "Terms of use", disclaimer: "Medical disclaimer" })[route.doc] : route.view === "calc" ? CALCULATORS.find((c) => c.id === route.id)!.name : route.view === "drugs" && route.mode === "page" ? route.id.replace(/-/g, " ").replace(/^./, (x) => x.toUpperCase()) : TITLES[route.view] ?? "";
     doc.title = title ? `${title} · ${APP_NAME}` : APP_NAME;
     root.setAttribute("data-view", route.view);
     const frame = (view: HTMLElement) => {
       root.replaceChildren(h("a", { href: "#main", class: "skip-link", onclick: (e) => { e.preventDefault(); (doc.getElementById("main") as HTMLElement | null)?.focus(); } }, "Skip to content"), header(), rail(route.view), view, tabBar(route.view));
       view.setAttribute("tabindex", "-1");
     };
-    if (route.view === "abx" || route.view === "ecg" || route.view === "cases" || route.view === "study" || route.view === "world" || route.view === "drugs") {
+    if (route.view === "abx" || route.view === "ecg" || route.view === "cases" || route.view === "study" || route.view === "world" || route.view === "drugs" || route.view === "legal") {
       frame(h("main", { id: "main", "aria-busy": "true" }, h("p", { class: "lede" }, "Loading…")));
       let view: HTMLElement;
       try {
-        view = route.view === "drugs" ? (await import("./pages/drugs.js")).drugsPage(ctx, route) : route.view === "world" ? (await import("./pages/world.js")).worldPage(ctx) : route.view === "abx" ? (await import("./pages/abx.js")).abxPage(ctx, route.q) : route.view === "cases" ? (await import("./pages/cases.js")).casesPage(ctx, route.id) : route.view === "study" ? (await import("./pages/study.js")).studyPage(ctx) : (await import("./pages/ecg.js")).ecgPage(ctx, route);
+        view = route.view === "legal" ? (await import("./pages/legal.js")).legalPage(ctx, route.doc) : route.view === "drugs" ? (await import("./pages/drugs.js")).drugsPage(ctx, route) : route.view === "world" ? (await import("./pages/world.js")).worldPage(ctx) : route.view === "abx" ? (await import("./pages/abx.js")).abxPage(ctx, route.q) : route.view === "cases" ? (await import("./pages/cases.js")).casesPage(ctx, route.id) : route.view === "study" ? (await import("./pages/study.js")).studyPage(ctx) : (await import("./pages/ecg.js")).ecgPage(ctx, route);
       } catch {
         view = h("main", { id: "main" }, h("p", { class: "warn caution", role: "alert" }, "This page could not load. Check your connection once, then it works offline."));
       }

@@ -34,5 +34,5 @@ export function aboutPage({ h, env }: Ctx): HTMLElement {
     sec("versions", "Versions", h("p", {}, `App ${APP_VERSION} · data ${DATA_VERSION}`)),
     h("p", { class: "disclaimer" }, DISCLAIMER),
     h("nav", { class: "about-links", "aria-label": "Legal pages" },
-      h("a", { href: "./privacy" }, "Privacy"), h("a", { href: "./terms" }, "Terms"), h("a", { href: "./disclaimer" }, "Medical disclaimer")));
+      h("a", { href: "./privacy/" }, "Privacy"), h("a", { href: "./terms/" }, "Terms"), h("a", { href: "./disclaimer/" }, "Medical disclaimer")));
 }

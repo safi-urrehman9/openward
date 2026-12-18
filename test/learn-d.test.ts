@@ -127,6 +127,6 @@ test("about: plain sections, privacy in three lines, review count, connector ste
   assert.equal(doc.querySelectorAll("#privacy-h + ul li").length, 3);
   assert.match(doc.getElementById("review-count")!.textContent!, /^\d+ of \d+$/);
   assert.equal(doc.querySelectorAll("#ai ol li").length, 3);
-  assert.deepEqual([...doc.querySelectorAll(".about-links a")].map((a) => a.getAttribute("href")), ["./privacy", "./terms", "./disclaimer"]);
+  assert.deepEqual([...doc.querySelectorAll(".about-links a")].map((a) => a.getAttribute("href")), ["./privacy/", "./terms/", "./disclaimer/"]);
   assert.doesNotMatch(doc.getElementById("main")!.textContent!, /!|Welcome/);
 });

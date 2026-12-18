@@ -31,7 +31,9 @@ self.addEventListener("fetch", (event) => {
       const hit = await cache.match(req, { ignoreSearch: true });
       if (hit) return hit;
       if (req.mode === "navigate") {
-        const page = await cache.match(new URL(req.url).pathname.replace(/\/$/, "") + ".html");
+        const path = new URL(req.url).pathname;
+        if (path.endsWith("/")) { const idx = await cache.match(new URL(path + "index.html", self.location.origin)); if (idx) return idx; } // /privacy/ and friends
+        const page = await cache.match(path.replace(/\/$/, "") + ".html");
         if (page) return page;
         try { const res = await fetch(req); if (res.ok) return res; } catch { /* offline */ }
         return (await cache.match("./index.html")) || Response.error();

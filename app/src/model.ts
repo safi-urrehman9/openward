@@ -49,7 +49,7 @@ export function encodeShare(id: string, input: Record<string, unknown>): string 
 }
 
 export type Route = { view: "world" } | { view: "home"; q?: string } | { view: "calcs" } | { view: "fluids" } | { view: "calc"; id: string; raw: RawForm } | { view: "about" } | { view: "abx"; q: string }
-  | { view: "ecg"; id?: string; custom?: EcgForm } | { view: "cases"; id?: string } | { view: "study" } | { view: "emergency" }
+  | { view: "ecg"; id?: string; custom?: EcgForm } | { view: "cases"; id?: string } | { view: "study" } | { view: "emergency" } | { view: "legal"; doc: "privacy" | "terms" | "disclaimer" }
   | { view: "drugs"; mode: "list"; q: string } | { view: "drugs"; mode: "page"; id: string } | { view: "drugs"; mode: "compare"; ids: string[] } | { view: "drugs"; mode: "quiz"; id?: string };
 
 /** Raw values of the custom-strip form, kept as strings until the generator checks them. */
@@ -69,6 +69,7 @@ export function decodeRoute(hash: string): Route {
   if (h === "/about") return { view: "about" };
   if (h === "/study") return { view: "study" };
   if (h === "/emergency") return { view: "emergency" };
+  if (h === "/privacy" || h === "/terms" || h === "/disclaimer") return { view: "legal", doc: h.slice(1) as "privacy" | "terms" | "disclaimer" };
   const ab = /^\/abx(?:\?q=(.*))?$/.exec(h);
   if (ab) { let q = ""; try { q = decodeURIComponent(ab[1] ?? ""); } catch { q = ""; } return { view: "abx", q: q.slice(0, 100) }; }
   const ecg = /^\/ecg(?:\/([a-z0-9-]+))?(?:\?(.*))?$/.exec(h);
