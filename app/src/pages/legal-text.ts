@@ -34,9 +34,9 @@ export const PRIVACY: LegalDoc = {
     ] },
     { h: "What the web app keeps on your device", body: [
       "The app uses your browser's local storage for a few settings and for study progress. This data never leaves your device.",
-      ["Your favourite calculators and the ones you opened recently.", "Study progress: which cases, ECG strips and drug questions you have answered, when each is due again, bookmarks, and the days you studied (for the streak).", "Your light or dark screen choice and your 3D tour motion choice."],
+      ["Your favourite calculators and the ones you opened recently.", "Study progress: which cases, ECG strips and drug questions you have answered, when each is due again, bookmarks, and the days you studied (for the streak).", "Your screen choice (Day, Night or Auto), whether you picked On the ward or Study on Home, and your 3D tour motion choice.", "The last page you opened (its path only, never anything typed into a calculator), shown as a Continue card on Home.", "Whether you have finished the first-visit tour, and how many times you have visited and whether you dismissed the install prompt (used to decide when to offer Add to Home Screen)."],
       "The app also saves its own files in your browser's cache so it works offline. These are the app's code and content, not anything about you.",
-      "Values you type into a calculator are not saved to local storage. They are held in memory while the page is open.",
+      "Values you type into a calculator, and the weight and age you enter in the patient strip, are not saved to local storage. They are held in memory while the page is open and are gone when you reload.",
     ] },
     { h: "The address bar keeps your inputs", body: [
       "After a calculator gives a result, the app writes the inputs into the part of the page address after the # sign, so you can copy a link that reopens the same calculation. Browsers do not send that part of an address to any server.",

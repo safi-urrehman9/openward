@@ -31,10 +31,12 @@ test("legal: routes decode and every page renders with its title and sections", 
   }
 });
 
+const appFilesAll = (dir = "app/src/"): string[] => readdirSync(new URL(dir, root), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? appFilesAll(`${dir}${e.name}/`) : e.name.endsWith(".ts") ? [`${dir}${e.name}`] : []);
+
 test("legal: About links to all three pages", async () => {
   const { doc, app } = setup();
   await app.render("#/about");
-  for (const slug of LEGAL_SLUGS) assert.ok(doc.querySelector(`main a[href="#/${slug}"]`), slug);
+  for (const slug of LEGAL_SLUGS) assert.ok(doc.querySelector(`main a[href="./${slug}/"]`), slug);
 });
 
 test("legal: the disclaimer says unreviewed, not a medical device, and the terms point to it", () => {
@@ -45,9 +47,9 @@ test("legal: the disclaimer says unreviewed, not a medical device, and the terms
 
 test("legal: the privacy policy matches the code (storage keys, no network calls, no logging)", () => {
   // Every localStorage key the app uses is covered by what the policy lists: favourites/recent, study, theme, motion.
-  const src = ["app/src/model.ts", "app/src/study.ts", "app/src/ui.ts", "app/src/pages/world.ts"].map((f) => readFileSync(new URL(f, root), "utf8")).join("\n");
+  const src = appFilesAll().map((f) => readFileSync(new URL(f, root), "utf8")).join("\n");
   const keys = [...src.matchAll(/["'](cc\.[a-z.0-9]+|ow\.[a-z]+)["']/g)].map((m) => m[1]).sort();
-  assert.deepEqual([...new Set(keys)], ["cc.favourites", "cc.recent", "cc.study.v1", "ow.motion", "ow.theme"], "a new storage key needs a line in the privacy policy");
+  assert.deepEqual([...new Set(keys)], ["cc.favourites", "cc.recent", "cc.study.v1", "ow.install", "ow.last", "ow.mode", "ow.motion", "ow.theme", "ow.tour"], "a new storage key needs a line in the privacy policy");
   // The app makes no requests of its own beyond its service worker and lazy imports.
   const appFiles = (dir: string): string[] => readdirSync(new URL(dir, root), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? appFiles(`${dir}${e.name}/`) : e.name.endsWith(".ts") ? [`${dir}${e.name}`] : []);
   for (const f of appFiles("app/src/")) assert.doesNotMatch(readFileSync(new URL(f, root), "utf8"), /\bfetch\(|XMLHttpRequest|sendBeacon|document\.cookie/, `${f} talks to the network or sets cookies`);
