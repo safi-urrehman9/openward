@@ -1,4 +1,4 @@
-# OpenWard 1.0 UX plan
+# Wardo 1.0 UX plan
 
 Status: decided 17 Dec 2026. Supersedes the layout parts of DESIGN.md; the Monitor look, colour tokens, copy rules and the safety rules there still stand. Clean-room: we copy structure and flow patterns only, never wording, art or data from any product.
 
@@ -63,11 +63,11 @@ Study page: due count, start review button, streak, per-area progress. Quiz and 
 
 ## Copy (unslop pass)
 
-Plain, specific, short. Name the thing. No "powerful", "seamless", "unlock", "dive in", "journey", "elevate", no rhetorical questions, no triple lists for rhythm, no closing flourish. Use "OpenWard", not "we are excited". Medical copy is not rewritten for tone: only UI chrome and empty states are edited, never a dose, warning or source line.
+Plain, specific, short. Name the thing. No "powerful", "seamless", "unlock", "dive in", "journey", "elevate", no rhetorical questions, no triple lists for rhythm, no closing flourish. Use "Wardo", not "we are excited". Medical copy is not rewritten for tone: only UI chrome and empty states are edited, never a dose, warning or source line.
 
 ## Claude Science
 
-OpenWard runs offline and costs nothing to run, so Claude Science is not a runtime dependency. It is used where its recorded, reproducible computing helps and is checked:
+Wardo runs offline and costs nothing to run, so Claude Science is not a runtime dependency. It is used where its recorded, reproducible computing helps and is checked:
 1. Formula vectors: recompute every cited calculator vector in a recorded Claude Science run and diff against the app (independent of the TypeScript).
 2. Citation check: run every cited reference (PMID, DOI, label) through the citation-check skill for existence and retractions.
 3. UI performance and contrast numbers: computed in Claude Science runs, not by hand.
@@ -80,7 +80,7 @@ New clinical content, new doses, deploys. Held doses stay held.
 
 ## Two modes: On the ward and Study
 
-OpenWard serves two users with one app: the clinician in an emergency (one hand, seconds) and the doctor or student practising daily. The reference product (see REFERENCE-STRUCTURE.md) serves both; we keep that and put the ward first when asked.
+Wardo serves two users with one app: the clinician in an emergency (one hand, seconds) and the doctor or student practising daily. The reference product (see REFERENCE-STRUCTURE.md) serves both; we keep that and put the ward first when asked.
 
 - **Route `#/emergency`, "On the ward".** The search box is focused on open. Under it, tiles at least 64 px tall, two per row on a phone, for tools that already exist: stroke (NIHSS, thrombolysis checklist, tenecteplase and alteplase dose), GCS, status epilepticus, ICP osmotherapy, qSOFA, NEWS2, burns fluids, ABG, potassium infusion, sodium correction, snake-bite ASV, antibiotic regimens, ECG strips. Groups follow the calculator categories. A tool id that does not exist is skipped. No clinical content is added.
 - **Home switch.** "On the ward / Study" at the top of Home. Preference key `ow.mode`; Study when unset; remembered after. On the ward shows search and the compact tile block first, hides the daily cards and progress (one tap back through "Today's practice and progress"), and skips the first-visit tour.

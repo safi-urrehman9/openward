@@ -12,7 +12,7 @@ or in `~/.gemini/settings.json`: `{ "mcpServers": { "openward": { "httpUrl": "ht
 gemini.google.com on the web → Customize → Connectors → + Custom (or Settings → Connected apps → Custom apps), paste `https://YOUR-HOST/mcp`. Reported limits: 18+, US, personal Google account, History on, English. **Unknown:** whether a server with no authentication at all is accepted; the guide only describes dynamic client registration or a manual OAuth client. If the app insists on OAuth, use the REST route instead.
 
 ## Gemini Enterprise
-Admin adds an MCP server (pre-GA); needs Streamable HTTP on public HTTPS, auth none or OAuth. OpenWard fits the "none" case.
+Admin adds an MCP server (pre-GA); needs Streamable HTTP on public HTTPS, auth none or OAuth. Wardo fits the "none" case.
 
 ## Gemini API
 We found no confirmed first-party remote-MCP tool in the Gemini API docs we could read. Two working routes: (1) use the MCP client in Google's SDK against `/mcp` and pass the tools as function declarations; (2) declare functions for `listCalculators` / `runCalculator` from `/openapi.json` and call `/api/v1` yourself. See [rest-api.md](rest-api.md).

@@ -47,7 +47,7 @@ export async function handleApi(req: Request, url: URL): Promise<Response> {
   if (req.method === "OPTIONS") return new Response(null, { status: 204 });
   const get = req.method === "GET" || req.method === "HEAD";
 
-  if (seg.length === 0 && get) return json({ name: "OpenWard API", version: SERVER_VERSION, dataVersion: DATA_VERSION, openapi: `${url.origin}/openapi.json`, disclaimer: DISCLAIMER });
+  if (seg.length === 0 && get) return json({ name: "Wardo API", version: SERVER_VERSION, dataVersion: DATA_VERSION, openapi: `${url.origin}/openapi.json`, disclaimer: DISCLAIMER });
 
   if (seg[0] === "calculators") {
     if (seg.length === 1) {
@@ -104,7 +104,7 @@ export function openapi(origin: string): unknown {
   return {
     openapi: "3.1.0",
     info: {
-      title: "OpenWard clinical calculators",
+      title: "Wardo clinical calculators",
       version: SERVER_VERSION,
       description: "Free, read-only clinical calculators and unreviewed educational drug pages, each result with its sources. Educational reference only; not a medical device. No account, nothing stored.",
       license: { name: "MIT (code), CC BY-SA 4.0 (content)", url: "https://github.com/safi-urrehman9/openward" },

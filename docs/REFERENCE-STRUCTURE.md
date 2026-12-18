@@ -1,10 +1,10 @@
-# Reference app structure (Bedside Doc), mapped for OpenWard 0.8.0
+# Reference app structure (Bedside Doc), mapped for Wardo 0.8.0
 
-Mapped 15 Dec 2026 in a desktop browser (window about 1400 px wide), as a signed-out guest, from bedsidedoc.in and its web app at bedsidedoc.in/play/. Nothing was bought and no account was made. This file records **placement and flow only**, in our own words. We copy none of their wording, logo, icons, illustrations, colours or clinical content; OpenWard's content stays clean-room from primary sources.
+Mapped 15 Dec 2026 in a desktop browser (window about 1400 px wide), as a signed-out guest, from bedsidedoc.in and its web app at bedsidedoc.in/play/. Nothing was bought and no account was made. This file records **placement and flow only**, in our own words. We copy none of their wording, logo, icons, illustrations, colours or clinical content; Wardo's content stays clean-room from primary sources.
 
 ## 1. Two surfaces
 
-| Surface | What it is | OpenWard equivalent |
+| Surface | What it is | Wardo equivalent |
 |---|---|---|
 | Marketing site (`/`) | Long scrolling sales page that pushes you into the app | Landing page at `#/world` (kept, re-styled), linked from the menu |
 | App (`/play/`) | Single-page app with a fixed bottom tab bar | The whole app (`#/`, opens on Home) |
@@ -113,7 +113,7 @@ Rhythm notes, practice levels, the syndrome atlas and foundations lessons, chall
 
 ## 11. Content gap (theirs vs ours, 15 Dec 2026)
 
-| Area | Theirs | OpenWard 0.7.3 |
+| Area | Theirs | Wardo 0.7.3 |
 |---|---|---|
 | Neuro cases | 101, 17 regions, interactive exam | 9, text-based |
 | ECG | 66 rhythms, conduction animation, 12-lead, calipers | 9 rhythms, 16 strips |

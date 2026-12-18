@@ -27,7 +27,7 @@ test("legal: routes decode and every page renders with its title and sections", 
     await app.render(`#/${slug}`);
     assert.equal(doc.querySelector("h1")?.textContent, LEGAL_DOCS[slug].title);
     assert.equal(doc.querySelectorAll("main h2").length, LEGAL_DOCS[slug].sections.length);
-    assert.match(doc.title, new RegExp(`${LEGAL_DOCS[slug].title} · OpenWard`));
+    assert.match(doc.title, new RegExp(`${LEGAL_DOCS[slug].title} · Wardo`));
   }
 });
 

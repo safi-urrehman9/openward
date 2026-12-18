@@ -3,7 +3,7 @@
 Sources: xAI remote MCP docs (docs.grok.com/developers/tools/remote-mcp, read 2026-12-17); app steps from a third-party guide (⚠).
 
 ## Grok app ⚠
-grok.com/connectors → scroll to the bottom → Add a custom connector → name `OpenWard`, URL `https://YOUR-HOST/mcp` → Add MCP. Needs a public HTTPS URL and Streamable HTTP (OpenWard is both). Plan requirements not confirmed; Business/Enterprise need an admin to provision it first.
+grok.com/connectors → scroll to the bottom → Add a custom connector → name `Wardo`, URL `https://YOUR-HOST/mcp` → Add MCP. Needs a public HTTPS URL and Streamable HTTP (Wardo is both). Plan requirements not confirmed; Business/Enterprise need an admin to provision it first.
 
 ## xAI API
 ```json

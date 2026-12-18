@@ -65,7 +65,7 @@ test("pwa: the build writes every icon and splash image the manifest and index.h
 
 test("pwa: iOS meta tags, a splash image per common iPhone, and the CSP stays strict", () => {
   const html = read("app/static/index.html");
-  for (const t of ['rel="apple-touch-icon" href="icons/apple-touch-icon.png"', 'name="apple-mobile-web-app-capable" content="yes"', 'name="apple-mobile-web-app-title" content="OpenWard"', 'name="apple-mobile-web-app-status-bar-style"', 'href="css/install.css"', "viewport-fit=cover"]) assert.ok(html.includes(t), t);
+  for (const t of ['rel="apple-touch-icon" href="icons/apple-touch-icon.png"', 'name="apple-mobile-web-app-capable" content="yes"', 'name="apple-mobile-web-app-title" content="Wardo"', 'name="apple-mobile-web-app-status-bar-style"', 'href="css/install.css"', "viewport-fit=cover"]) assert.ok(html.includes(t), t);
   const splash = [...html.matchAll(/rel="apple-touch-startup-image" href="icons\/splash-(\d+)x(\d+)\.png" media="\(device-width: (\d+)px\) and \(device-height: (\d+)px\) and \(-webkit-device-pixel-ratio: (\d)\)/g)];
   assert.ok(splash.length >= 10);
   for (const [, w, hh, cw, ch, r] of splash) { assert.equal(Number(cw) * Number(r), Number(w)); assert.equal(Number(ch) * Number(r), Number(hh)); }
@@ -110,7 +110,7 @@ test("pwa: the Install banner never shows on the first visit, shows on the secon
   assert.ok(ev.defaultPrevented, "the browser's own mini-bar is held back");
   const offer = p.doc.getElementById("install-offer")!;
   assert.ok(offer); assert.equal(offer.getAttribute("data-kind"), "banner");
-  assert.equal(offer.querySelector("h2")!.textContent, "Keep OpenWard on your phone");
+  assert.equal(offer.querySelector("h2")!.textContent, "Keep Wardo on your phone");
   (offer.querySelector(".install-go") as HTMLElement).click();
   assert.equal(prompted, 1); assert.equal(p.doc.getElementById("install-offer"), null);
 });

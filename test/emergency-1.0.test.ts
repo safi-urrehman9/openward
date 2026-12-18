@@ -40,7 +40,7 @@ test("emergency page: search is focused on open, tiles are links, nothing is sto
   await app.render("#/emergency");
   const box = doc.getElementById("em-search") as HTMLInputElement;
   assert.equal(doc.activeElement, box);
-  assert.equal(doc.title, "On the ward · OpenWard");
+  assert.equal(doc.title, "On the ward · Wardo");
   assert.ok(doc.querySelectorAll("a.em-tile").length >= 14);
   box.value = "glasgow"; box.dispatchEvent(new doc.defaultView!.Event("input", { bubbles: true }));
   assert.ok(doc.querySelector('#em-results a[href="#/c/gcs"]'));

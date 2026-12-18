@@ -35,7 +35,7 @@ export function showUpdateToast(doc: Document, h: Ctx["h"], reload: () => void):
   doc.getElementById("update-toast")?.remove();
   const btn = h("button", { type: "button", class: "primary" }, "Reload");
   const close = h("button", { type: "button", "aria-label": "Dismiss" }, "Later");
-  const bar = h("div", { id: "update-toast", class: "toast", role: "status" }, h("span", {}, "A new version of OpenWard is ready."), btn, close);
+  const bar = h("div", { id: "update-toast", class: "toast", role: "status" }, h("span", {}, "A new version of Wardo is ready."), btn, close);
   btn.addEventListener("click", () => { btn.disabled = true; reload(); });
   close.addEventListener("click", () => bar.remove());
   doc.body.append(bar);
@@ -84,7 +84,7 @@ export function createShell({ doc, env, h, icon, openSearch }: Pick<Ctx, "doc" |
     return h("div", { class: "theme-wrap" }, h("p", { class: "theme-title" }, "Screen look"), group);
   };
   const installButton = () => {
-    const b = h("button", { type: "button", class: "install-btn", hidden: !installEvt }, "Install OpenWard");
+    const b = h("button", { type: "button", class: "install-btn", hidden: !installEvt }, "Install Wardo");
     b.addEventListener("click", () => { const e = installEvt; installEvt = null; syncInstall(); void e?.prompt(); });
     return b;
   };

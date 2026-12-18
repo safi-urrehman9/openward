@@ -1,12 +1,12 @@
 /**
  * Public pages served by the connector itself, so one deploy gives Claude's directory
  * the documentation and privacy URLs it asks for. Plain HTML, no scripts, no cookies, no trackers.
- * PRODUCT_NAME is the owner's choice (OpenWard, 2026-12-15). SUPPORT_CONTACT is a placeholder until the owner decides it.
+ * PRODUCT_NAME is the owner's choice (Wardo, 2026-12-15). SUPPORT_CONTACT is a placeholder until the owner decides it.
  */
 import { CALCULATORS, CITATIONS, DATA_VERSION, DISCLAIMER } from "../index.js";
 import { SERVER_VERSION } from "../mcp/server.js";
 
-export const PRODUCT_NAME = "OpenWard";
+export const PRODUCT_NAME = "Wardo";
 export const SUPPORT_CONTACT = "SUPPORT_EMAIL_TO_BE_SET";
 export const LAST_UPDATED = "2026-12-13";
 

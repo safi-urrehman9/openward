@@ -90,14 +90,14 @@ for (const [w, h] of [[1320, 2868], [1206, 2622], [1290, 2796], [1179, 2556], [1
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#FAF5EA">
 <meta name="description" content="${esc(d.lede)}">
-<title>${esc(d.title)} · OpenWard</title>
+<title>${esc(d.title)} · Wardo</title>
 <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
 <div id="app">
 <main id="main" class="legal">
-<p><a href="../">← OpenWard</a></p>
+<p><a href="../">← Wardo</a></p>
 <h1>${esc(d.title)}</h1>
 <p class="lede">${esc(d.lede)}</p>
 <p class="legal-meta">Version ${legal.LEGAL_VERSION} · updated ${legal.LEGAL_UPDATED} · draft, not legal advice</p>

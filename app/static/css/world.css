@@ -1,4 +1,4 @@
-/* ================= OpenWard landing world =================
+/* ================= Wardo landing world =================
    A dark reading room: solid panels on the left, the 3D scene on the right, serif headings, plain facts.
    No glass, no glow, no gradients, no pills; the only motion is the scene following the chapters. */
 #app[data-view="world"] { --bg: #0f1c2b; --fg: #eaf2f8; --muted: #9db2c6; --line: #24405b; --card: #152739; --accent: #5cc8ec; --accent-fg: #06202e;

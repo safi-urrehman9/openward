@@ -8,4 +8,4 @@ def us(setid, publisher, version, title, retrieved="2026-12-15"):
 def uk(prod, publisher, version, title):
     return dict(kind="label", id=f"emc:{prod}", publisher=publisher, version=version, title=title, url=EMC+prod+"/smpc", retrieved=R, via="WebFetch of eMC SmPC page; numbers read from section 4.2/4.3, wording not copied")
 def ntg(page):
-    return dict(kind="guideline", id=f"ntg-2025:p{page}", publisher="NCDC/ICMR", version="NTG v2.0, November 2025", title="National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes", section=f"printed page {page}", url=NTG_URL, retrieved="2026-12-15", via="OpenWard 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)")
+    return dict(kind="guideline", id=f"ntg-2025:p{page}", publisher="NCDC/ICMR", version="NTG v2.0, November 2025", title="National Treatment Guidelines for Antimicrobial Use in Infectious Disease Syndromes", section=f"printed page {page}", url=NTG_URL, retrieved="2026-12-15", via="Wardo 0.8.0 NTG rows, read cell by cell against the printed page (docs/ntg-nov2025-print-check.md)")

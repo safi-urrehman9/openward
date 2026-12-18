@@ -1,12 +1,12 @@
-# OpenWard design rules (1.0 "Calm Study")
+# Wardo design rules (1.0 "Calm Study")
 
-OpenWard is for the emergency ward and for daily practice by doctors and students, mostly on a phone. It should feel calm and legible: warm paper, one teal accent, serif headings, large soft cards, big tap targets. The owner chose this direction (D, "Calm Study") on 2026-12-17; it replaces the 0.8.0 Monitor look. It follows the six-tab flow mapped in docs/REFERENCE-STRUCTURE.md (structure only). A change that breaks one of these rules needs a reason written here first.
+Wardo is for the emergency ward and for daily practice by doctors and students, mostly on a phone. It should feel calm and legible: warm paper, one teal accent, serif headings, large soft cards, big tap targets. The owner chose this direction (D, "Calm Study") on 2026-12-17; it replaces the 0.8.0 Monitor look. It follows the six-tab flow mapped in docs/REFERENCE-STRUCTURE.md (structure only). A change that breaks one of these rules needs a reason written here first.
 
 `test/world.test.ts` ("design") fails the build if the stylesheet brings back blur, gradients, pill radii (999px), text shadows, or the eyebrow, tile or fade-up classes. `test/shell.test.ts` checks the tokens, a WCAG AA contrast pass over Day and Night, and the theme switch.
 
 ## Layout and flow
 
-- Top bar: the OpenWard mark and name (links Home) and a menu button. The menu holds Study and review, Take the tour (the 3D world, now at #/world), About, Use with your AI assistant, and Screen look: Day, Night or Auto (saved on the device as `ow.theme`; unset or an old "monitor" value means Auto, "day" stays Day).
+- Top bar: the Wardo mark and name (links Home) and a menu button. The menu holds Study and review, Take the tour (the 3D world, now at #/world), About, Use with your AI assistant, and Screen look: Day, Night or Auto (saved on the device as `ow.theme`; unset or an old "monitor" value means Auto, "day" stays Day).
 - Bottom tab bar on every screen: Home, Cases, ECG, Antibiotics, Fluids, Calculators. The current tab is teal on a tinted tab. Tabs are 56 px or more tall with 12 px labels and respect the safe-area insets. On wide screens the tabs centre at 7.5 rem each. The top bar carries the Emergency chip: filled warm red-brown (orange-brown in Night), icon and word, 48 px or more.
 - Home: search across tools, antibiotic regimens and cases; a "today" card with greeting, date, a moving ECG trace and three stats (due today, questions tried, tools offline); Today's practice (case, rhythm, regimen and review cards, the same all day, new at midnight); Favourites or Recent; Quick calculators as chips.
 - Calculator pages: what it does and the main limit up top; every choice is a full-width tap row with its points badge; a result bar sits above the tabs and fills in as you answer (no Calculate button). From 1024 px the page is two columns and the result sits beside the inputs instead.

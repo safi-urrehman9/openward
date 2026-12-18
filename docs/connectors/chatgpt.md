@@ -5,8 +5,8 @@ Sources: OpenAI Apps SDK submission page and API MCP guide (read 2026-12-17); De
 ## A. Personal connector (MCP, Developer Mode) ⚠
 Plus, Pro, Business, Enterprise, Education on the web app. Business/Enterprise: a workspace owner enables it first.
 1. Settings → Connectors → Advanced → Developer Mode on (OpenAI has moved this toggle in 2026; also look under Settings → Security).
-2. Connectors → Create → name `OpenWard`, URL `https://YOUR-HOST/mcp`, authentication **No authentication**.
-3. New chat → + menu → Developer Mode → tick OpenWard.
+2. Connectors → Create → name `Wardo`, URL `https://YOUR-HOST/mcp`, authentication **No authentication**.
+3. New chat → + menu → Developer Mode → tick Wardo.
 All tools are annotated read-only, so ChatGPT should not ask for write confirmation.
 
 ## B. Custom GPT with an Action (works with OpenAPI, no MCP)

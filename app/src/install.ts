@@ -93,7 +93,7 @@ export function initInstall({ doc, storage, h, now = Date.now }: InstallOptions)
     notNow.addEventListener("click", () => close(true));
     if (kind === "ios") {
       return h("section", { id: "install-offer", class: "install install-ios", "aria-labelledby": "install-h", "data-kind": "ios" },
-        h("h2", { id: "install-h" }, "Add OpenWard to your Home Screen"),
+        h("h2", { id: "install-h" }, "Add Wardo to your Home Screen"),
         h("p", { class: "install-sub" }, "It then opens like an app and works without signal."),
         h("ol", { class: "install-steps" },
           h("li", {}, "Tap Share ", h("span", { class: "share-wrap" }, shareIcon(doc), h("span", { class: "visually-hidden" }, "(the square with an arrow)")), " in the Safari toolbar."),
@@ -108,7 +108,7 @@ export function initInstall({ doc, storage, h, now = Date.now }: InstallOptions)
       void e?.prompt()?.then((r) => { if (r && r.outcome === "dismissed") { state.dismissed = now(); write(storage, state); } }, () => undefined);
     });
     return h("section", { id: "install-offer", class: "install", "aria-labelledby": "install-h", "data-kind": "banner" },
-      h("div", { class: "install-text" }, h("h2", { id: "install-h" }, "Keep OpenWard on your phone"), h("p", { class: "install-sub" }, "Opens from your home screen and works without signal.")),
+      h("div", { class: "install-text" }, h("h2", { id: "install-h" }, "Keep Wardo on your phone"), h("p", { class: "install-sub" }, "Opens from your home screen and works without signal.")),
       h("div", { class: "install-actions" }, go, notNow));
   };
   const check = () => {

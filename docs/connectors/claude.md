@@ -2,7 +2,7 @@
 
 Source: Claude connector docs (claude.com/docs/connectors), read 2026-12-17.
 
-**Use it today (any plan):** Settings → Connectors → Add custom connector → name `OpenWard`, URL `https://YOUR-HOST/mcp`, no sign-in. Free plan allows one custom connector. Enable it in a chat from the tools menu.
+**Use it today (any plan):** Settings → Connectors → Add custom connector → name `Wardo`, URL `https://YOUR-HOST/mcp`, no sign-in. Free plan allows one custom connector. Enable it in a chat from the tools menu.
 
 **Claude Desktop / Code:** `claude mcp add --transport http openward https://YOUR-HOST/mcp`.
 

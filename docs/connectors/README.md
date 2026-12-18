@@ -1,4 +1,4 @@
-# Using OpenWard from your own AI
+# Using Wardo from your own AI
 
 One deployed Worker serves three doors, all free, read-only, no sign-in, nothing stored:
 

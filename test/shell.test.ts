@@ -45,7 +45,7 @@ test("shell: every screen has the top bar and the same six tabs, with the curren
     assert.deepEqual([...tabs.querySelectorAll("a")].map((a) => a.getAttribute("href")), want);
     const current = [...tabs.querySelectorAll('[aria-current="page"]')].map((a) => a.getAttribute("data-tab"));
     assert.deepEqual(current, active ? [active] : [], `current tab on ${hash}`);
-    assert.equal(doc.querySelector(".top .brand")!.textContent, "OpenWard");
+    assert.equal(doc.querySelector(".top .brand")!.textContent, "Wardo");
     assert.ok(doc.querySelector(".top .tagline"));
   }
 });
@@ -82,7 +82,7 @@ test("shell: the menu opens and closes, holds Study, the tour and About, and kee
 test("home: greeting card, today's practice, quick calculators and the disclaimer", async () => {
   const { doc, app } = setup();
   await app.render("");
-  assert.equal(doc.title, "OpenWard");
+  assert.equal(doc.title, "Wardo");
   const main = doc.querySelector("main.home")!;
   assert.ok(main.querySelector(".today .trace"));
   assert.match(main.querySelector(".today .greet")!.textContent!, /^Good (morning|afternoon|evening)$/);

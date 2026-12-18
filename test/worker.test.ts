@@ -14,7 +14,7 @@ test("worker: initialize returns server info and descriptive instructions", asyn
   assert.equal(r.status, 200);
   assert.equal(r.headers.get("access-control-allow-origin"), "*");
   const j = await r.json() as { result: { serverInfo: { name: string }; instructions: string } };
-  assert.equal(j.result.serverInfo.name, "openward");
+  assert.equal(j.result.serverInfo.name, "wardo");
   assert.match(j.result.instructions, /returns the numbers with warnings/);
 });
 

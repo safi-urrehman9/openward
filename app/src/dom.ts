@@ -18,7 +18,7 @@ export type Child = Node | string | null | undefined | false;
 export type Attrs = Record<string, string | boolean | ((e: Event) => void) | undefined>;
 /** Builds an element; text goes in through text nodes only, never markup. */
 export type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Attrs, ...kids: Child[]) => HTMLElementTagNameMap[K];
-export const APP_NAME = "OpenWard"; // chosen by the owner on 2026-12-15
+export const APP_NAME = "Wardo"; // chosen by the owner on 2026-12-15
 export const APP_VERSION = "0.9.0";
 export const SVG_NS = "http://www.w3.org/2000/svg";
 

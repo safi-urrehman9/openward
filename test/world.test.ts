@@ -1,5 +1,5 @@
 /**
- * The OpenWard landing world: the 3D scene's geometry, when it is shown, and that every chapter works
+ * The Wardo landing world: the 3D scene's geometry, when it is shown, and that every chapter works
  * without it (jsdom has no WebGL2, so the page renders its flat form here, as on a low-end phone).
  */
 import { test } from "node:test";
@@ -123,7 +123,7 @@ test("world: flat page has every chapter, in station order, and each leads to a 
   assert.ok(main.classList.contains("is-flat"), "jsdom has no WebGL2, so the flat page shows");
   assert.equal(main.querySelector("canvas"), null);
   assert.deepEqual([...main.querySelectorAll("[data-station]")].map((e) => e.getAttribute("data-station")), STATIONS.map((s) => s.id));
-  assert.equal(doc.title, "Tour · OpenWard");
+  assert.equal(doc.title, "Tour · Wardo");
 
   // hero search
   const box = doc.getElementById("w-search") as HTMLInputElement;
@@ -167,7 +167,7 @@ test("world: header links to it, and leaving it for a tool works", async () => {
   const { doc, app } = setup();
   await app.render("#/");
   assert.ok(doc.querySelector('.top a[href="#/world"]'), "Explore link in the header");
-  assert.equal(doc.title, "OpenWard");
+  assert.equal(doc.title, "Wardo");
   await app.render("#/world");
   await app.render("#/c/curb65");
   assert.equal(doc.getElementById("app")!.getAttribute("data-view"), "calc");

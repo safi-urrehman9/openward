@@ -332,17 +332,17 @@ test("app: neuro cases list, mark answers on screen and open each calculator wit
   void dom;
 });
 
-test("app: carries the owner's name OpenWard, the connector address and the educational label", async () => {
+test("app: carries the owner's name Wardo, the connector address and the educational label", async () => {
   const { doc, app } = setup();
   await app.render("#/about");
-  assert.equal(doc.title, "About · OpenWard");
-  assert.equal(doc.querySelector(".brand")?.textContent, "OpenWard");
+  assert.equal(doc.title, "About · Wardo");
+  assert.equal(doc.querySelector(".brand")?.textContent, "Wardo");
   const text = doc.getElementById("main")!.textContent ?? "";
   assert.ok(text.includes("https://clinicalcalc-mcp.clinicalcalc.workers.dev/mcp"), "connector address on About");
   assert.ok(doc.querySelector(".disclaimer"), "disclaimer on About");
   const { readFileSync } = await import("node:fs");
   const manifest = JSON.parse(readFileSync(new URL("../../app/static/manifest.webmanifest", import.meta.url), "utf8"));
-  assert.equal(manifest.name, "OpenWard");
-  assert.equal(manifest.short_name, "OpenWard");
-  assert.match(readFileSync(new URL("../../app/static/index.html", import.meta.url), "utf8"), /<title>OpenWard<\/title>/);
+  assert.equal(manifest.name, "Wardo");
+  assert.equal(manifest.short_name, "Wardo");
+  assert.match(readFileSync(new URL("../../app/static/index.html", import.meta.url), "utf8"), /<title>Wardo<\/title>/);
 });

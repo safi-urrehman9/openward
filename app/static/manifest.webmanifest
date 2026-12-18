@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "OpenWard",
-  "short_name": "OpenWard",
+  "name": "Wardo",
+  "short_name": "Wardo",
   "description": "Clinical calculators and dose tools for the ward, with the source behind every number. Works offline.",
   "lang": "en-IN",
   "dir": "ltr",

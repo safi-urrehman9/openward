@@ -1,6 +1,6 @@
-# Contributing to OpenWard
+# Contributing to Wardo
 
-Thanks for helping. OpenWard is led by @safi-urrehman9; every change lands through a pull request reviewed by a maintainer, and the verification CI must pass.
+Thanks for helping. Wardo is led by @safi-urrehman9; every change lands through a pull request reviewed by a maintainer, and the verification CI must pass.
 
 ## Hard rules
 

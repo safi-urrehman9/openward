@@ -31,7 +31,7 @@ for d in DRUGS:
     page = {"id": d["id"], "name": d["name"], "class": d["cls"], "routes": d["routes"],
             "status": "draft", "review": {"status": "unreviewed", "reviewer": None, "date": None},
             "disclaimer": "Unreviewed educational draft. Not checked by a doctor. Check the current product label and local protocol before any use.",
-            "sourceCheckedOn": R, "wording": "OpenWard's own summary of the cited sources; not quoted from any label.",
+            "sourceCheckedOn": R, "wording": "Wardo's own summary of the cited sources; not quoted from any label.",
             "boxedWarning": p["boxed"], "adult": p["adult"], "paediatric": p["paediatric"], "maxDose": p["max"],
             "renal": p["renal"], "hepatic": p["hepatic"], "contraindications": p["contraindications"], "keyWarnings": p["warnings"],
             "flags": d["flags"], "evidence": f"verification/evidence/doses/{d['id']}.json", "citations": list(allsrc.values())}

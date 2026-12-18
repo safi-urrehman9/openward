@@ -2,7 +2,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { CALCULATORS, CITATIONS, DATA_VERSION, DISCLAIMER, ValidationError, run, ANTIBIOTIC_GUIDE, GUIDE_CITATION, GUIDE_VERSION, CHECKED_NOTE, searchGuide, renderRow, ECG_CASES, getEcgCase, describeStrip, RHYTHMS, NEURO_CASES, getNeuroCase, renderCase, stepAnswer, caseCitations, DRUGS, DRUG_NOTE, HELD_NOTE, getDrug, searchDrugs, renderDrug, drugFamily, factCounts, type CalculatorSpec, type InputField, type Result } from "../index.js";
 
-export const SERVER_NAME = "openward";
+export const SERVER_NAME = "wardo";
 export const SERVER_VERSION = "0.6.0";
 
 /** Build a zod shape from the calculator's own field list, so the app and the MCP tools share one schema. */

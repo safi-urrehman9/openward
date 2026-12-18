@@ -29,7 +29,7 @@ function withHeaders(res: Response, extra: Record<string, string>): Response {
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
 }
 
-const llmsTxt = (origin: string) => `# OpenWard
+const llmsTxt = (origin: string) => `# Wardo
 > Free, open clinical calculators and unreviewed educational drug pages with a cited source for every number. Educational reference only; not a medical device.
 
 - MCP server (Streamable HTTP, no auth): ${origin}/mcp

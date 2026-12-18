@@ -1,4 +1,4 @@
-# OpenWard mobile UX rules
+# Wardo mobile UX rules
 
 Scope: clinical calculators, drug reference and study, used on a phone, often one-handed, sometimes in an emergency. Offline PWA, India, mid-range Android, patchy network.
 
@@ -8,7 +8,7 @@ Design stance: the user is moving, interrupted, stressed or gloved. Size for the
 
 ## 1. Thumb reach and layout
 
-| # | Rule | Threshold | Source | OpenWard test |
+| # | Rule | Threshold | Source | Wardo test |
 |---|------|-----------|--------|---------------|
 | 1.1 | Primary action and main inputs sit in the lower, easy-reach part of the screen. | Primary action in bottom 40% of a 390x844 viewport. Thumb impact area about 2.5 cm wide (V). Reach zone maps themselves not on the page (U). | https://www.nngroup.com/articles/touch-target-size/ ; https://www.smashingmagazine.com/2016/09/the-thumb-zone-designing-for-mobile-users (U) | At 390x844, the Calculate/Next/Copy button's centre y >= 506 px. |
 | 1.2 | Top-level navigation is a bottom bar, 3 to 5 destinations, with labels. | 3-5 items, icon plus text label | https://m3.material.io/components/navigation-bar (U) | Count nav items per breakpoint. No icon-only items. |
@@ -20,10 +20,10 @@ Design stance: the user is moving, interrupted, stressed or gloved. Size for the
 
 ## 2. Targets and spacing
 
-| # | Rule | Threshold | Source | OpenWard test |
+| # | Rule | Threshold | Source | Wardo test |
 |---|------|-----------|--------|---------------|
 | 2.1 | Hard floor: 24x24 CSS px, or an undersized target has a 24 px circle that touches no other target. | 24 px (WCAG 2.5.8 AA) | https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html (V) | Automated: every interactive element bounding box >= 24x24 or spacing exception applies. |
-| 2.2 | OpenWard standard: every tap target at least 48x48 CSS px (about 1 cm at 160 dpi), with at least 8 px between neighbours. | NN/g minimum 1 cm x 1 cm, spacing about 2 mm (V). 48 dp Material and 44 pt Apple (U). | https://www.nngroup.com/articles/touch-target-size/ (V) | Playwright: all `a, button, input, select, [role=button]` rects >= 48x48; gap to nearest sibling target >= 8 px. |
+| 2.2 | Wardo standard: every tap target at least 48x48 CSS px (about 1 cm at 160 dpi), with at least 8 px between neighbours. | NN/g minimum 1 cm x 1 cm, spacing about 2 mm (V). 48 dp Material and 44 pt Apple (U). | https://www.nngroup.com/articles/touch-target-size/ (V) | Playwright: all `a, button, input, select, [role=button]` rects >= 48x48; gap to nearest sibling target >= 8 px. |
 | 2.3 | Primary and emergency actions go larger: about 2 cm. Moving or gloved users miss small targets. | 64 px high, full width | NN/g (V: Target app about 2 x 2 cm) | Primary button height >= 56 px, full width minus 16 px margins. |
 | 2.4 | Score option rows (radio/checkbox lists) are tappable across the whole row, not just the control. | Row height >= 56 px for two-line labels | WCAG 2.5.8 (V) | Click at row edge toggles the input. |
 | 2.5 | Stepper and +/- buttons are never adjacent to destructive controls. | 16 px gap | Fat-finger error logic; NN/g (V) | Visual diff and spacing check. |
@@ -32,7 +32,7 @@ Design stance: the user is moving, interrupted, stressed or gloved. Size for the
 
 ## 3. Type and contrast
 
-| # | Rule | Threshold | Source | OpenWard test |
+| # | Rule | Threshold | Source | Wardo test |
 |---|------|-----------|--------|---------------|
 | 3.1 | Body text at least 16 px; labels and units at least 14 px; nothing below 12 px. | 16 / 14 / 12 px | iOS input zoom threshold 16 px (U); Material (U) | Computed font-size scan; fail on any text < 12 px, any body < 16 px. |
 | 3.2 | Text scales to 200% without loss. Use rem, not px, for type. | 200% (WCAG 1.4.4) | https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html (U) | Set root font-size 32 px; no clipped text or overlap. |
@@ -60,7 +60,7 @@ No pair fails. Notes and proposals:
 
 ## 4. Forms and numeric input
 
-| # | Rule | Threshold | Source | OpenWard test |
+| # | Rule | Threshold | Source | Wardo test |
 |---|------|-----------|--------|---------------|
 | 4.1 | Inputs use font-size >= 16 px so iOS Safari does not zoom on focus. | 16 px | WebKit behaviour (U) | Computed font-size on every `input, select, textarea` >= 16 px. |
 | 4.2 | Numeric fields set `inputmode="decimal"` (or `numeric` for integers) and `enterkeyhint="next"`; the last field uses `done` or `go`. Avoid `type=number` for clinical values (spinner, scroll-wheel changes, locale quirks); use `type=text` with inputmode and `pattern`. | Attribute present on 100% of numeric fields | https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inputmode (U) | Query selector: numeric fields missing inputmode or enterkeyhint = 0. |
@@ -75,7 +75,7 @@ No pair fails. Notes and proposals:
 
 Evidence: a 2023 systematic review of 23 studies on mobile clinical decision support for emergencies found manual data entry in 78% of systems and automatic input in 9%, and recommends reducing entry burden and being cautious with highly directive recommendations (V): https://pmc.ncbi.nlm.nih.gov/articles/PMC10336299. In the Ottawa Rules app evaluation (108 ED clinicians) about 91% reported no usability problems, 75% would recommend it, and 12% never got past the home screen (V): https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6018230/. The 12% figure argues for a task-first home screen.
 
-| # | Rule | Threshold | OpenWard test |
+| # | Rule | Threshold | Wardo test |
 |---|------|-----------|---------------|
 | 5.1 | Fewest taps to a result: from launch to a calculator's first input in at most 2 taps, and 1 tap for the pinned emergency set. | <= 2 taps; <= 1 for pinned | Count taps from cold start to focus in the first field of the top 5 emergency tools. |
 | 5.2 | Home screen is task-first: search box, pinned/recent calculators, and an Emergency group (weight-based dosing, GCS, NEWS2, qSOFA, etc.). No marketing, no onboarding gate. | Search visible without scroll | At 390x844 the search and the first pinned row are above the fold. |
@@ -89,7 +89,7 @@ Evidence: a 2023 systematic review of 23 studies on mobile clinical decision sup
 
 ## 6. Offline and performance
 
-| # | Rule | Threshold | Source | OpenWard test |
+| # | Rule | Threshold | Source | Wardo test |
 |---|------|-----------|--------|---------------|
 | 6.1 | Interaction latency: INP at or under 200 ms at p75 (good); over 500 ms is poor. | 200 ms | https://web.dev/articles/inp (V) | web-vitals `onINP` in field data; lab: CPU throttle 4x and tap every control. |
 | 6.2 | LCP at or under 2.5 s, CLS at or under 0.1 at p75 on mobile. | 2.5 s / 0.1 | https://web.dev/articles/vitals (U) | Lighthouse mobile run on throttled "slow 4G" and 4x CPU, Moto G-class profile. |
@@ -104,7 +104,7 @@ Evidence: a 2023 systematic review of 23 studies on mobile clinical decision sup
 
 ## 7. Feedback and errors
 
-| # | Rule | Threshold | Source | OpenWard test |
+| # | Rule | Threshold | Source | Wardo test |
 |---|------|-----------|--------|---------------|
 | 7.1 | Errors appear inline, next to the field, in words that say what is wrong and what to do; not colour alone. | Message within 8 px of the field; icon plus text | https://www.nngroup.com/articles/error-message-guidelines/ (U) | Trigger each validation; check proximity and text. |
 | 7.2 | Do not erase the user's input on error. Do not validate before the user has left the field (except live range hints). | 0 cleared fields | NN/g form guidance (U) | Enter bad value, tab away: value kept. |
@@ -145,7 +145,7 @@ Observed patterns only (MDCalc, Epocrates, Medscape, Ottawa Rules app); no wordi
 15. Highly directive treatment wording ("give X now") in place of a calculated value with its source and caveats (cf. the caution in the emergency CDS review, V).
 16. Spreading one calculation across multiple screens.
 
-## 10. Prioritised checklist: every OpenWard screen must pass
+## 10. Prioritised checklist: every Wardo screen must pass
 
 P0 = blocks release. P1 = fix before launch. P2 = fix soon.
 

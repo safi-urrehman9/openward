@@ -1,4 +1,4 @@
-# Hosting the OpenWard web app (free)
+# Hosting the Wardo web app (free)
 
 The offline web app (app/build) is a folder of static files. It is served by a **Cloudflare Worker with static assets, free plan**, in the owner's Cloudflare account, at **https://openward.clinicalcalc.workers.dev** (the owner chose this address on 2026-12-15). No domain is bought; a custom domain can be added later if the owner ever wants one.
 
@@ -17,8 +17,8 @@ npx wrangler deploy          # the connector, only when src/ changed (wrangler.j
 
 ## Live checks
 
-- `/` returns 200 with `<title>OpenWard</title>` and opens the landing world (3D on a capable device, flat panels otherwise); `#/` is the tools list; `#/about` shows the connector address and the educational disclaimer.
-- `/manifest.webmanifest` name "OpenWard"; `/sw.js` served with `Cache-Control: no-cache`.
+- `/` returns 200 with `<title>Wardo</title>` and opens the landing world (3D on a capable device, flat panels otherwise); `#/` is the tools list; `#/about` shows the connector address and the educational disclaimer.
+- `/manifest.webmanifest` name "Wardo"; `/sw.js` served with `Cache-Control: no-cache`.
 - Response headers carry the Content-Security-Policy from `app/static/_headers` (Workers static assets apply `_headers` to asset responses and don't serve the file itself).
 - `/healthz` is no longer served by the `openward` Worker (it is a website now); the connector's `/healthz` is on `clinicalcalc-mcp`.
 - After one visit, the app opens with the network off (service worker cache).
