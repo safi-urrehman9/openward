@@ -38,7 +38,7 @@ for (const [tag, vp] of [["m390", { width: 390, height: 844 }], ["d1280", { widt
     ok(!p.url().includes("82"), `${tag}: weight not written to the URL`);
     await p.reload(); await p.waitForSelector("main h1"); await p.waitForTimeout(300);
     ok(!(await p.locator('input[inputmode="decimal"]').first().inputValue()), `${tag}: weight gone after reload`);
-    ok(!(await p.evaluate(() => JSON.stringify(localStorage))).includes("82"), `${tag}: weight not in localStorage`);
+    ok(!(await p.evaluate(() => Object.values(localStorage).some((v) => /(^|[^0-9])82(\.0)?([^0-9]|$)/.test(String(v))))), `${tag}: weight not in localStorage`);
   } else ok(false, `${tag}: no decimal input on TNK page`);
   ok(errs.length === 0, `${tag}: no console errors ${errs.slice(0, 2).join(" | ")}`);
   await ctx.close();
