@@ -182,7 +182,10 @@ test("world: the first-screen example is a real engine result matching the label
 
 test("design: none of the template tells listed in DESIGN.md are in the stylesheet or landing page", () => {
   const css = allCss();
-  for (const bad of ["backdrop-filter", "gradient(", "999px", "text-shadow", ".eyebrow", ".tile", ".rise"]) assert.ok(!css.includes(bad), `styles.css contains ${bad}`);
+  for (const bad of ["999px", "text-shadow", ".eyebrow", ".tile", ".rise"]) assert.ok(!css.includes(bad), `styles.css contains ${bad}`);
+  // Style A allows two things, each in one place: the page gradient (the --page token) and glass on the tab bar and round top buttons.
+  assert.ok(!css.replace(/--page: linear-gradient\([^;]*;/g, "").includes("gradient("), "gradients only in the --page token");
+  for (const chunk of css.split("}")) if (chunk.includes("backdrop-filter: blur") && !chunk.includes("backdrop-filter: none")) assert.ok(chunk.includes(".tabs, .top-search, .menu-btn"), "glass only on the tab bar and round top buttons");
   const page = readFileSync(new URL("../../app/src/pages/world.ts", import.meta.url), "utf8");
   assert.ok(!page.includes("eyebrow"), "no eyebrow labels above headings");
   assert.ok(!/class: "display" \}, "[^"]*", h\("br"\)/.test(page), "no two-line slogan headings");

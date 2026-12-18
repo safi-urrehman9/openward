@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { deflateSync, gzipSync } from "node:zlib";
+import { deflateSync, gzipSync, inflateSync } from "node:zlib";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "app", "build");
@@ -16,19 +16,9 @@ mkdirSync(out, { recursive: true });
 execFileSync(process.execPath, [join(root, "node_modules", "typescript", "bin", "tsc"), "-p", join(root, "app", "tsconfig.json")], { stdio: "inherit" });
 cpSync(join(root, "app", "static"), out, { recursive: true });
 
-// ---- icons and iOS splash screens: drawn here so the repo holds no binary files ----
-const TEAL = [30, 107, 102, 255], PAPER = [250, 245, 234, 255], CLEAR = [0, 0, 0, 0]; // the Calm Study mark (1.0)
-// The mark on a unit square: `inset`/`r` round the tile, `half` is the plus arm length, `thick` its half width.
-function mark(u, v, { r, inset, half, thick }) {
-  const cx = Math.min(Math.max(u, inset + r), 1 - inset - r), cy = Math.min(Math.max(v, inset + r), 1 - inset - r);
-  if (u < inset || v < inset || u > 1 - inset || v > 1 - inset || (r && Math.hypot(u - cx, v - cy) > r)) return CLEAR;
-  const plus = (Math.abs(u - 0.5) < thick && Math.abs(v - 0.5) < half) || (Math.abs(v - 0.5) < thick && Math.abs(u - 0.5) < half);
-  return plus ? PAPER : TEAL; // a plus: the ward's sign
-}
-const SHAPES = {
-  any: { r: 0.22, inset: 0.02, half: 0.26, thick: 0.075 },
-  full: { r: 0, inset: 0, half: 0.2, thick: 0.06 }, // maskable and apple-touch: full bleed, the plus well inside the 80% safe zone
-};
+// ---- icons and iOS splash screens: the Wardo brand PNGs in assets/brand/ (draft artwork, see its README), plus images
+// made from them here: the 192 px maskable icon and the iOS splash screens ----
+const NAVY = [11, 27, 43, 255]; // #0B1B2B, the brand navy
 const crcTable = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
 const crc32 = (buf) => { let c = 0xffffffff; for (const b of buf) c = crcTable[(c ^ b) & 0xff] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
 function chunk(type, data) {
@@ -46,31 +36,50 @@ function encode(w, h, at) {
   const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 6;
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", ihdr), chunk("IDAT", deflateSync(raw, { level: 9 })), chunk("IEND", Buffer.alloc(0))]);
 }
-/** The mark averaged over 3x3 samples a pixel, so edges are smooth. */
-function shaded(u, v, px, shape) {
-  let r = 0, g = 0, b = 0, a = 0;
-  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
-    const c = mark(u + ((i - 1) / 3) / px, v + ((j - 1) / 3) / px, shape);
-    r += c[0] * c[3]; g += c[1] * c[3]; b += c[2] * c[3]; a += c[3];
+/** Decodes an 8-bit, non-interlaced RGB or RGBA PNG to { w, h, px } (RGBA bytes). */
+function decode(buf) {
+  let o = 8, w = 0, h = 0, ch = 4; const idat = [];
+  while (o < buf.length) {
+    const len = buf.readUInt32BE(o), type = buf.toString("ascii", o + 4, o + 8), data = buf.subarray(o + 8, o + 8 + len);
+    if (type === "IHDR") { w = data.readUInt32BE(0); h = data.readUInt32BE(4); if (data[8] !== 8 || data[12] !== 0 || ![2, 6].includes(data[9])) throw new Error("brand PNG must be 8-bit RGB or RGBA, not interlaced"); ch = data[9] === 6 ? 4 : 3; }
+    if (type === "IDAT") idat.push(data);
+    o += 12 + len;
   }
-  return a === 0 ? CLEAR : [Math.round(r / a), Math.round(g / a), Math.round(b / a), Math.round(a / 9)];
+  const raw = inflateSync(Buffer.concat(idat)), stride = w * ch, rows = Buffer.alloc(h * stride);
+  for (let y = 0; y < h; y++) {
+    const f = raw[y * (stride + 1)];
+    for (let i = 0; i < stride; i++) {
+      const x = raw[y * (stride + 1) + 1 + i], a = i >= ch ? rows[y * stride + i - ch] : 0, b = y ? rows[(y - 1) * stride + i] : 0, c = y && i >= ch ? rows[(y - 1) * stride + i - ch] : 0;
+      const pa = Math.abs(b - c), pb = Math.abs(a - c), pc = Math.abs(a + b - 2 * c);
+      rows[y * stride + i] = (x + (f === 0 ? 0 : f === 1 ? a : f === 2 ? b : f === 3 ? (a + b) >> 1 : (pa <= pb && pa <= pc ? a : pb <= pc ? b : c))) & 255;
+    }
+  }
+  const px = Buffer.alloc(w * h * 4);
+  for (let i = 0; i < w * h; i++) { px[i * 4] = rows[i * ch]; px[i * 4 + 1] = rows[i * ch + 1]; px[i * 4 + 2] = rows[i * ch + 2]; px[i * 4 + 3] = ch === 4 ? rows[i * ch + 3] : 255; }
+  return { w, h, px };
 }
-const iconPng = (n, shape) => encode(n, n, (x, y) => shaded(x / n, y / n, n, shape));
-const onPaper = (c) => { const a = c[3] / 255; return [0, 1, 2].map((i) => Math.round(c[i] * a + PAPER[i] * (1 - a))).concat(255); };
-/** Splash for iOS: the Calm Day background with the rounded mark centred, about 22% of the short side. */
-function splashPng(w, h) {
+/** Area-averaged colour of the source over the unit square [u0,u1] x [v0,v1], premultiplied by alpha. */
+function sample(img, u0, v0, u1, v1) {
+  const x0 = Math.max(0, Math.floor(u0 * img.w)), x1 = Math.min(img.w, Math.max(x0 + 1, Math.ceil(u1 * img.w)));
+  const y0 = Math.max(0, Math.floor(v0 * img.h)), y1 = Math.min(img.h, Math.max(y0 + 1, Math.ceil(v1 * img.h)));
+  let r = 0, g = 0, b = 0, a = 0, n = 0;
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const i = (y * img.w + x) * 4, al = img.px[i + 3]; r += img.px[i] * al; g += img.px[i + 1] * al; b += img.px[i + 2] * al; a += al; n++; }
+  return a === 0 ? [0, 0, 0, 0] : [Math.round(r / a), Math.round(g / a), Math.round(b / a), Math.round(a / n)];
+}
+const brand = (name) => readFileSync(join(root, "assets", "brand", name));
+const over = (c, bg) => { const a = c[3] / 255; return [0, 1, 2].map((i) => Math.round(c[i] * a + bg[i] * (1 - a))).concat(255); };
+/** Splash for iOS: brand navy with the icon centred, about 22% of the short side. */
+function splashPng(w, h, icon) {
   const side = Math.round(Math.min(w, h) * 0.22), x0 = Math.round((w - side) / 2), y0 = Math.round((h - side) / 2 - h * 0.03);
-  return encode(w, h, (x, y) => (x < x0 || y < y0 || x >= x0 + side || y >= y0 + side) ? PAPER : onPaper(shaded((x - x0) / side, (y - y0) / side, side, SHAPES.any)));
+  return encode(w, h, (x, y) => (x < x0 || y < y0 || x >= x0 + side || y >= y0 + side) ? NAVY : over(sample(icon, (x - x0) / side, (y - y0) / side, (x - x0 + 1) / side, (y - y0 + 1) / side), NAVY));
 }
 mkdirSync(join(out, "icons"), { recursive: true });
-writeFileSync(join(out, "icons", "icon-192.png"), iconPng(192, SHAPES.any));
-writeFileSync(join(out, "icons", "icon-512.png"), iconPng(512, SHAPES.any));
-writeFileSync(join(out, "icons", "maskable-192.png"), iconPng(192, SHAPES.full));
-writeFileSync(join(out, "icons", "maskable-512.png"), iconPng(512, SHAPES.full));
-writeFileSync(join(out, "icons", "apple-touch-icon.png"), iconPng(180, SHAPES.full)); // iOS rounds the corners itself
-cpSync(join(root, "assets", "icon.svg"), join(out, "icons", "icon.svg"));
+const icon512 = decode(brand("icon-512.png")), maskable512 = decode(brand("maskable-512.png"));
+const maskable192 = encode(192, 192, (x, y) => sample(maskable512, (x - 0.5) / 192, (y - 0.5) / 192, (x + 0.5) / 192, (y + 0.5) / 192));
+for (const [from, to] of [["icon-192.png", "icon-192.png"], ["icon-512.png", "icon-512.png"], ["maskable-512.png", "maskable-512.png"], ["apple-touch-icon.png", "apple-touch-icon.png"], ["favicon-16.png", "favicon-16.png"], ["favicon-32.png", "favicon-32.png"], ["favicon-48.png", "favicon-48.png"]]) writeFileSync(join(out, "icons", to), brand(from));
+writeFileSync(join(out, "icons", "maskable-192.png"), maskable192);
 // Portrait phones, device pixels. index.html names each one with a media query for its CSS size and pixel ratio.
-for (const [w, h] of [[1320, 2868], [1206, 2622], [1290, 2796], [1179, 2556], [1284, 2778], [1170, 2532], [1125, 2436], [1242, 2688], [828, 1792], [1242, 2208], [750, 1334]]) writeFileSync(join(out, "icons", `splash-${w}x${h}.png`), splashPng(w, h));
+for (const [w, h] of [[1320, 2868], [1206, 2622], [1290, 2796], [1179, 2556], [1284, 2778], [1170, 2532], [1125, 2436], [1242, 2688], [828, 1792], [1242, 2208], [750, 1334]]) writeFileSync(join(out, "icons", `splash-${w}x${h}.png`), splashPng(w, h, icon512));
 
 // ---- legal pages: plain HTML at /privacy/, /terms/ and /disclaimer/ (readable without JavaScript, for store listings) ----
 // The text comes from the same module the in-app screens use, so the two cannot differ.
@@ -88,10 +97,10 @@ for (const [w, h] of [[1320, 2868], [1206, 2622], [1290, 2796], [1179, 2556], [1
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#FAF5EA">
+<meta name="theme-color" content="#F1EDFA">
 <meta name="description" content="${esc(d.lede)}">
 <title>${esc(d.title)} · Wardo</title>
-<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="stylesheet" href="../styles.css">
 </head>
 <body>

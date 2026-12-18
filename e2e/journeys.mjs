@@ -464,7 +464,7 @@ await journey("menu-theme-about", async ({ page, vp, shot, fail }) => {
   await page.click(wide ? ".rail-menu" : ".menu-btn");
   const group = page.locator(wide ? "#rail-more .theme-seg" : "#theme-toggle");
   const attr = () => page.evaluate(() => document.documentElement.getAttribute("data-theme"));
-  const bgOf = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const bgOf = () => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
   const pressed = async () => (await group.locator('[aria-pressed="true"]').allTextContents()).join();
   const choose = async (label) => { await group.getByRole("button", { name: label, exact: true }).click(); await page.waitForTimeout(80); };
   await choose("Day");
@@ -473,7 +473,7 @@ await journey("menu-theme-about", async ({ page, vp, shot, fail }) => {
   await choose("Night");
   const nightBg = await bgOf();
   if ((await attr()) !== "night" || (await pressed()) !== "Night") fail(`Night not applied (${await attr()}, ${await pressed()})`);
-  if (dayBg === nightBg) fail("Day and Night have the same body background");
+  if (dayBg === nightBg) fail("Day and Night have the same page background");
   await page.reload(); await page.waitForSelector("#main");
   if ((await attr()) !== "night") fail(`Night not kept across reload (${await attr()})`);
   if ((await bgOf()) !== nightBg) fail("Night background changed after reload");

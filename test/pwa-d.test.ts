@@ -39,7 +39,7 @@ const beforeInstall = (w: Window & typeof globalThis, prompt = async () => ({ ou
 test("pwa: manifest is installable and points at real, correctly sized files", () => {
   assert.equal(manifest.id, "./"); assert.equal(manifest.start_url, "./"); assert.equal(manifest.scope, "./");
   assert.equal(manifest.display, "standalone"); assert.deepEqual(manifest.display_override.slice(0, 1), ["standalone"]);
-  assert.equal(manifest.lang, "en-IN"); assert.equal(manifest.theme_color, "#FAF5EA"); assert.equal(manifest.background_color, "#FAF5EA");
+  assert.equal(manifest.lang, "en-IN"); assert.equal(manifest.theme_color, "#0B1B2B"); assert.equal(manifest.background_color, "#0B1B2B");
   assert.ok(manifest.categories.includes("medical"));
   const purposes = (n: number, p: string) => manifest.icons.some((i: { sizes: string; purpose: string }) => i.sizes === `${n}x${n}` && i.purpose === p);
   for (const n of [192, 512]) { assert.ok(purposes(n, "any"), `any ${n}`); assert.ok(purposes(n, "maskable"), `maskable ${n}`); }

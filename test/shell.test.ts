@@ -178,13 +178,14 @@ test("calc page: a number being typed is flagged only once the field is left", a
   assert.match(doc.getElementById("calc-bar")!.textContent!, /22\.5 mg/);
 });
 
-test("design: 1.0 Calm Study tokens are in the stylesheet, with a Night alternative that follows the device", () => {
+test("design: 1.1 Lavender (style A) tokens are in the stylesheet, with a Night alternative that follows the device", () => {
   const css = allCss();
-  assert.match(css, /--bg: #FAF5EA/);
-  assert.match(css, /--accent: #1E6B66/);
+  assert.match(css, /--bg: #F1EDFA/);
+  assert.match(css, /--accent: #5B35E0/);
+  assert.match(css, /--page: linear-gradient\(165deg, #DCD3FF 0%, #E9F4DC 48%, #FFE3D0 100%\)/);
   assert.match(css, /\[data-theme="night"\]/);
   assert.match(css, /prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme\]\)/, "Night follows the device when the user has not chosen");
-  assert.match(css, /--font-head: Georgia/);
+  assert.match(css, /--font-head: system-ui/);
   assert.match(css, /\.tabs/);
   assert.match(css, /env\(safe-area-inset-bottom\)/);
 });
@@ -217,4 +218,18 @@ test("design: index.html links styles.css then every css/ file, and each one exi
   assert.equal(links[0], "styles.css");
   const files = readdirSync(new URL("../../app/static/css/", import.meta.url)).filter((f) => f.endsWith(".css")).map((f) => `css/${f}`).sort();
   assert.deepEqual([...links.slice(1)].sort(), files);
+});
+
+test("design: text and the accent stay readable on every stop of the page gradient, Day and Night", () => {
+  const css = allCss();
+  const lum = (hex: string) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const ratio = (a: string, b: string) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const block = (start: string) => { const i = css.indexOf(start); return css.slice(i, css.indexOf("}", i)); };
+  for (const [name, start] of [["day", ":root {"], ["night", ':root[data-theme="night"] {']] as const) {
+    const t = block(start);
+    const v = (k: string) => new RegExp(`--${k}: (#[0-9A-Fa-f]{6})`).exec(t)![1];
+    const stops = [...(/--page: linear-gradient\(([^)]*)\)/.exec(t)![1].matchAll(/#[0-9A-Fa-f]{6}/g))].map((m) => m[0]);
+    assert.equal(stops.length, 3, name);
+    for (const stop of stops) for (const k of ["fg", "muted", "accent"]) assert.ok(ratio(v(k), stop) >= 4.5, `${name}: --${k} on gradient stop ${stop} is ${ratio(v(k), stop).toFixed(2)}`);
+  }
 });

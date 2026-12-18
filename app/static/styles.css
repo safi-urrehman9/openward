@@ -1,15 +1,18 @@
-/* Wardo 1.0, the "Calm Study" look (chosen by the owner, direction D): warm paper, teal accent, serif headings,
-   large soft cards. Day is the default; Night is a warm dark for dim wards and follows the device when the user has
-   not chosen. Thumb-sized controls; no colour-only meaning (every warning has a word). Rules: docs/DESIGN.md. */
+/* Wardo 1.1, style A "Lavender": a lavender, mint and peach page, white soft cards, violet accent, sans headings.
+   Glass (blur) is only on the tab bar and the round top buttons; content and the Emergency block stay solid.
+   Day is the default; Night follows the device when the user has not chosen. Thumb-sized controls; no colour-only
+   meaning (every warning has a word). Rules: docs/DESIGN.md. */
 :root {
   --font-text: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
-  --font-head: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --font-head: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --r-ctl: 14px; --r-box: 18px; --r-card: 22px;
+  --r-ctl: 16px; --r-box: 20px; --r-card: 24px;
   --tabs-h: 72px;
   /* Day (default) */
-  --bg: #FAF5EA; --surface: #FFFDF8; --card: #FFFDF8; --line: #E2D8C0; --ctl: #857D68; --fg: #2A2A26; --muted: #6B665A;
-  --accent: #1E6B66; --accent-hover: #17554F; --accent-soft: #D5E8E4; --accent-fg: #FFFFFF; --chip: #F3EBD8; --sand: #EADFC6;
+  --bg: #F1EDFA; --surface: #FFFDFC; --card: #FFFDFC; --line: #E1DAF0; --ctl: #7A7490; --fg: #14121C; --muted: #5C5870;
+  --accent: #5B35E0; --accent-hover: #4A29BF; --accent-soft: #E8E0FC; --accent-fg: #FFFFFF; --chip: #EEE9F8; --sand: #E6DFF3;
+  --page: linear-gradient(165deg, #DCD3FF 0%, #E9F4DC 48%, #FFE3D0 100%);
+  --glass: rgba(255, 253, 252, .64); --glass-line: rgba(255, 255, 255, .7);
   --stat: #1E6B3A; --trace: #1E6B3A;
   --c-cases: #1E6B66; --c-ecg: #1E6B3A; --c-abx: #8A5300; --c-fluids: #2B5C94; --c-calcs: #5A6B1A; --c-review: #4B5563;
   --bar-bg: #2A2A26; --bar-fg: #FAF5EA; --bar-btn: #FAF5EA; --bar-btn-fg: #2A2A26;
@@ -22,8 +25,10 @@
 }
 /* Night: the same layout on a warm dark screen. Chosen in the menu, or followed from the device when unset. */
 :root[data-theme="night"] {
-  --bg: #14181A; --surface: #1C2224; --card: #1C2224; --line: #2D3639; --ctl: #6A7377; --fg: #EDE8DC; --muted: #A8A395;
-  --accent: #5DBDB5; --accent-hover: #86D2CC; --accent-soft: #1F3A39; --accent-fg: #0B1E1D; --chip: #252D30; --sand: #2D3639;
+  --bg: #14121A; --surface: #1E1B27; --card: #1E1B27; --line: #2D2938; --ctl: #7D7790; --fg: #F2EFFA; --muted: #A9A3BB;
+  --accent: #A78BFA; --accent-hover: #C4B0FF; --accent-soft: #2B2352; --accent-fg: #150B38; --chip: #272333; --sand: #2D2938;
+  --page: linear-gradient(165deg, #241C45 0%, #14121A 52%, #1E1822 100%);
+  --glass: rgba(30, 27, 39, .62); --glass-line: rgba(255, 255, 255, .14);
   --stat: #7FD39A; --trace: #7FD39A;
   --c-cases: #5DBDB5; --c-ecg: #7FD39A; --c-abx: #E8B04A; --c-fluids: #7FB2E8; --c-calcs: #B7C97A; --c-review: #C3CAD2;
   --bar-bg: #EDE8DC; --bar-fg: #14181A; --bar-btn: #14181A; --bar-btn-fg: #EDE8DC;
@@ -36,8 +41,10 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]), :root[data-theme="auto"] {
-    --bg: #14181A; --surface: #1C2224; --card: #1C2224; --line: #2D3639; --ctl: #6A7377; --fg: #EDE8DC; --muted: #A8A395;
-    --accent: #5DBDB5; --accent-hover: #86D2CC; --accent-soft: #1F3A39; --accent-fg: #0B1E1D; --chip: #252D30; --sand: #2D3639;
+    --bg: #14121A; --surface: #1E1B27; --card: #1E1B27; --line: #2D2938; --ctl: #7D7790; --fg: #F2EFFA; --muted: #A9A3BB;
+    --accent: #A78BFA; --accent-hover: #C4B0FF; --accent-soft: #2B2352; --accent-fg: #150B38; --chip: #272333; --sand: #2D2938;
+    --page: linear-gradient(165deg, #241C45 0%, #14121A 52%, #1E1822 100%);
+    --glass: rgba(30, 27, 39, .62); --glass-line: rgba(255, 255, 255, .14);
     --stat: #7FD39A; --trace: #7FD39A;
     --c-cases: #5DBDB5; --c-ecg: #7FD39A; --c-abx: #E8B04A; --c-fluids: #7FB2E8; --c-calcs: #B7C97A; --c-review: #C3CAD2;
     --bar-bg: #EDE8DC; --bar-fg: #14181A; --bar-btn: #14181A; --bar-btn-fg: #EDE8DC;
@@ -52,7 +59,9 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--bg); }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.5 var(--font-text); font-variant-numeric: tabular-nums; }
+/* The page gradient sits behind everything and never scrolls, so it also works where background-attachment: fixed does not (iOS). */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--page); }
+body { margin: 0; position: relative; color: var(--fg); font: 17px/1.5 var(--font-text); font-variant-numeric: tabular-nums; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: var(--accent); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
