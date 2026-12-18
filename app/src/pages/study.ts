@@ -1,6 +1,6 @@
 /** Study page: what is due for review, progress, bookmarks and a backup, all from this device. */
 import { CALCULATORS, DISCLAIMER } from "../../../src/calc.js";
-import { TOPICS } from "./topic.js";
+import { TOPICS } from "../topics.js";
 import { Prefs } from "../model.js";
 import type { Ctx } from "../dom.js";
 import { INTERVALS, LEARNED_BOX, progress, whenText } from "../study.js";

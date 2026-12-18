@@ -10,9 +10,10 @@
   --tabs-h: 72px;
   /* Day (default) */
   --bg: #F1EDFA; --surface: #FFFDFC; --card: #FFFDFC; --line: #E1DAF0; --ctl: #7A7490; --fg: #14121C; --muted: #5C5870;
-  --accent: #5B35E0; --accent-hover: #4A29BF; --accent-soft: #E8E0FC; --accent-fg: #FFFFFF; --chip: #EEE9F8; --sand: #E6DFF3;
+  --accent: #0B0E14; --accent-hover: #262B36; --accent-soft: #FFFFFF; --accent-fg: #FFFFFF; --chip: #EEE9F8; --sand: #E6DFF3;
   --page: linear-gradient(165deg, #DCD3FF 0%, #E9F4DC 48%, #FFE3D0 100%);
-  --glass: rgba(255, 253, 252, .64); --glass-line: rgba(255, 255, 255, .7);
+  --soft: rgba(0, 0, 0, .05); --glass: rgba(255, 255, 255, .5); --glass-line: rgba(255, 255, 255, .7);
+  --btn: #0B0E14; --btn-fg: #FFFFFF; --hi: linear-gradient(90deg, #FFD7B5, #E3F56B); --hi-fg: #17141F; --focus: #5B35E0;
   --stat: #1E6B3A; --trace: #1E6B3A;
   --c-cases: #1E6B66; --c-ecg: #1E6B3A; --c-abx: #8A5300; --c-fluids: #2B5C94; --c-calcs: #5A6B1A; --c-review: #4B5563;
   --bar-bg: #2A2A26; --bar-fg: #FAF5EA; --bar-btn: #FAF5EA; --bar-btn-fg: #2A2A26;
@@ -26,9 +27,10 @@
 /* Night: the same layout on a warm dark screen. Chosen in the menu, or followed from the device when unset. */
 :root[data-theme="night"] {
   --bg: #14121A; --surface: #1E1B27; --card: #1E1B27; --line: #2D2938; --ctl: #7D7790; --fg: #F2EFFA; --muted: #A9A3BB;
-  --accent: #A78BFA; --accent-hover: #C4B0FF; --accent-soft: #2B2352; --accent-fg: #150B38; --chip: #272333; --sand: #2D2938;
+  --accent: #F2EFFA; --accent-hover: #FFFFFF; --accent-soft: #2B2552; --accent-fg: #14121A; --chip: #272333; --sand: #2D2938;
   --page: linear-gradient(165deg, #241C45 0%, #14121A 52%, #1E1822 100%);
-  --glass: rgba(30, 27, 39, .62); --glass-line: rgba(255, 255, 255, .14);
+  --soft: rgba(255, 255, 255, .09); --glass: rgba(30, 27, 39, .55); --glass-line: rgba(255, 255, 255, .14);
+  --btn: #F2EFFA; --btn-fg: #14121A; --hi: linear-gradient(90deg, #F0C09A, #D4E86A); --hi-fg: #17141F; --focus: #A78BFA;
   --stat: #7FD39A; --trace: #7FD39A;
   --c-cases: #5DBDB5; --c-ecg: #7FD39A; --c-abx: #E8B04A; --c-fluids: #7FB2E8; --c-calcs: #B7C97A; --c-review: #C3CAD2;
   --bar-bg: #EDE8DC; --bar-fg: #14181A; --bar-btn: #14181A; --bar-btn-fg: #EDE8DC;
@@ -42,9 +44,10 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]), :root[data-theme="auto"] {
     --bg: #14121A; --surface: #1E1B27; --card: #1E1B27; --line: #2D2938; --ctl: #7D7790; --fg: #F2EFFA; --muted: #A9A3BB;
-    --accent: #A78BFA; --accent-hover: #C4B0FF; --accent-soft: #2B2352; --accent-fg: #150B38; --chip: #272333; --sand: #2D2938;
+    --accent: #F2EFFA; --accent-hover: #FFFFFF; --accent-soft: #2B2552; --accent-fg: #14121A; --chip: #272333; --sand: #2D2938;
     --page: linear-gradient(165deg, #241C45 0%, #14121A 52%, #1E1822 100%);
-    --glass: rgba(30, 27, 39, .62); --glass-line: rgba(255, 255, 255, .14);
+    --soft: rgba(255, 255, 255, .09); --glass: rgba(30, 27, 39, .55); --glass-line: rgba(255, 255, 255, .14);
+  --btn: #F2EFFA; --btn-fg: #14121A; --hi: linear-gradient(90deg, #F0C09A, #D4E86A); --hi-fg: #17141F; --focus: #A78BFA;
     --stat: #7FD39A; --trace: #7FD39A;
     --c-cases: #5DBDB5; --c-ecg: #7FD39A; --c-abx: #E8B04A; --c-fluids: #7FB2E8; --c-calcs: #B7C97A; --c-review: #C3CAD2;
     --bar-bg: #EDE8DC; --bar-fg: #14181A; --bar-btn: #14181A; --bar-btn-fg: #EDE8DC;
@@ -64,7 +67,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 body { margin: 0; position: relative; color: var(--fg); font: 17px/1.5 var(--font-text); font-variant-numeric: tabular-nums; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: var(--accent); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 svg.icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 

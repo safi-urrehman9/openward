@@ -6,6 +6,7 @@ import { calcLink } from "./calc-link.js";
 import { weekStrip } from "../study.js";
 import { getMode, setMode, type Mode } from "../mode.js";
 import { wardHome } from "./ward.js";
+import { TOPICS } from "../topics.js";
 
 /** A decorative monitor trace for the greeting card: a fixed shape, not a reading of anything. */
 function traceSvg(doc: Document): SVGSVGElement {
@@ -61,7 +62,16 @@ export function homePage(ctx: Ctx): HTMLElement {
   const dashboard = (): HTMLElement[] => {
     if (getMode(ctx) === "ward") return wardView();
     const favs = byId(prefs.favourites()), recent = byId(prefs.recent()).filter((c) => !prefs.isFavourite(c.id));
+    const tile = (cap: string, big: string, small?: string) => h("div", { class: "duo-tile" }, h("span", { class: "cap" }, cap), h("strong", {}, big, small ? h("em", {}, ` ${small}`) : null));
+    const explore: Array<[string, string, string]> = [["#/cases", "Cases", "Neurology, one at a time"], ["#/ecg", "ECG", "Read a rhythm"], ["#/abx", "Antibiotics", "Regimens by condition"], ["#/drugs", "Drugs", "Doses, labels and sources"], ["#/fluids", "Fluids", "Maintenance, deficit, infusates"], ["#/calcs", "Calculators", `All ${CALCULATORS.length} scores and doses`]];
     return [
+      h("h2", { class: "hl", id: "study-hl" }, h("span", {}, "Learn one"), h("b", {}, "thing today")),
+      h("a", { href: "#/learn/curb65", class: "home-hero", id: "study-hero" },
+        h("span", { class: "cap" }, "CONTINUE"), h("strong", {}, "CURB-65"), h("span", { class: "s" }, "Read, try it, then a 3-question quiz"), h("span", { class: "open" }, "Open \u203a")),
+      h("div", { class: "duo" }, tile("ANSWERED", String(st.answers)), tile("TOPICS", String(TOPICS.length), "ready")),
+      h("section", { class: "explore", "aria-labelledby": "explore-h" }, h("h2", { id: "explore-h" }, "Explore"),
+        h("ul", { class: "explore-list" }, ...explore.map(([href, name, sub]) => h("li", {}, h("a", { href, class: "row-b" }, h("span", {}, h("b", {}, name), h("small", {}, sub)), h("span", { "aria-hidden": "true" }, "\u203a")))),
+          h("li", {}, h("a", { href: "#/about", class: "row-b" }, h("span", {}, h("b", {}, "Settings and about"), h("small", {}, "Day or Night, tour, privacy, your AI assistant")), h("span", { "aria-hidden": "true" }, "\u203a"))))),
       h("section", { class: "today", "aria-label": "Today", "data-tour": "today" },
         h("p", { class: "greet" }, greeting),
         h("p", { class: "date" }, now.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })),
@@ -99,7 +109,7 @@ export function homePage(ctx: Ctx): HTMLElement {
   };
   const modeBtns = new Map<Mode, HTMLButtonElement>();
   const syncMode = () => { const m = getMode(ctx); for (const [k, b] of modeBtns) b.setAttribute("aria-pressed", String(k === m)); };
-  const switchMode = (m: Mode) => { setMode(ctx, m); syncMode(); fill(box.value); };
+  const switchMode = (m: Mode) => { setMode(ctx, m); ctx.doc.getElementById("app")?.setAttribute("data-wmode", m); const t = ctx.doc.querySelector(".top .tagline"); if (t) t.textContent = m === "ward" ? "Ward round" : "Daily practice"; syncMode(); fill(box.value); ctx.doc.querySelectorAll(".tabs .tab[data-tab]").forEach((el) => { if (el.getAttribute("data-tab") !== "search") { if (el.getAttribute("data-tab") === m) el.setAttribute("aria-current", "page"); else el.removeAttribute("aria-current"); } }); };
   const modeSwitch = h("div", { class: "mode-switch", role: "group", "aria-label": "Home view" },
     ...([["ward", "On the ward"], ["study", "Study"]] as Array<[Mode, string]>).map(([m, label]) => {
       const b = h("button", { type: "button", class: "mode-btn", "data-mode": m, "aria-pressed": "false" }, label);

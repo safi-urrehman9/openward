@@ -6,6 +6,8 @@ Wardo is for the emergency ward and for daily practice by doctors and students, 
 
 `test/world.test.ts` ("design") fails the build if the stylesheet has a gradient outside the `--page` token, blur outside the tab bar and round top buttons, pill radii (999px), text shadows, or the eyebrow, tile or fade-up classes. `test/shell.test.ts` checks the tokens, a WCAG AA contrast pass over Day and Night, and the theme switch.
 
+**1.2 change, 18 Dec 2026 (reason first).** The owner rejected the 1.1 restyle ("looks bad") and named the Wardo working demo (artifact NiWeRWTWSen9tRotpHLuAW) as the exact reference. 1.2 therefore makes that demo the visual reference and sets these rules: primary buttons, the active tab and the mode switch are near-black pills (`--btn`, accent #0B0E14 in Day); the page gradient and the highlight gradient (`--hi`, used on the weight "Edit" chip and the chosen weight) are the only gradients; glass (blur) is allowed on the floating tab pill, the round buttons and the mode switch; phones have a three-tab bar (Ward, Search, Study) with the other areas reached from Study "Explore" and the search sheet, desktop keeps the six-tab rail; text is never below 12 px (the demo used 10 to 11 px; the phone check needs 12); touch targets stay 44 px. The solid orange Emergency block is kept. Pages other than Ward, Study and Learn only take the new tokens for now.
+
 ## Layout and flow
 
 - Top bar: the Wardo mark and name (links Home) and a menu button. The menu holds Study and review, Take the tour (the 3D world, now at #/world), About, Use with your AI assistant, and Screen look: Day, Night or Auto (saved on the device as `ow.theme`; unset or an old "monitor" value means Auto, "day" stays Day).

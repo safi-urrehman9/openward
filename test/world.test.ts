@@ -184,8 +184,8 @@ test("design: none of the template tells listed in DESIGN.md are in the styleshe
   const css = allCss();
   for (const bad of ["999px", "text-shadow", ".eyebrow", ".tile", ".rise"]) assert.ok(!css.includes(bad), `styles.css contains ${bad}`);
   // Style A allows two things, each in one place: the page gradient (the --page token) and glass on the tab bar and round top buttons.
-  assert.ok(!css.replace(/--page: linear-gradient\([^;]*;/g, "").includes("gradient("), "gradients only in the --page token");
-  for (const chunk of css.split("}")) if (chunk.includes("backdrop-filter: blur") && !chunk.includes("backdrop-filter: none")) assert.ok(chunk.includes(".tabs, .top-search, .menu-btn"), "glass only on the tab bar and round top buttons");
+  assert.ok(!css.replace(/--(?:page|hi): linear-gradient\([^;]*;/g, "").includes("gradient("), "gradients only in the --page and --hi tokens");
+  for (const chunk of css.split("}")) if (chunk.includes("backdrop-filter: blur") && !chunk.includes("backdrop-filter: none")) assert.ok(/\.tabs, \.top-search, \.menu-btn|\.mode-switch|\.tabs \{/.test(chunk), "glass only on the tab bar, the round top buttons and the mode switch");
   const page = readFileSync(new URL("../../app/src/pages/world.ts", import.meta.url), "utf8");
   assert.ok(!page.includes("eyebrow"), "no eyebrow labels above headings");
   assert.ok(!/class: "display" \}, "[^"]*", h\("br"\)/.test(page), "no two-line slogan headings");

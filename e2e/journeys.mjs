@@ -152,7 +152,7 @@ await journey("palette", async ({ page, vp, shot, fail }) => {
   if (await page.locator("#palette").count()) fail("palette left open after Enter");
   // from a drug page, mouse click on the top-bar / rail button, open a result by click
   await go(page, "/drugs/vancomycin");
-  await page.click(vp.width >= 1024 ? ".rail-search" : ".top-search");
+  await page.click(vp.width >= 1024 ? ".rail-search" : '.tabs [data-tab="search"]');
   await page.waitForSelector("#palette");
   await page.keyboard.type("meropenem");
   await page.waitForTimeout(100);
@@ -175,7 +175,7 @@ await journey("palette", async ({ page, vp, shot, fail }) => {
 // ---------------------------------------------------------------- tabs, rail vs bottom tabs
 await journey("tabs", async ({ page, vp, shot, fail }) => {
   await go(page, "/");
-  const tabs = [["Home", "#/"], ["Cases", "#/cases"], ["ECG", "#/ecg"], ["Antibiotics", "#/abx"], ["Fluids", "#/fluids"], ["Calculators", "#/calcs"]];
+  const tabs = vp.width >= 1024 ? [["Home", "#/"], ["Cases", "#/cases"], ["ECG", "#/ecg"], ["Antibiotics", "#/abx"], ["Fluids", "#/fluids"], ["Calculators", "#/calcs"]] : [["Ward", "#/"], ["Study", "#/"]];
   const sel = vp.width >= 1024 ? ".rail-tab" : ".tabs .tab";
   for (const [label, href] of tabs) {
     await page.locator(sel, { hasText: new RegExp(`^${label}$`) }).first().click();
@@ -183,7 +183,8 @@ await journey("tabs", async ({ page, vp, shot, fail }) => {
     await page.waitForSelector("#main h1");
     await shot(label.toLowerCase());
   }
-  // menu
+  // menu (on phones the menu button is on every screen except Home)
+  if (vp.width < 1024) await go(page, "/fluids");
   const menuBtn = page.locator(vp.width >= 1024 ? ".rail-menu" : ".menu-btn");
   await menuBtn.click();
   if ((await menuBtn.getAttribute("aria-expanded")) !== "true") fail("menu not expanded");
@@ -459,8 +460,8 @@ await journey("ecg", async ({ page, shot, fail }) => {
 
 // ---------------------------------------------------------------- menu: theme, about
 await journey("menu-theme-about", async ({ page, vp, shot, fail }) => {
-  await go(page, "/");
   const wide = vp.width >= 1024;
+  await go(page, wide ? "/" : "/fluids");
   await page.click(wide ? ".rail-menu" : ".menu-btn");
   const group = page.locator(wide ? "#rail-more .theme-seg" : "#theme-toggle");
   const attr = () => page.evaluate(() => document.documentElement.getAttribute("data-theme"));

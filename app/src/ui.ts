@@ -14,7 +14,7 @@ import { calcPage } from "./pages/calc.js";
 import { calcsPage } from "./pages/calcs-list.js";
 import { fluidsPage } from "./pages/fluids.js";
 import { aboutPage } from "./pages/about.js";
-import { getMode } from "./mode.js";
+import { getMode, setMode } from "./mode.js";
 
 export type { Env } from "./dom.js";
 export { APP_NAME, APP_VERSION } from "./dom.js";
@@ -44,7 +44,13 @@ export function mount(root: HTMLElement, env: Env) {
   const ctx: Ctx = { doc, env, h, study, prefs, icon, track: (p) => { pending.push(p); } };
   /** Opens the search palette (loaded on first use). The promise resolves once it is on screen. */
   const openSearch = (opener?: HTMLElement | null): Promise<void> => import("./palette.js").then((m) => m.openPalette(ctx, opener));
-  const { header, tabBar, rail } = createShell({ ...ctx, openSearch: (el) => void openSearch(el) });
+  const goMode = (m: "ward" | "study") => {
+    setMode(ctx, m);
+    const loc = doc.defaultView?.location;
+    if (loc && loc.hash !== "" && loc.hash !== "#/") loc.hash = "#/"; else void render("#/");
+  };
+  const { header, tabBar, rail, themeButton, installButton } = createShell({ ...ctx, openSearch: (el) => void openSearch(el), goMode, modeNow: () => getMode(ctx) });
+  ctx.look = () => themeButton(); ctx.install = () => installButton();
 
   // Keyboard: Ctrl or Cmd+K opens the palette anywhere. "/" jumps to the page's own search box when it has
   // one, otherwise opens the palette. Neither fires while typing in a field or when a dialog is open.
@@ -70,8 +76,10 @@ export function mount(root: HTMLElement, env: Env) {
     const title = route.view === "legal" ? ({ privacy: "Privacy policy", terms: "Terms of use", disclaimer: "Medical disclaimer" })[route.doc] : route.view === "calc" ? CALCULATORS.find((c) => c.id === route.id)!.name : route.view === "drugs" && route.mode === "page" ? route.id.replace(/-/g, " ").replace(/^./, (x) => x.toUpperCase()) : TITLES[route.view] ?? "";
     doc.title = title ? `${title} · ${APP_NAME}` : APP_NAME;
     root.setAttribute("data-view", route.view);
+    root.setAttribute("data-wmode", getMode(ctx));
+    const headTitle = route.view === "home" ? (getMode(ctx) === "ward" ? "Ward round" : "Daily practice") : title;
     const frame = (view: HTMLElement) => {
-      root.replaceChildren(h("a", { href: "#main", class: "skip-link", onclick: (e) => { e.preventDefault(); (doc.getElementById("main") as HTMLElement | null)?.focus(); } }, "Skip to content"), header(), rail(route.view), view, tabBar(route.view));
+      root.replaceChildren(h("a", { href: "#main", class: "skip-link", onclick: (e) => { e.preventDefault(); (doc.getElementById("main") as HTMLElement | null)?.focus(); } }, "Skip to content"), header(headTitle), rail(route.view), view, tabBar(route.view));
       view.setAttribute("tabindex", "-1");
     };
     if (route.view === "abx" || route.view === "ecg" || route.view === "cases" || route.view === "study" || route.view === "emergency" || route.view === "topic" || route.view === "world" || route.view === "drugs" || route.view === "legal") {

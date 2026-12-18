@@ -33,4 +33,7 @@ export interface Ctx {
   icon: (name: string, cls?: string) => SVGSVGElement;
   /** Registers a promise the current render waits for. */
   track: (p: Promise<unknown>) => void;
+  /** Set by the shell: the Day, Night, Auto control and the Install button, for the Settings section on the About page. */
+  look?: () => HTMLElement;
+  install?: () => HTMLElement;
 }

@@ -35,20 +35,38 @@ test("shell: routes for the six tabs; a fresh visit opens Home", () => {
   assert.deepEqual(decodeRoute("#/world"), { view: "world" });
 });
 
-test("shell: every screen has the top bar and the same six tabs, with the current one marked", async () => {
+test("shell: every screen has the top bar and the same three tabs (Ward, Search, Study), with the current one marked", async () => {
   const { doc, app } = setup();
-  const want = ["#/", "#/cases", "#/ecg", "#/abx", "#/fluids", "#/calcs"];
-  for (const [hash, active] of [["#/", "home"], ["#/calcs", "calcs"], ["#/c/gcs", "calcs"], ["#/fluids", "fluids"], ["#/abx", "abx"], ["#/ecg", "ecg"], ["#/cases", "cases"], ["#/about", null], ["#/study", null]] as const) {
+  for (const [hash, active] of [["#/", "study"], ["#/calcs", "study"], ["#/c/gcs", "study"], ["#/fluids", "study"], ["#/abx", "study"], ["#/ecg", "study"], ["#/cases", "study"], ["#/about", "study"], ["#/study", "study"], ["#/emergency", "ward"]] as const) {
     await app.render(hash);
     const tabs = doc.querySelector("nav.tabs")!;
     assert.ok(tabs, `tab bar on ${hash}`);
-    assert.deepEqual([...tabs.querySelectorAll("a")].map((a) => a.getAttribute("href")), want);
+    assert.deepEqual([...tabs.querySelectorAll(".tab")].map((a) => a.getAttribute("data-tab")), ["ward", "search", "study"]);
+    assert.deepEqual([...tabs.querySelectorAll("a")].map((a) => a.getAttribute("href")), ["#/", "#/"]);
     const current = [...tabs.querySelectorAll('[aria-current="page"]')].map((a) => a.getAttribute("data-tab"));
-    assert.deepEqual(current, active ? [active] : [], `current tab on ${hash}`);
+    assert.deepEqual(current, [active], `current tab on ${hash}`);
     assert.equal(doc.querySelector(".top .brand")!.textContent, "Wardo");
     assert.ok(doc.querySelector(".top .tagline"));
   }
 });
+
+test("shell: the Ward and Study tabs switch Home between the two modes; Search opens the palette", async () => {
+  const { doc, app } = setup();
+  await app.render("#/");
+  assert.equal(doc.querySelector(".top .tagline")!.textContent, "Daily practice");
+  (doc.querySelector('.tabs [data-tab="ward"]') as HTMLElement).click();
+  await new Promise((r) => setTimeout(r, 20));
+  assert.ok(doc.getElementById("ward-rail"));
+  assert.equal(doc.querySelector(".top .tagline")!.textContent, "Ward round");
+  assert.equal(doc.querySelector('.tabs [data-tab="ward"]')!.getAttribute("aria-current"), "page");
+  (doc.querySelector('.tabs [data-tab="study"]') as HTMLElement).click();
+  await new Promise((r) => setTimeout(r, 20));
+  assert.ok(doc.getElementById("study-hero"));
+  (doc.querySelector('.tabs [data-tab="search"]') as HTMLElement).click();
+  await new Promise((r) => setTimeout(r, 50));
+  assert.ok(doc.getElementById("palette"));
+});
+
 
 test("shell: the menu opens and closes, holds Study, the tour and About, and keeps the light-screens choice on this device", async () => {
   const { doc, app, store } = setup();
@@ -181,7 +199,7 @@ test("calc page: a number being typed is flagged only once the field is left", a
 test("design: 1.1 Lavender (style A) tokens are in the stylesheet, with a Night alternative that follows the device", () => {
   const css = allCss();
   assert.match(css, /--bg: #F1EDFA/);
-  assert.match(css, /--accent: #5B35E0/);
+  assert.match(css, /--accent: #0B0E14/);
   assert.match(css, /--page: linear-gradient\(165deg, #DCD3FF 0%, #E9F4DC 48%, #FFE3D0 100%\)/);
   assert.match(css, /\[data-theme="night"\]/);
   assert.match(css, /prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme\]\)/, "Night follows the device when the user has not chosen");

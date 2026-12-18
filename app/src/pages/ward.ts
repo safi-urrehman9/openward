@@ -7,15 +7,15 @@ import { calculate, CALCULATORS } from "../../../src/calc.js";
 import type { Ctx } from "../dom.js";
 import { patient } from "../session.js";
 
-interface Situation { id: string; title: string; sub: string }
+interface Situation { id: string; title: string; sub: string; mark: string }
 /** A situation opens the one calculator a clinician reaches for first. Cards whose calculator is missing are left out. */
 export const SITUATIONS: Situation[] = [
-  { id: "tenecteplase-stroke", title: "Stroke", sub: "Thrombolysis dose" },
-  { id: "status-epilepticus", title: "Seizure", sub: "Status epilepticus doses" },
-  { id: "gcs", title: "Low consciousness", sub: "Glasgow Coma Scale" },
-  { id: "qsofa", title: "Sepsis", sub: "qSOFA screen" },
-  { id: "heart-score", title: "Chest pain", sub: "HEART score" },
-  { id: "snakebite-asv", title: "Snake bite", sub: "Antivenom guide" },
+  { id: "tenecteplase-stroke", title: "Stroke", sub: "Thrombolysis dose", mark: "▲" },
+  { id: "status-epilepticus", title: "Seizure", sub: "Status epilepticus doses", mark: "≈" },
+  { id: "gcs", title: "Low consciousness", sub: "Glasgow Coma Scale", mark: "◎" },
+  { id: "qsofa", title: "Sepsis", sub: "qSOFA screen", mark: "◈" },
+  { id: "heart-score", title: "Chest pain", sub: "HEART score", mark: "♡" },
+  { id: "snakebite-asv", title: "Snake bite", sub: "Antivenom guide", mark: "~" },
 ];
 
 export const WEIGHT_MIN = 1, WEIGHT_MAX = 300;
@@ -37,12 +37,21 @@ export function wardHome(ctx: Ctx): HTMLElement {
       const pv = h("span", { class: "sit-preview" });
       if (s.id === "tenecteplase-stroke") preview = pv;
       return h("a", { href: `#/c/${s.id}`, class: "sit", role: "listitem", "data-situation": s.id, "data-em": `#/c/${s.id}` },
+        h("span", { class: "sit-mark", "aria-hidden": "true" }, s.mark),
+        h("span", { class: "sit-text" },
         h("span", { class: "sit-title" }, s.title),
-        h("span", { class: "sit-sub" }, s.sub), pv);
+        h("span", { class: "sit-sub" }, s.sub), pv));
     }));
+  const dots = h("div", { class: "ward-dots", "aria-hidden": "true" }, ...cards.map((_, i) => h("i", { class: i === 0 ? "on" : "" })));
+  rail.addEventListener("scroll", () => {
+    const f = rail.firstElementChild as HTMLElement | null;
+    const n = Math.min(cards.length - 1, Math.round(rail.scrollLeft / ((f?.offsetWidth ?? 0) + 12 || 1)));
+    [...dots.children].forEach((d, i) => d.classList.toggle("on", i === n));
+  }, { passive: true });
+
   const sync = () => {
     const w = patient.get().weightKg;
-    weightBtn.replaceChildren(h("span", { class: "w-label" }, "Weight"), h("strong", { class: "w-val" }, w ? `${w} kg` : "Not set"), h("span", { class: "w-edit" }, w ? "Change" : "Set"));
+    weightBtn.replaceChildren(h("span", { class: "w-label" }, "Weight"), h("strong", { class: "w-val" }, w ? `${w} kg` : "Not set"), h("span", { class: "w-edit" }, w ? "Edit" : "Set"));
     const p = strokePreview(w);
     preview?.replaceChildren(...(p ? [h("strong", {}, `${p.mg} mg`), h("span", {}, ` for ${w} kg`)] : [h("span", { class: "dim" }, w ? "Weight outside 30 to 300 kg" : "Set the weight for the dose")]));
   };
@@ -50,8 +59,8 @@ export function wardHome(ctx: Ctx): HTMLElement {
   const stop = patient.subscribe(sync);
   const root = h("section", { class: "ward-home", "aria-labelledby": "ward-h" },
     h("h2", { id: "ward-h", class: "ward-q" }, h("span", {}, "What is"), h("strong", {}, "happening?")),
-    weightBtn, rail,
-    h("p", { class: "hint ward-hint" }, "Swipe the cards. Search is above."),
+    weightBtn, rail, dots,
+    h("p", { class: "hint ward-hint" }, "Swipe the cards. Search is in the bar below."),
     h("a", { href: "#/emergency", class: "em-all", id: "em-all" }, icon("emerg"), h("span", {}, "All emergency tools"), h("span", { "aria-hidden": "true" }, "\u203a")));
   // The subscription ends with the page: the next render replaces this element, so a stale update finds nothing.
   void stop;

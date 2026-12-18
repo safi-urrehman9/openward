@@ -12,6 +12,8 @@ const ICONS: Record<string, string> = {
   calcs: "M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M8 7h8v3H8z M8 14h1 M11.5 14h1 M15 14h1 M8 17.5h1 M11.5 17.5h1 M15 17.5h1",
   emerg: "M12 3.5l9.5 16.5h-19z M12 10v4.5 M12 17.2v.3",
   menu: "M4 7h16M4 12h16M4 17h16",
+  ward: "M2 12h4l2-5 4 10 3-8 2 3h5",
+  study: "M5 4.5h9.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z M8 4.5V20",
   plus: "M12 6.5v11M6.5 12h11",
   search: "M10.5 4a6.5 6.5 0 1 1 0 13a6.5 6.5 0 0 1 0-13z M15.5 15.5L20 20",
 };
@@ -42,12 +44,12 @@ export function showUpdateToast(doc: Document, h: Ctx["h"], reload: () => void):
   return bar;
 }
 
-export function createShell({ doc, env, h, icon, openSearch }: Pick<Ctx, "doc" | "env" | "h" | "icon"> & { openSearch: (opener: HTMLElement) => void }) {
+export function createShell({ doc, env, h, icon, openSearch, goMode, modeNow }: Pick<Ctx, "doc" | "env" | "h" | "icon"> & { openSearch: (opener: HTMLElement) => void; goMode: (m: "ward" | "study") => void; modeNow: () => "ward" | "study" }) {
   /** Screen look: Day (default paper), Night (warm dark) or Auto (follows the device). Kept on this device.
    *  Older versions stored "day" (Day) or "monitor" (the dark default); "day" stays Day, anything else is Auto. */
   const THEME_KEY = "ow.theme";
   type Look = "day" | "night" | "auto";
-  const THEME_COLOR = { day: "#FAF5EA", night: "#14181A" };
+  const THEME_COLOR = { day: "#F1EDFA", night: "#14121A" };
   let lookNow: Look | null = null; // this visit's choice, used when storage is blocked
   const readLook = (): Look => {
     if (lookNow) return lookNow;
@@ -100,7 +102,7 @@ export function createShell({ doc, env, h, icon, openSearch }: Pick<Ctx, "doc" |
     return b;
   };
 
-  function header(): HTMLElement {
+  function header(title = ""): HTMLElement {
     const menu = h("div", { id: "menu", class: "menu", hidden: true }, menuLinks("More", true), themeButton("theme-toggle"), installButton(),
       h("p", { class: "menu-note" }, "Free for everyone. Nothing you type leaves this device."));
     const btn = h("button", { type: "button", class: "menu-btn", "aria-label": "Menu", "aria-expanded": "false", "aria-controls": "menu", "data-tour": "menu" }, icon("menu"));
@@ -114,16 +116,25 @@ export function createShell({ doc, env, h, icon, openSearch }: Pick<Ctx, "doc" |
     return h("header", { class: "top" },
       h("a", { href: "#/", class: "brand-link", "aria-label": `${APP_NAME} home` },
         h("span", { class: "mark" }, icon("plus")),
-        h("span", { class: "brand-text" }, h("span", { class: "brand" }, APP_NAME), h("span", { class: "tagline" }, "Free clinical tools, offline"))),
+        h("span", { class: "brand-text" }, h("span", { class: "brand" }, APP_NAME), h("span", { class: "tagline" }, title || "Free clinical tools, offline"))),
       h("div", { class: "top-actions" }, h("a", { href: "#/emergency", class: "top-emerg", "data-emerg": "top" }, icon("emerg"), h("span", {}, "Emergency")), find, btn), menu);
   }
 
   const TABS: Array<[string, string, string]> = [["home", "#/", "Home"], ["cases", "#/cases", "Cases"], ["ecg", "#/ecg", "ECG"], ["abx", "#/abx", "Antibiotics"], ["fluids", "#/fluids", "Fluids"], ["calcs", "#/calcs", "Calculators"]];
   const activeTab = (view: string) => (view === "calc" ? "calcs" : view === "drugs" ? "abx" : view);
+  /** Phone bar: three round-edged tabs. Ward and Study are the two halves of Home (the same switch as on Home); Search opens the palette. */
   function tabBar(view: string): HTMLElement {
-    const active = activeTab(view);
-    return h("nav", { class: "tabs", "aria-label": "Sections" }, ...TABS.map(([key, href, label]) =>
-      h("a", { href, class: "tab", "data-tab": key, "aria-current": key === active ? "page" : undefined }, icon(key), h("span", {}, label))));
+    const mode = modeNow();
+    const wardOn = view === "emergency" || (view === "home" && mode === "ward");
+    const studyOn = !wardOn && view !== "search";
+    const tab = (key: string, label: string, on: boolean) => {
+      const el = h("a", { href: "#/", class: "tab", "data-tab": key, "aria-current": on ? "page" : undefined }, icon(key === "ward" ? "ward" : "study"), h("span", {}, label));
+      el.addEventListener("click", (e) => { e.preventDefault(); goMode(key as "ward" | "study"); });
+      return el;
+    };
+    const find = h("button", { type: "button", class: "tab", "data-tab": "search", "aria-label": "Search", "aria-keyshortcuts": "/ Control+K Meta+K" }, icon("search"), h("span", {}, "Search"));
+    find.addEventListener("click", () => openSearch(find));
+    return h("nav", { class: "tabs", "aria-label": "Sections" }, tab("ward", "Ward", wardOn), find, tab("study", "Study", studyOn));
   }
 
   /** The left rail, shown from 1024 px instead of the top bar and the bottom tabs. */
@@ -146,5 +157,5 @@ export function createShell({ doc, env, h, icon, openSearch }: Pick<Ctx, "doc" |
       h("div", { class: "rail-foot" }, more, menuBtn));
   }
 
-  return { header, tabBar, rail };
+  return { header, tabBar, rail, themeButton, installButton };
 }

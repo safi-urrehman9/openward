@@ -214,9 +214,9 @@ test("menu: both Day/Night/Auto groups stay in step, and an old stored value mig
   groups[1].querySelector<HTMLElement>('[data-look="night"]')!.click();
   assert.equal(doc.documentElement.getAttribute("data-theme"), "night");
   for (const g of groups) assert.deepEqual([...g.querySelectorAll(".theme-opt")].map((b) => b.getAttribute("aria-pressed")), ["false", "true", "false"]);
-  assert.deepEqual([...doc.querySelectorAll('meta[name="theme-color"]')].map((m) => m.getAttribute("content")), ["#14181A", "#14181A"]);
+  assert.deepEqual([...doc.querySelectorAll('meta[name="theme-color"]')].map((m) => m.getAttribute("content")), ["#14121A", "#14121A"]);
   groups[0].querySelector<HTMLElement>('[data-look="auto"]')!.click();
-  assert.deepEqual([...doc.querySelectorAll('meta[name="theme-color"]')].map((m) => m.getAttribute("content")), ["#FAF5EA", "#14181A"]);
+  assert.deepEqual([...doc.querySelectorAll('meta[name="theme-color"]')].map((m) => m.getAttribute("content")), ["#F1EDFA", "#14121A"]);
 });
 
 test("theme: a stored 'day' stays Day; the old 'monitor' value and unset both mean Auto", async () => {

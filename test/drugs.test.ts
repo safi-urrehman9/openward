@@ -113,7 +113,7 @@ test("drugs: a held dose lists every source's number and never shows one as the 
   assert.match(page.querySelector("#drug-counts")!.textContent!, new RegExp(`^${c.agree} agree, ${c.disagree + c["single-source"] + c.partial} held`));
   assert.match(page.querySelector("#drug-review")!.textContent!, /Unreviewed/);
   assert.ok(page.textContent!.includes(DISCLAIMER));
-  assert.equal(doc.querySelector('.tabs a[aria-current="page"]')!.getAttribute("data-tab"), "abx");
+  assert.equal(doc.querySelector('.tabs a[aria-current="page"]')!.getAttribute("data-tab"), "study");
 });
 
 test("drugs: every page renders, held rows are held, and the kidney section links the CrCl calculator", async () => {

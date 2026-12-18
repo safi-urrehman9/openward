@@ -3,7 +3,7 @@ import { CALCULATORS, DATA_VERSION, DISCLAIMER } from "../../../src/calc.js";
 import { APP_NAME, APP_VERSION, type Ctx } from "../dom.js";
 import { CONNECTOR_URL } from "../model.js";
 
-export function aboutPage({ h, env }: Ctx): HTMLElement {
+export function aboutPage({ h, env, look, install }: Ctx): HTMLElement {
   const copyNote = h("p", { class: "visually-hidden", role: "status", "aria-live": "polite" });
   const copyBtn = h("button", { type: "button", id: "connector-copy" }, "Copy address");
   copyBtn.addEventListener("click", () => { env.copy(CONNECTOR_URL).then(() => { copyNote.textContent = "Address copied"; copyBtn.textContent = "Copied"; }, () => { copyNote.textContent = "Could not copy. Select the address and copy it."; }); });
@@ -12,6 +12,11 @@ export function aboutPage({ h, env }: Ctx): HTMLElement {
   return h("main", { id: "main", class: "about" },
     h("h1", {}, `About ${APP_NAME}`),
     h("p", { class: "lede" }, "Clinical scores, dose tools, drug pages, ECG strips and practice cases for the ward, the emergency department and study. Every number comes from a named guideline, drug label or paper. It works offline."),
+    sec("settings", "Settings",
+      look ? look() : null,
+      install ? install() : null,
+      h("a", { href: "#/study", class: "row-b" }, h("span", {}, h("b", {}, "Study and review")), h("span", { "aria-hidden": "true" }, "\u203a")),
+      h("a", { href: "#/world", class: "row-b" }, h("span", {}, h("b", {}, "Take the tour")), h("span", { "aria-hidden": "true" }, "\u203a"))),
     sec("privacy", "Privacy",
       h("ul", { class: "plain-list" },
         h("li", {}, "No accounts, no analytics, no cookies."),

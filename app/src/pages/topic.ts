@@ -6,7 +6,7 @@
 import { calculate, CALCULATORS, DISCLAIMER, getCitation, type CalculatorSpec } from "../../../src/calc.js";
 import type { Ctx } from "../dom.js";
 
-export const TOPICS = ["curb65", "qsofa", "news2", "gcs", "nihss", "heart-score", "wells-pe"];
+export { TOPICS } from "../topics.js";
 
 /** CURB-65's five criteria and a representative reading that meets or misses each one (urea in mmol/L). */
 const CURB: Array<{ key: string; label: string; yes: Record<string, unknown>; no: Record<string, unknown> }> = [
@@ -123,9 +123,10 @@ export function topicPage(ctx: Ctx, id: string): HTMLElement {
     if (tabs[i] !== tab) { tab = tabs[i]; draw(); }
   });
   draw();
+  const full = spec.name.replace(/ \(.*\)$/, ""), cut = full.lastIndexOf(" ");
   return h("main", { id: "main", class: "topic" },
-    h("a", { href: "#/study", class: "topic-back" }, "\u2039 Study"),
-    h("h1", {}, spec.name.replace(/ \(.*\)$/, "")),
+    h("a", { href: "#/study", class: "topic-back", "aria-label": "Back to Study" }, "\u2039"),
+    h("h1", {}, ...(cut < 0 ? [full] : [`${full.slice(0, cut)} `, h("b", {}, full.slice(cut + 1))])),
     bar, body,
     h("p", { class: "disclaimer" }, DISCLAIMER));
 }

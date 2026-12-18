@@ -75,8 +75,8 @@ test("tap budget: Emergency is one link from any screen, any tile is one link to
     const rail = doc.querySelector('a.rail-emerg[href="#/emergency"]');
     assert.ok(top && rail, `emergency link on ${hash}`);
   }
-  assert.equal(doc.querySelectorAll(".tabs a.tab").length, 6);
-  assert.equal(doc.querySelector(".tabs a.tab")!.textContent, "Home");
+  assert.equal(doc.querySelectorAll(".tabs .tab").length, 3);
+  assert.equal(doc.querySelector(".tabs .tab")!.textContent, "Ward");
   assert.equal(doc.querySelector(".menu nav a")!.getAttribute("href"), "#/emergency");
   assert.equal(doc.querySelector(".rail > a:nth-child(2)")!.getAttribute("href"), "#/emergency");
   // Home on the ward: every emergency tile is a plain link to its calculator or guide.

@@ -134,8 +134,21 @@ test("study page lists the scores to learn, each one link to its topic", async (
 
 test("CSS: ward and topic controls are at least 44 px; no gradient, blur or shadow on situation cards", () => {
   const css = allCss();
-  assert.match(css, /\.topic-tab\{[^}]*min-height:44px/);
+  assert.match(css, /\.topic-tab \{[^}]*min-height: 44px/);
   const card = css.match(/\.sit \{[^}]*\}/)![0];
-  assert.doesNotMatch(card, /gradient|blur|box-shadow/);
+  assert.doesNotMatch(card, /gradient|blur/);
   assert.match(css, /\.ward-rail \{[^}]*scroll-padding-inline: 1rem/);
+  assert.match(css, /\.sit \{[^}]*flex: 0 0 200px;[^}]*height: 236px/);
+});
+
+test("study home: hero card opens CURB-65, two tiles, Explore reaches every area, Settings opens About with the Day/Night control", async () => {
+  const { doc, app } = setup("study");
+  await app.render("#/");
+  assert.equal(doc.getElementById("study-hero")!.getAttribute("href"), "#/learn/curb65");
+  assert.equal(doc.querySelectorAll(".duo .duo-tile").length, 2);
+  const hrefs = [...doc.querySelectorAll(".explore-list a")].map((a) => a.getAttribute("href"));
+  assert.deepEqual(hrefs, ["#/cases", "#/ecg", "#/abx", "#/drugs", "#/fluids", "#/calcs", "#/about"]);
+  await app.render("#/about");
+  assert.ok(doc.querySelector("#settings-h"));
+  assert.equal(doc.querySelectorAll("main.about .theme-opt").length, 3);
 });

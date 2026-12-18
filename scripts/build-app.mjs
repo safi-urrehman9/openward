@@ -76,7 +76,7 @@ function splashPng(w, h, icon) {
 mkdirSync(join(out, "icons"), { recursive: true });
 const icon512 = decode(brand("icon-512.png")), maskable512 = decode(brand("maskable-512.png"));
 const maskable192 = encode(192, 192, (x, y) => sample(maskable512, (x - 0.5) / 192, (y - 0.5) / 192, (x + 0.5) / 192, (y + 0.5) / 192));
-for (const [from, to] of [["icon-192.png", "icon-192.png"], ["icon-512.png", "icon-512.png"], ["maskable-512.png", "maskable-512.png"], ["apple-touch-icon.png", "apple-touch-icon.png"], ["favicon-16.png", "favicon-16.png"], ["favicon-32.png", "favicon-32.png"], ["favicon-48.png", "favicon-48.png"]]) writeFileSync(join(out, "icons", to), brand(from));
+for (const [from, to] of [["icon-192.png", "icon-192.png"], ["icon-512.png", "icon-512.png"], ["maskable-512.png", "maskable-512.png"], ["apple-touch-icon.png", "apple-touch-icon.png"], ["favicon-3d-16.png", "favicon-16.png"], ["favicon-3d-32.png", "favicon-32.png"], ["favicon-3d-48.png", "favicon-48.png"], ["favicon-3d-64.png", "favicon-64.png"], ["favicon-3d-180.png", "favicon-180.png"], ["favicon-3d.ico", "favicon.ico"]]) writeFileSync(join(out, "icons", to), brand(from));
 writeFileSync(join(out, "icons", "maskable-192.png"), maskable192);
 // Portrait phones, device pixels. index.html names each one with a media query for its CSS size and pixel ratio.
 for (const [w, h] of [[1320, 2868], [1206, 2622], [1290, 2796], [1179, 2556], [1284, 2778], [1170, 2532], [1125, 2436], [1242, 2688], [828, 1792], [1242, 2208], [750, 1334]]) writeFileSync(join(out, "icons", `splash-${w}x${h}.png`), splashPng(w, h, icon512));
