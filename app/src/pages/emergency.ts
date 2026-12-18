@@ -44,19 +44,6 @@ export function tileBlock(ctx: Ctx, compact = false): HTMLElement {
   }));
 }
 
-/** The six tools Home shows on the ward, in the order a stroke, coma or sepsis call needs them. */
-export const URGENT_IDS = ["nihss", "gcs", "status-epilepticus", "thrombolysis-checklist", "qsofa", "news2"];
-
-/** Home's short list: the urgent tiles that exist, then a link to every emergency tool. */
-export function urgentBlock(ctx: Ctx): HTMLElement {
-  const { h } = ctx;
-  const tiles = URGENT_IDS.flatMap((id) => emergencyTiles().filter((t) => t.href === `#/c/${id}`));
-  return h("div", { class: "em-block compact urgent" },
-    h("h2", { class: "em-group", id: "em-urgent-h" }, "Most urgent"),
-    h("ul", { class: "em-tiles", "aria-labelledby": "em-urgent-h" }, ...tiles.map((t) => h("li", {}, h("a", { href: t.href, class: "em-tile", "data-em": t.href }, h("span", {}, t.label))))),
-    h("a", { href: "#/emergency", class: "em-all", id: "em-all" }, h("span", {}, "All emergency tools"), h("span", { "aria-hidden": "true" }, "\u203a")));
-}
-
 /** The last three tools opened (calculator ids only, from the same list Home and search use). Empty on a first visit. */
 export function lastUsed(ctx: Ctx): HTMLElement {
   const { h, prefs } = ctx;
@@ -68,19 +55,7 @@ export function lastUsed(ctx: Ctx): HTMLElement {
       : h("p", { class: "em-empty" }, "Tools you open appear here. Pick one below to start."));
 }
 
-/** Ward or Study, kept on this device. Study when nothing is saved. */
-export const MODE_KEY = "ow.mode";
-export type Mode = "ward" | "study";
-const session = new WeakMap<Document, Mode>();
-export function getMode(ctx: Ctx): Mode {
-  const mem = session.get(ctx.doc);
-  if (mem) return mem;
-  try { return ctx.env.storage?.getItem(MODE_KEY) === "ward" ? "ward" : "study"; } catch { return "study"; }
-}
-export function setMode(ctx: Ctx, m: Mode): void {
-  session.set(ctx.doc, m);
-  try { ctx.env.storage?.setItem(MODE_KEY, m); } catch { /* blocked: the choice lasts this visit */ }
-}
+export { MODE_KEY, getMode, setMode, type Mode } from "../mode.js";
 
 export function emergencyPage(ctx: Ctx): HTMLElement {
   const { h } = ctx;

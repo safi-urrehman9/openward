@@ -16,11 +16,11 @@ function setup(store = new Map<string, string>()) {
   return { doc, app, store };
 }
 
-test("ward home: search, six urgent tiles, a link to all emergency tools", async () => {
+test("ward home: search, the situation rail with six cards, a link to all emergency tools", async () => {
   const { doc, app } = setup(new Map([["ow.mode", "ward"]]));
   await app.render("#/");
   assert.ok(doc.getElementById("search"));
-  assert.equal(doc.querySelectorAll("#home-list a.em-tile").length, 6);
+  assert.equal(doc.querySelectorAll("#ward-rail a.sit").length, 6);
   assert.equal(doc.getElementById("em-all")!.getAttribute("href"), "#/emergency");
   assert.equal(doc.getElementById("em-all")!.textContent!.replace("\u203a", ""), "All emergency tools");
 });

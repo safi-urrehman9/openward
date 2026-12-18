@@ -14,7 +14,7 @@ import { calcPage } from "./pages/calc.js";
 import { calcsPage } from "./pages/calcs-list.js";
 import { fluidsPage } from "./pages/fluids.js";
 import { aboutPage } from "./pages/about.js";
-import { emergencyPage, getMode } from "./pages/emergency.js";
+import { getMode } from "./mode.js";
 
 export type { Env } from "./dom.js";
 export { APP_NAME, APP_VERSION } from "./dom.js";
@@ -66,7 +66,7 @@ export function mount(root: HTMLElement, env: Env) {
     recordLast(env.storage, hash);
     const mine = ++renderCount;
     pending = [];
-    const TITLES: Record<string, string> = { home: "", emergency: "On the ward", calcs: "Calculators", fluids: "Fluids", about: "About", abx: "Antibiotic guide", ecg: "ECG simulator", cases: "Neurology cases", study: "Study", world: "Tour", drugs: "Drugs" };
+    const TITLES: Record<string, string> = { home: "", emergency: "On the ward", calcs: "Calculators", fluids: "Fluids", about: "About", abx: "Antibiotic guide", ecg: "ECG simulator", cases: "Neurology cases", study: "Study", topic: "Learn", world: "Tour", drugs: "Drugs" };
     const title = route.view === "legal" ? ({ privacy: "Privacy policy", terms: "Terms of use", disclaimer: "Medical disclaimer" })[route.doc] : route.view === "calc" ? CALCULATORS.find((c) => c.id === route.id)!.name : route.view === "drugs" && route.mode === "page" ? route.id.replace(/-/g, " ").replace(/^./, (x) => x.toUpperCase()) : TITLES[route.view] ?? "";
     doc.title = title ? `${title} · ${APP_NAME}` : APP_NAME;
     root.setAttribute("data-view", route.view);
@@ -74,20 +74,19 @@ export function mount(root: HTMLElement, env: Env) {
       root.replaceChildren(h("a", { href: "#main", class: "skip-link", onclick: (e) => { e.preventDefault(); (doc.getElementById("main") as HTMLElement | null)?.focus(); } }, "Skip to content"), header(), rail(route.view), view, tabBar(route.view));
       view.setAttribute("tabindex", "-1");
     };
-    if (route.view === "abx" || route.view === "ecg" || route.view === "cases" || route.view === "study" || route.view === "world" || route.view === "drugs" || route.view === "legal") {
+    if (route.view === "abx" || route.view === "ecg" || route.view === "cases" || route.view === "study" || route.view === "emergency" || route.view === "topic" || route.view === "world" || route.view === "drugs" || route.view === "legal") {
       frame(h("main", { id: "main", "aria-busy": "true" }, h("p", { class: "lede" }, "Loading…")));
       let view: HTMLElement;
       try {
-        view = route.view === "legal" ? (await import("./pages/legal.js")).legalPage(ctx, route.doc) : route.view === "drugs" ? (await import("./pages/drugs.js")).drugsPage(ctx, route) : route.view === "world" ? (await import("./pages/world.js")).worldPage(ctx) : route.view === "abx" ? (await import("./pages/abx.js")).abxPage(ctx, route.q) : route.view === "cases" ? (await import("./pages/cases.js")).casesPage(ctx, route.id) : route.view === "study" ? (await import("./pages/study.js")).studyPage(ctx) : (await import("./pages/ecg.js")).ecgPage(ctx, route);
+        view = route.view === "legal" ? (await import("./pages/legal.js")).legalPage(ctx, route.doc) : route.view === "drugs" ? (await import("./pages/drugs.js")).drugsPage(ctx, route) : route.view === "world" ? (await import("./pages/world.js")).worldPage(ctx) : route.view === "abx" ? (await import("./pages/abx.js")).abxPage(ctx, route.q) : route.view === "cases" ? (await import("./pages/cases.js")).casesPage(ctx, route.id) : route.view === "study" ? (await import("./pages/study.js")).studyPage(ctx) : route.view === "topic" ? (await import("./pages/topic.js")).topicPage(ctx, route.id) : route.view === "emergency" ? (await import("./pages/emergency.js")).emergencyPage(ctx) : (await import("./pages/ecg.js")).ecgPage(ctx, route);
       } catch {
         view = h("main", { id: "main" }, h("p", { class: "warn caution", role: "alert" }, "This page could not load. Check your connection once, then it works offline."));
       }
-      if (mine === renderCount) frame(view);
+      if (mine === renderCount) { frame(view); if (route.view === "emergency") doc.getElementById("em-search")?.focus(); }
       return;
     }
-    const view = route.view === "calc" ? calcPage(ctx, route.id, route.raw) : route.view === "emergency" ? emergencyPage(ctx) : route.view === "about" ? aboutPage(ctx) : route.view === "calcs" ? calcsPage(ctx) : route.view === "fluids" ? fluidsPage(ctx) : homePage(ctx);
+    const view = route.view === "calc" ? calcPage(ctx, route.id, route.raw) : route.view === "about" ? aboutPage(ctx) : route.view === "calcs" ? calcsPage(ctx) : route.view === "fluids" ? fluidsPage(ctx) : homePage(ctx);
     frame(view);
-    if (route.view === "emergency") doc.getElementById("em-search")?.focus();
     await Promise.all(pending.map((p) => p.catch(() => undefined)));
     if (route.view === "home" && mine === renderCount && getMode(ctx) !== "ward") void import("./tour.js").then((m) => { if (mine === renderCount) m.startTour(ctx); });
   }

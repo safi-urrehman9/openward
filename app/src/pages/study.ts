@@ -1,5 +1,6 @@
 /** Study page: what is due for review, progress, bookmarks and a backup, all from this device. */
-import { DISCLAIMER } from "../../../src/calc.js";
+import { CALCULATORS, DISCLAIMER } from "../../../src/calc.js";
+import { TOPICS } from "./topic.js";
 import { Prefs } from "../model.js";
 import type { Ctx } from "../dom.js";
 import { INTERVALS, LEARNED_BOX, progress, whenText } from "../study.js";
@@ -101,6 +102,8 @@ export function studyPage({ h, env, study }: Ctx): HTMLElement {
     dueList,
     startBar,
     nextUp ? h("p", { class: "hint", id: "study-next" }, `Next item comes back ${whenText(study.daysUntil(nextUp[1]))}.`) : null,
+    h("h2", {}, "Learn a score"),
+    h("ul", { class: "calcs", id: "study-topics" }, ...TOPICS.flatMap((id) => { const c = CALCULATORS.find((x) => x.id === id); return c ? [h("li", {}, h("a", { href: `#/learn/${id}`, class: "calc-link", "data-topic": id }, h("span", { class: "name" }, c.name.replace(/ \(.*\)$/, "")), h("span", { class: "sub" }, id === "curb65" ? "Learn, try it, 3-question quiz" : "Learn")))] : []; })),
     h("h2", {}, "Your progress"),
     quiet,
     progressTable,

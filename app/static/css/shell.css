@@ -113,11 +113,11 @@ main[tabindex]:focus, main[tabindex]:focus-visible { outline: none; }
 html { scroll-padding-bottom: calc(var(--tabs-h) + 1.5rem + env(safe-area-inset-bottom)); }
 
 /* ---- Emergency: a filled warm chip, icon and word, 48 px or more, in both themes ---- */
-.top .top-emerg, .rail .rail-emerg { background: var(--emerg-bg); border: 2px solid var(--emerg-bg); color: var(--emerg-fg); font-weight: 700; border-radius: var(--r-ctl); min-height: 48px; }
+.top .top-emerg, .rail .rail-emerg { background: var(--emerg-bg); border: 2px solid var(--emerg-ring); color: var(--emerg-fg); font-weight: 800; border-radius: var(--r-ctl); min-height: 48px; }
 .top .top-emerg svg.icon, .rail .rail-emerg svg.icon { color: var(--emerg-fg); }
 .rail .rail-emerg { min-height: 56px; border-radius: var(--r-box); }
 .rail .rail-emerg[aria-current="page"] { outline: 3px solid var(--fg); outline-offset: 2px; }
-.menu nav a.menu-emerg[href] { background: var(--emerg-bg); border: 2px solid var(--emerg-bg); color: var(--emerg-fg); min-height: 56px; }
+.menu nav a.menu-emerg[href] { background: var(--emerg-bg); border: 2px solid var(--emerg-ring); color: var(--emerg-fg); min-height: 56px; }
 @media (hover: hover) and (pointer: fine) { .top .top-emerg:hover, .rail .rail-emerg:hover, .menu nav a.menu-emerg[href]:hover { border-color: var(--fg); background: var(--emerg-bg); } }
 
 /* ---- Theme: Day / Night / Auto, one row of three buttons ---- */

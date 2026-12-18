@@ -49,7 +49,7 @@ export function encodeShare(id: string, input: Record<string, unknown>): string 
 }
 
 export type Route = { view: "world" } | { view: "home"; q?: string } | { view: "calcs" } | { view: "fluids" } | { view: "calc"; id: string; raw: RawForm } | { view: "about" } | { view: "abx"; q: string }
-  | { view: "ecg"; id?: string; custom?: EcgForm } | { view: "cases"; id?: string } | { view: "study" } | { view: "emergency" } | { view: "legal"; doc: "privacy" | "terms" | "disclaimer" }
+  | { view: "ecg"; id?: string; custom?: EcgForm } | { view: "cases"; id?: string } | { view: "study" } | { view: "topic"; id: string } | { view: "emergency" } | { view: "legal"; doc: "privacy" | "terms" | "disclaimer" }
   | { view: "drugs"; mode: "list"; q: string } | { view: "drugs"; mode: "page"; id: string } | { view: "drugs"; mode: "compare"; ids: string[] } | { view: "drugs"; mode: "quiz"; id?: string };
 
 /** Raw values of the custom-strip form, kept as strings until the generator checks them. */
@@ -68,6 +68,8 @@ export function decodeRoute(hash: string): Route {
   if (h === "/fluids") return { view: "fluids" };
   if (h === "/about") return { view: "about" };
   if (h === "/study") return { view: "study" };
+  const tp = /^\/learn\/([a-z0-9-]+)$/.exec(h);
+  if (tp) return CALCULATORS.some((c) => c.id === tp[1]) ? { view: "topic", id: tp[1] } : { view: "study" };
   if (h === "/emergency") return { view: "emergency" };
   if (h === "/privacy" || h === "/terms" || h === "/disclaimer") return { view: "legal", doc: h.slice(1) as "privacy" | "terms" | "disclaimer" };
   const ab = /^\/abx(?:\?q=(.*))?$/.exec(h);

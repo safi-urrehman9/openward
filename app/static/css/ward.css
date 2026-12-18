@@ -1,0 +1,42 @@
+/* ---- On the ward, Home: one question, the weight, a row of situations to swipe ---- */
+.ward-home { margin: .5rem 0 0; }
+.ward-q { margin: .25rem 0 .75rem; font-family: var(--font-head); font-size: 2rem; line-height: 1.05; letter-spacing: -.02em; font-weight: 400; text-transform: none; }
+.ward-q span, .ward-q strong { display: block; }
+.ward-q strong { font-weight: 800; font-style: italic; }
+.ward-weight { display: flex; align-items: center; gap: .6rem; width: 100%; min-height: 56px; padding: .4rem .5rem .4rem 1rem; border: 1px solid var(--line); border-radius: var(--r-ctl); background: var(--card); color: var(--fg); text-align: left; font: inherit; }
+.ward-weight .w-label { color: var(--muted); font-size: .95rem; }
+.ward-weight .w-val { font-size: 1.25rem; }
+.ward-weight .w-edit { margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; padding: 0 1.1rem; border-radius: var(--r-ctl); background: var(--accent-soft); color: var(--fg); font-weight: 700; }
+.ward-rail { display: flex; gap: .75rem; margin: 1rem -1rem 0; padding: .25rem 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; overscroll-behavior-x: contain; scrollbar-width: none; }
+.ward-rail::-webkit-scrollbar { display: none; }
+.sit { flex: 0 0 min(15.5rem, 72%); scroll-snap-align: start; display: flex; flex-direction: column; gap: .15rem; min-height: 10.5rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--card); color: var(--fg); text-decoration: none; }
+.sit:first-child { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.sit-title { margin-top: auto; font-size: 1.35rem; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; }
+.sit-sub { font-size: .92rem; color: var(--muted); }
+.sit:first-child .sit-sub { color: inherit; opacity: .85; }
+.sit-preview { margin-top: .4rem; font-size: .95rem; min-height: 1.3rem; }
+.sit-preview strong { font-size: 1.15rem; }
+.sit-preview .dim { opacity: .8; }
+.ward-dots { display: flex; justify-content: center; gap: .35rem; margin: .5rem 0 0; }
+.ward-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: width .2s; }
+.ward-dots i.on { width: 20px; border-radius: 9px; background: var(--accent); }
+.ward-hint { text-align: center; margin: .4rem 0 .5rem; }
+.ward-sheet-wrap { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
+.ward-scrim { position: absolute; inset: 0; background: var(--scrim); }
+.ward-sheet { position: relative; width: min(30rem, 100%); max-height: 90%; overflow: auto; padding: 1rem 1rem calc(1.2rem + env(safe-area-inset-bottom)); border-radius: var(--r-card) var(--r-card) 0 0; background: var(--card); color: var(--fg); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: .8rem; }
+.ward-sheet-head { display: flex; justify-content: space-between; align-items: center; }
+.ward-sheet-head h2 { margin: 0; font-size: 1.2rem; text-transform: none; }
+.ward-close { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--chip); font-size: 1.5rem; color: var(--fg); }
+.ward-stepper { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.ward-step { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--line); background: var(--chip); font-size: 1.6rem; color: var(--fg); }
+.ward-w-in { width: 8rem; min-height: 64px; text-align: center; font-size: 2.4rem; font-weight: 800; border: 0; background: transparent; color: var(--fg); }
+.ward-msg { margin: 0; text-align: center; color: var(--muted); font-size: .92rem; }
+.ward-msg.bad { color: var(--danger-line); font-weight: 700; }
+.ward-chips { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+.ward-chip { min-height: 48px; min-width: 56px; padding: 0 1rem; border-radius: var(--r-ctl); border: 1px solid var(--line); background: var(--chip); font-size: 1.05rem; font-weight: 600; color: var(--fg); }
+@media (min-width: 720px) { .ward-sheet-wrap { align-items: center; } .ward-sheet { border-radius: var(--r-card); } .ward-rail { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; } }
+
+/* The Emergency entry: one solid warm block with a light ring, the same on every screen, so it is the first thing found in a hurry. */
+.ward-home .em-all { display: flex; align-items: center; justify-content: flex-start; gap: .6rem; min-height: 60px; margin-top: 1rem; padding: .5rem 1rem; border: 3px solid var(--emerg-ring); border-radius: var(--r-card); background: var(--emerg-bg); color: var(--emerg-fg); font-size: 1.15rem; font-weight: 800; text-decoration: none; }
+.ward-home .em-all svg.icon { flex: none; width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ward-home .em-all span:last-child { margin-left: auto; font-size: 1.5rem; }

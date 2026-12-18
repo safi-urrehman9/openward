@@ -4,7 +4,8 @@ import { APP_NAME, SVG_NS, type Ctx } from "../dom.js";
 import { search } from "../model.js";
 import { calcLink } from "./calc-link.js";
 import { weekStrip } from "../study.js";
-import { urgentBlock, getMode, setMode, type Mode } from "./emergency.js";
+import { getMode, setMode, type Mode } from "../mode.js";
+import { wardHome } from "./ward.js";
 
 /** A decorative monitor trace for the greeting card: a fixed shape, not a reading of anything. */
 function traceSvg(doc: Document): SVGSVGElement {
@@ -54,7 +55,7 @@ export function homePage(ctx: Ctx): HTMLElement {
   const wardView = (): HTMLElement[] => {
     const toStudy = h("button", { type: "button", class: "em-study-link", id: "em-to-study" }, "Go to today's practice");
     toStudy.addEventListener("click", () => switchMode("study"));
-    return [urgentBlock(ctx), toStudy, h("p", { class: "disclaimer" }, DISCLAIMER)];
+    return [wardHome(ctx), toStudy, h("p", { class: "disclaimer" }, DISCLAIMER)];
   };
 
   const dashboard = (): HTMLElement[] => {
