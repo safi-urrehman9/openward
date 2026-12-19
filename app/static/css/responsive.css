@@ -1,0 +1,79 @@
+/* ================= Every screen size =================
+   Phones get one column and thumb-sized controls (above). Tablets, laptops and desktops get more columns,
+   hover feedback for a mouse and a "/" shortcut for the keyboard. The six tabs stay at the foot on every
+   width, as in the flow this app follows; on wide screens they sit in a centred strip. */
+.world .w-rail { display: none; }
+
+/* Mouse and trackpad: hover feedback, and the keyboard hint (a touch screen has no "/" key to press). */
+@media (hover: hover) and (pointer: fine) {
+  .keyhint { display: block; }
+  .calc-link:hover, .practice-card:hover, label.row:hover, .chip:hover, .menu-btn:hover { border-color: var(--accent); }
+  .tab:hover, .rail-tab:hover, .rail-menu:hover, .rail-more nav a:hover { color: var(--fg); }
+  .rail-tab:hover, .rail-menu:hover, .rail-more nav a:hover, .palette-opt:hover { background: var(--accent-soft); }
+  .top-search:hover { border-color: var(--accent); }
+  .menu nav a:hover { background: var(--accent-soft); }
+  button:hover { border-color: var(--accent); }
+  button.primary:hover { background: var(--accent-hover); }
+  .world .w-index a:hover .name, .world .w-results a:hover { text-decoration: underline; }
+  .world .chip:hover { border-color: var(--muted); }
+}
+
+/* Tablets and up */
+@media (min-width: 720px) {
+  main { padding: 1.5rem 1.5rem calc(var(--tabs-h) + 3rem + env(safe-area-inset-bottom)); }
+  main.home, main.tools, main.fluids-page { max-width: 60rem; }
+  main.home > input[type="search"], main.tools > input[type="search"] { max-width: 40rem; }
+  ul.calcs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  ul.practice { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  ul.abx-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #app[data-view="ecg"] main, #app[data-view="abx"] main, #app[data-view="cases"] main, #app[data-view="study"] main { max-width: 60rem; }
+  .ecg-cases { columns: 3; }
+  .tabs { justify-content: center; grid-template-columns: repeat(6, minmax(0, 7.5rem)); }
+  .tab { font-size: .8rem; }
+}
+
+/* Laptops and desktops: the calculator's answers and its result side by side, so the bar is not needed */
+@media (min-width: 1024px) {
+  /* Left rail replaces the top bar and the bottom tabs */
+  :root { --tabs-h: 0px; --top-h: 0px; }
+  .top, .tabs { display: none; }
+  .rail { display: flex; flex-direction: column; position: fixed; z-index: 25; top: 0; bottom: 0; left: 0; width: 15rem; padding: 1rem .75rem; background: var(--bg); border-right: 1px solid var(--line); overflow-y: auto; }
+  #app { padding-left: 15rem; }
+  .toast { bottom: 1rem; }
+  ul.calcs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #app[data-view="ecg"] main { max-width: 76rem; }
+  main.calc-page { max-width: 72rem; padding-bottom: calc(var(--tabs-h) + 3rem); }
+  main.calc-page .calc-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  main.calc-page #out { position: sticky; top: 5rem; max-height: calc(100vh - 5rem - var(--tabs-h) - 1rem); overflow-y: auto; }
+  main.calc-page #out:empty::before { content: "Your result appears here as you answer, with its sources."; display: block; margin: 1rem 0; padding: 2rem 1rem; border: 1px dashed var(--line); border-radius: var(--r-box); color: var(--muted); text-align: center; }
+  main.calc-page .result { margin-top: 1rem; }
+  main.calc-page > details, main.calc-page > h2, main.calc-page > ul, main.calc-page > .disclaimer, main.calc-page > .explainer, main.calc-page > .review { max-width: 52rem; }
+  .calc-bar { display: none; }
+}
+
+/* Large monitors: a touch more type, still a readable line length */
+@media (min-width: 1600px) {
+  body { font-size: 18px; }
+  ul.calcs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  main.home, main.tools, main.fluids-page, main.calc-page { max-width: 84rem; }
+}
+
+/* Phones and small tablets held sideways: short screens, so a slimmer top bar and tab strip */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root { --tabs-h: 52px; }
+  .top { padding-top: .35rem; padding-bottom: .35rem; }
+  .tagline { display: none; }
+  .tab svg.icon { height: 22px; width: 22px; }
+  .tab { min-height: 44px; }
+  .world .chap { min-height: 120vh; }
+  .world .chap:first-of-type { min-height: 110vh; }
+  .world .panel { top: 3.5rem; padding: 1rem 1.25rem; max-width: 46rem; }
+  .world h1.display { font-size: clamp(2rem, 6vh + 1rem, 2.8rem); }
+  .world .display { font-size: clamp(1.6rem, 5vh + 1rem, 2.2rem); }
+  .world .lead { font-size: 1.02rem; margin-bottom: .8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  svg.trace polyline { animation: none; }
+  .world .w-rail .label, .world .w-rail .dot { transition: none; }
+}

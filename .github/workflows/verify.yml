@@ -20,9 +20,9 @@ jobs:
       - name: Unit tests for the checkers
         run: node --test verification/test/*.test.mjs
       - run: npm ci
-      - name: Build OpenWard
+      - name: Build Wardo
         run: npx tsc -p tsconfig.json
-      - name: Independent formula sweep (OpenWard vs reference written from the papers)
+      - name: Independent formula sweep (Wardo vs reference written from the papers)
         run: node verification/scripts/formula-sweep.mjs
 
   # Not required: lists held doses and citation problems. Red while any dose is held

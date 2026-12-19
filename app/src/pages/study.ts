@@ -1,5 +1,6 @@
 /** Study page: what is due for review, progress, bookmarks and a backup, all from this device. */
-import { DISCLAIMER } from "../../../src/calc.js";
+import { CALCULATORS, DISCLAIMER } from "../../../src/calc.js";
+import { TOPICS } from "../topics.js";
 import { Prefs } from "../model.js";
 import type { Ctx } from "../dom.js";
 import { INTERVALS, LEARNED_BOX, progress, whenText } from "../study.js";
@@ -29,7 +30,7 @@ export function studyPage({ h, env, study }: Ctx): HTMLElement {
         h("span", { class: "sub" }, item.group === "case" ? `${n} question${n === 1 ? "" : "s"} to answer again` : item.group === "drug" ? "Name its drug group again (drug quiz)" : "Name the rhythm again",
           overdue > 0 ? `, due ${overdue} day${overdue === 1 ? "" : "s"} ago` : "")))))
     : h("p", { id: "study-due-none" }, Object.keys(data.cards).length
-      ? "Nothing is due today. Missed items come back the next day; right ones after 3, 7, 14 and then 30 days."
+      ? "Nothing is due today. Missed items come back the next day. Right ones come back after 3, 7, 14 and then 30 days."
       : "Nothing yet. Answer a case question or mark an ECG strip, and it will come back here when it is due.");
 
   // ---- progress ----
@@ -49,9 +50,9 @@ export function studyPage({ h, env, study }: Ctx): HTMLElement {
 
   // ---- bookmarks ----
   const marks: HTMLElement[] = [];
-  for (const c of NEURO_CASES) if (data.marks.includes(caseMarkId(c.id))) marks.push(h("li", {}, h("a", { href: `#/cases/${c.id}`, "data-mark": caseMarkId(c.id) }, c.title)));
-  ECG_CASES.forEach((c, i) => { if (data.marks.includes(ecgItemId(c.id))) marks.push(h("li", {}, h("a", { href: `#/ecg/${c.id}`, "data-mark": ecgItemId(c.id) }, `ECG strip ${i + 1} (${c.level})`))); });
-  for (const d of DRUGS) if (data.marks.includes(drugItemId(d.id))) marks.push(h("li", {}, h("a", { href: `#/drugs/${d.id}`, "data-mark": drugItemId(d.id) }, `${d.name} (drug page)`)));
+  for (const c of NEURO_CASES) if (data.marks.includes(caseMarkId(c.id))) marks.push(h("li", {}, h("a", { href: `#/cases/${c.id}`, class: "tap", "data-mark": caseMarkId(c.id) }, c.title)));
+  ECG_CASES.forEach((c, i) => { if (data.marks.includes(ecgItemId(c.id))) marks.push(h("li", {}, h("a", { href: `#/ecg/${c.id}`, class: "tap", "data-mark": ecgItemId(c.id) }, `ECG strip ${i + 1} (${c.level})`))); });
+  for (const d of DRUGS) if (data.marks.includes(drugItemId(d.id))) marks.push(h("li", {}, h("a", { href: `#/drugs/${d.id}`, class: "tap", "data-mark": drugItemId(d.id) }, `${d.name} (drug page)`)));
   const favCount = new Prefs(env.storage).favourites().length;
 
   // ---- backup ----
@@ -75,13 +76,36 @@ export function studyPage({ h, env, study }: Ctx): HTMLElement {
     study.reset(); armed = false; clear.textContent = "Clear study data"; status.textContent = "Study data cleared on this device.";
   });
 
+  const st = study.stats();
+  const first = [...groups.values()][0];
+  const everTried = Object.keys(data.cards).length > 0;
+  const hero = h("section", { class: "study-hero", "aria-label": "Due today" },
+    h("p", { class: "due-big" }, h("span", { class: "n", id: "study-due-count" }, String(due.length)), h("span", { class: "l" }, due.length === 1 ? " item due today" : " items due today")),
+    first ? null : h("p", { class: "hint", id: "study-start-none" }, everTried ? "Review is done for today." : "Review starts after your first answer."));
+  const startBar = first
+    ? h("div", { class: "case-bar study-bar" }, h("a", { href: first.item.href, class: "btn-primary big", id: "study-start" }, `Start review (${due.length})`))
+    : null;
+  const quiet = h("section", { class: "study-quiet", "aria-label": "Your progress" },
+    h("dl", { class: "stats quiet" },
+      h("div", {}, h("dt", {}, "day streak"), h("dd", { id: "study-streak" }, String(st.streak))),
+      h("div", {}, h("dt", {}, "answered"), h("dd", {}, String(st.answers))),
+      h("div", {}, h("dt", {}, "accuracy"), h("dd", {}, st.accuracy === null ? "\u2013" : `${st.accuracy}%`))),
+    h("ul", { class: "area-progress", id: "study-areas" }, ...([["Neurology cases", caseIds], ["ECG strips", ecgIds], ["Drug quiz", drugIds]] as Array<[string, string[]]>).map(([label, ids]) => {
+      const p = progress(data.cards, ids);
+      return h("li", {}, h("span", { class: "label" }, label), h("progress", { max: String(p.total || 1), value: String(p.tried), "aria-label": `${label}: ${p.tried} of ${p.total} tried` }), h("span", { class: "count" }, `${p.tried} of ${p.total}`));
+    })));
+
   return h("main", { id: "main" },
     h("h1", {}, "Study"),
-    h("p", { class: "lede" }, "Review what you got wrong, keep track of what you have learned, and bookmark cases and strips. Everything stays on this device."),
-    h("h2", {}, groups.size ? `Due for review today (${due.length})` : "Due for review today"),
+    hero,
+    h("h2", {}, "Due for review"),
     dueList,
+    startBar,
     nextUp ? h("p", { class: "hint", id: "study-next" }, `Next item comes back ${whenText(study.daysUntil(nextUp[1]))}.`) : null,
-    h("h2", {}, "Progress"),
+    h("h2", {}, "Learn a score"),
+    h("ul", { class: "calcs", id: "study-topics" }, ...TOPICS.flatMap((id) => { const c = CALCULATORS.find((x) => x.id === id); return c ? [h("li", {}, h("a", { href: `#/learn/${id}`, class: "calc-link", "data-topic": id }, h("span", { class: "name" }, c.name.replace(/ \(.*\)$/, "")), h("span", { class: "sub" }, id === "curb65" ? "Learn, try it, 3-question quiz" : "Learn")))] : []; })),
+    h("h2", {}, "Your progress"),
+    quiet,
     progressTable,
     h("p", { class: "hint" }, `"Learned" means answered right ${LEARNED_BOX - 1} times in a row across widening gaps.`),
     h("h2", {}, "Bookmarks"),

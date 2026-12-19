@@ -1,5 +1,5 @@
 {
-  // Cloudflare Workers config for the OpenWard website: static files only, no server code.
+  // Cloudflare Workers config for the Wardo website: static files only, no server code.
   // Served free at https://openward.clinicalcalc.workers.dev (chosen by the owner on 2026-12-15).
   // app/build/_headers sets the security headers and keeps sw.js uncached.
   "name": "openward",

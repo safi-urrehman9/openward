@@ -40,5 +40,5 @@ export const httpServer = createServer(async (req, res) => {
 });
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  httpServer.listen(PORT, () => console.error(`OpenWard MCP listening on http://localhost:${PORT}/mcp`));
+  httpServer.listen(PORT, () => console.error(`Wardo MCP listening on http://localhost:${PORT}/mcp`));
 }

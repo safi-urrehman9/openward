@@ -1,40 +1,50 @@
-# OpenWard design rules (0.8.0 "Monitor")
+# Wardo design rules (1.1 style A "Lavender"; 1.0 "Calm Study" kept as the rules this builds on)
 
-OpenWard should feel like a bedside monitor: dark navy screen, bright readable figures, one cyan accent, a green trace. It follows the six-tab flow mapped in docs/REFERENCE-STRUCTURE.md (structure only: no wording, icons, colours or content copied). A change that breaks one of these rules needs a reason written here first.
+Wardo is for the emergency ward and for daily practice by doctors and students, mostly on a phone. It should feel calm and legible: a soft lavender, mint and peach page, white cards, one violet accent, large soft shapes, big tap targets. It follows the six-tab flow mapped in docs/REFERENCE-STRUCTURE.md (structure only).
 
-`test/world.test.ts` ("design") fails the build if the stylesheet brings back blur, gradients, pill radii (999px), text shadows, or the eyebrow, tile or fade-up classes. `test/shell.test.ts` checks the Monitor tokens, the tabs and the live result bar.
+**1.1 change, 18 Dec 2026 (reason written first, as this file requires).** The owner reviewed the style drafts (A to D) and asked to continue; style A was the default chosen for the restyle, and the owner can switch to D. 1.1 therefore replaces three 1.0 rules: no gradients, no glass, serif headings, "no pink or purple". What stays from 1.0: the layout and flow, the contrast tests, touch sizes, motion limits, the copy rules, and the stand-out Emergency block (solid warm orange with a light ring, never glass or gradient). New limits: a gradient only as the page background (`--page`); glass (blur) only on the tab bar and the round top buttons, falling back to a solid card for reduced transparency; no glass on content. To go back to Calm Study, revert the commit "Restyle to style A".
+
+`test/world.test.ts` ("design") fails the build if the stylesheet has a gradient outside the `--page` token, blur outside the tab bar and round top buttons, pill radii (999px), text shadows, or the eyebrow, tile or fade-up classes. `test/shell.test.ts` checks the tokens, a WCAG AA contrast pass over Day and Night, and the theme switch.
+
+**1.2 change, 18 Dec 2026 (reason first).** The owner rejected the 1.1 restyle ("looks bad") and named the Wardo working demo (artifact NiWeRWTWSen9tRotpHLuAW) as the exact reference. 1.2 therefore makes that demo the visual reference and sets these rules: primary buttons, the active tab and the mode switch are near-black pills (`--btn`, accent #0B0E14 in Day); the page gradient and the highlight gradient (`--hi`, used on the weight "Edit" chip and the chosen weight) are the only gradients; glass (blur) is allowed on the floating tab pill, the round buttons and the mode switch; phones have a three-tab bar (Ward, Search, Study) with the other areas reached from Study "Explore" and the search sheet, desktop keeps the six-tab rail; text is never below 12 px (the demo used 10 to 11 px; the phone check needs 12); touch targets stay 44 px. The solid orange Emergency block is kept. Pages other than Ward, Study and Learn only take the new tokens for now.
 
 ## Layout and flow
 
-- Top bar: the OpenWard mark and name (links Home) and a menu button. The menu holds Study and review, Take the tour (the 3D world, now at #/world), About, Use with your AI assistant, and "Light screens" (the Daylight theme, saved on the device).
-- Bottom tab bar on every screen: Home, Cases, ECG, Antibiotics, Fluids, Calculators. The current tab is cyan with a tinted icon backing. On wide screens the tabs centre at 7.5 rem each.
+- Top bar: the Wardo mark and name (links Home) and a menu button. The menu holds Study and review, Take the tour (the 3D world, now at #/world), About, Use with your AI assistant, and Screen look: Day, Night or Auto (saved on the device as `ow.theme`; unset or an old "monitor" value means Auto, "day" stays Day).
+- Bottom tab bar on every screen: Home, Cases, ECG, Antibiotics, Fluids, Calculators. The current tab is teal on a tinted tab. Tabs are 56 px or more tall with 12 px labels and respect the safe-area insets. On wide screens the tabs centre at 7.5 rem each. The top bar carries the Emergency chip: filled warm red-brown (orange-brown in Night), icon and word, 48 px or more.
 - Home: search across tools, antibiotic regimens and cases; a "today" card with greeting, date, a moving ECG trace and three stats (due today, questions tried, tools offline); Today's practice (case, rhythm, regimen and review cards, the same all day, new at midnight); Favourites or Recent; Quick calculators as chips.
 - Calculator pages: what it does and the main limit up top; every choice is a full-width tap row with its points badge; a result bar sits above the tabs and fills in as you answer (no Calculate button). From 1024 px the page is two columns and the result sits beside the inputs instead.
 - Fluids tab: fluid and electrolyte tools in three groups plus a table of common infusates and their sodium content, from the same cited data as the calculator.
 
 ## Colour
 
-| Token | Monitor (default) | Daylight (Light screens) |
+| Token | Day (default) | Night |
 |---|---|---|
-| `--bg` | #0f1c2b | #f3f6f9 |
-| `--surface` | #152739 | #ffffff |
-| `--line` | #24405b | #dbe3ea |
-| `--fg` | #eaf2f8 | #14202b |
-| `--muted` | #9db2c6 | #5a6977 |
-| `--accent` | #5cc8ec | #1b5e9e |
-| `--trace`, `--stat` | #4ade80 | #0f8a4f |
+| `--bg` | #F1EDFA | #14121A |
+| `--page` (gradient, 165deg) | #DCD3FF, #E9F4DC, #FFE3D0 | #241C45, #14121A, #1E1822 |
+| `--surface`, `--card` | #FFFDFC | #1E1B27 |
+| `--line` | #E1DAF0 | #2D2938 |
+| `--ctl` (input borders, 3:1) | #7A7490 | #7D7790 |
+| `--fg` | #14121C | #F2EFFA |
+| `--muted` | #5C5870 | #A9A3BB |
+| `--accent` | #5B35E0 | #A78BFA |
+| `--accent-soft` | #E8E0FC | #2B2352 |
+| `--trace`, `--stat` | #1E6B3A | #7FD39A |
+| `--emerg-bg` / `--emerg-fg` / `--emerg-ring` | #A23E14 / #FFFFFF / #F3D2BA | #E58A5A / #1A0E08 / #F2E3D3 |
 
-- Each area has one colour, used on card edges, kind labels and group headings only: cases cyan, ECG green, antibiotics amber, fluids blue, calculators teal, review slate. No pink or purple.
+- Night is used when chosen, or when the device prefers dark and the user has not chosen (Auto). Both themes share every token name.
+- Contrast: text pairs 4.5:1, control borders 3:1, checked by a test. Adjusted from the mockup: `--muted` on sand chips (4.3:1) so chips use #F3EBD8 (4.8:1); input borders use the darker `--ctl` because #E2D8C0 is only 1.3:1 on paper.
+- Each area has one colour, used on card edges, kind labels and group headings only: cases teal, ECG green, antibiotics amber-brown, fluids blue, calculators olive, review slate. Every card also names its area in words. Violet is the app accent, not an area colour.
 - Danger, caution and info colours are for warnings and review banners only.
-- The ECG paper is green-on-navy in Monitor and the conventional pink-red grid in Daylight.
-- No gradients, blur, glass or glow.
+- The ECG paper is the conventional pink-red grid in Day and green-on-dark in Night.
+- Gradient: only the page (`--page`). Glass: only the tab bar and the round top buttons. No glow, no text shadow. A test checks the text and accent contrast on every gradient stop.
 
 ## Type and shape
 
-- System font stack only (works offline, loads instantly). Body 17 px (18 px from 1600 px), h1 1.6 rem bold, results 1.55 rem bold with tabular figures.
-- Radius: 10 px controls, 14 px boxes, 18 px for the today card, 20 px chips. Nothing uses a 999 px pill.
+- Headings and body in the system sans (headings bold); no web fonts; numerals tabular. Body 17 px (18 px from 1600 px), h1 1.85 rem, h2 1.3 rem.
+- Radius: 16 px controls, 20 px boxes, 24 px cards; the round top buttons are circles. Nothing uses a 999 px pill.
 - Borders are 1 px in `--line`; cards carry a 3 to 4 px area colour on one edge.
-- Touch targets at least 44 px; tap rows 52 px; inputs and buttons 48 px.
+- Touch targets at least 48 px (tabs 56 px); tap rows 52 px; inputs 52 px.
 
 ## Motion
 
@@ -52,4 +62,4 @@ OpenWard should feel like a bedside monitor: dark navy screen, bright readable f
 1. `npm test` (design, shell and screen-size tests).
 2. Keyboard: Tab reaches search, practice cards, chips, tabs and the menu; Escape closes the menu; "/" focuses search.
 3. Widths 360, 390, 768, 1280 and 1920 px: no horizontal scroll except the ECG strip; the result bar never covers the tabs.
-4. Monitor and Daylight on every tab.
+4. Day and Night on every tab, and Auto following the device.

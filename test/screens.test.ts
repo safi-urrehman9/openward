@@ -6,6 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { allCss } from "./css-all.js";
 import { JSDOM } from "jsdom";
 import { mount } from "../app/src/ui.js";
 import { layoutFor, pixelRatio, CHAPTERS } from "../app/src/pages/world.js";
@@ -105,7 +106,7 @@ test("screens: calculator page groups inputs and result so laptops can show them
 });
 
 test("screens: the stylesheet has a rule for each kind of screen and input", () => {
-  const css = read("app/static/styles.css");
+  const css = allCss();
   for (const q of ["(min-width: 720px)", "(min-width: 1024px)", "(min-width: 1600px)", "(max-height: 520px) and (orientation: landscape)", "(hover: hover) and (pointer: fine)", "print", "(prefers-reduced-motion: reduce)", "(prefers-color-scheme: dark)"]) {
     assert.ok(css.includes(`@media ${q}`), `@media ${q}`);
   }

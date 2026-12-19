@@ -6,6 +6,7 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { buildServer } from "./server.js";
 import { homePage, docsPage, privacyPage } from "../site/pages.js";
+import { handleApi, openapi, API_PREFIX } from "../api/rest.js";
 
 export const MAX_BODY_BYTES = 64 * 1024;
 
@@ -16,8 +17,10 @@ const SECURITY_HEADERS: Record<string, string> = {
 };
 const CORS: Record<string, string> = {
   "access-control-allow-origin": "*",
-  "access-control-allow-methods": "POST, OPTIONS",
-  "access-control-allow-headers": "content-type, accept, mcp-protocol-version",
+  "access-control-allow-methods": "GET, POST, OPTIONS",
+  "access-control-allow-headers": "content-type, accept, authorization, mcp-protocol-version, mcp-session-id, last-event-id",
+  "access-control-expose-headers": "mcp-session-id, mcp-protocol-version",
+  "access-control-max-age": "86400",
 };
 
 function withHeaders(res: Response, extra: Record<string, string>): Response {
@@ -25,6 +28,16 @@ function withHeaders(res: Response, extra: Record<string, string>): Response {
   for (const [k, v] of Object.entries({ ...SECURITY_HEADERS, ...extra })) h.set(k, v);
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
 }
+
+const llmsTxt = (origin: string) => `# Wardo
+> Free, open clinical calculators and unreviewed educational drug pages with a cited source for every number. Educational reference only; not a medical device.
+
+- MCP server (Streamable HTTP, no auth): ${origin}/mcp
+- OpenAPI 3.1 description: ${origin}/openapi.json
+- REST API base: ${origin}${API_PREFIX}
+- Docs: ${origin}/docs
+- Privacy: ${origin}/privacy
+`;
 
 const html = (body: string) => new Response(body, {
   headers: { "content-type": "text/html; charset=utf-8", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" },
@@ -85,10 +98,19 @@ async function handleMcp(req: Request): Promise<Response> {
   }
 }
 
-export async function handle(req: Request): Promise<Response> {
+/** Optional Worker variable: the token OpenAI asks you to host to verify the domain for the ChatGPT app directory. */
+export type Env = { OPENAI_APPS_CHALLENGE?: string };
+
+export async function handle(req: Request, env: Env = {}): Promise<Response> {
   const url = new URL(req.url);
   try {
+    if (req.method === "OPTIONS") return withHeaders(new Response(null, { status: 204 }), CORS);
+    if (url.pathname === API_PREFIX || url.pathname.startsWith(`${API_PREFIX}/`)) return withHeaders(await handleApi(req, url), CORS);
     switch (url.pathname) {
+      case "/openapi.json": return withHeaders(new Response(JSON.stringify(openapi(url.origin), null, 2), { headers: { "content-type": "application/json; charset=utf-8" } }), CORS);
+      case "/llms.txt": return withHeaders(new Response(llmsTxt(url.origin), { headers: { "content-type": "text/plain; charset=utf-8" } }), CORS);
+      case "/.well-known/openai-apps-challenge":
+        return withHeaders(env.OPENAI_APPS_CHALLENGE ? new Response(env.OPENAI_APPS_CHALLENGE, { headers: { "content-type": "text/plain" } }) : new Response("Not found", { status: 404 }), {});
       case "/mcp": return withHeaders(await handleMcp(req), CORS);
       case "/healthz": return withHeaders(new Response("ok", { headers: { "content-type": "text/plain" } }), {});
       case "/": return withHeaders(html(homePage(url.origin)), {});

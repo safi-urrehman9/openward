@@ -7,7 +7,7 @@ Status (2026-12-13): built and tested here; **not deployed**. Deploying needs yo
 - Ran in the real Workers runtime locally (`wrangler dev --local`): initialize, tools/list (11 tools, all with title + read-only hints), tools/call, the three public pages, and a 405 on GET /mcp all behaved as expected.
 - Bundle: 1.48 MB (Free plan limit 64 MiB). CPU per request measured in Node: tools/list 3-4 ms, a calculation 1.1-1.5 ms (Free plan limit 10 ms CPU per request). Re-check on Cloudflare after deploy.
 - Pages served by the same Worker: `/` about, `/docs` documentation, `/privacy` privacy policy, `/healthz`.
-- `assets/icon.svg`: draft icon (512 × 512).
+- `assets/brand/icon-512.png`: draft Wardo icon (512 × 512, upscaled; replace with a 2x Canva export).
 
 ## Rate limiting: decided against for now
 - On the Workers Free plan, going over 100,000 requests a day returns Cloudflare error 1027; it does not move you to a paid tier.
@@ -47,7 +47,7 @@ Portal: claude.ai/directory/manage, Submit new, MCP connector. Drafts for each s
 - Categories: Health / Medical, Education (pick the closest the portal offers).
 - Documentation URL: `<url>/docs`. Privacy policy URL: `<url>/privacy`.
 - Support contact: **yours to give** (an email you'll monitor). Also set `SUPPORT_CONTACT` in `src/site/pages.ts` before deploying.
-- Icon: `assets/icon.svg` (export a PNG if the portal asks).
+- Icon: `assets/brand/icon-512.png` (draft artwork).
 
 **Use cases**: students checking worked answers; teachers preparing cases; clinicians double-checking a score or dose against the source. Needs nothing before connecting. Reads data only.
 

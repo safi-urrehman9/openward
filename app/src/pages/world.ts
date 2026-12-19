@@ -1,5 +1,5 @@
 /**
- * The OpenWard landing world, loaded when first opened. A scroll story in the style of a product page:
+ * The Wardo landing world, loaded when first opened. A scroll story in the style of a product page:
  * one big idea per screen, large type, and every chapter leads straight into a working tool.
  *
  * Behind the text, a WebGL2 point-cloud world flies past as you scroll (../world/engine.ts). It is skipped
@@ -111,7 +111,7 @@ export function worldPage(ctx: Ctx): HTMLElement {
       if (q && !results.childElementCount) results.append(h("li", { class: "none" }, "No match. Try a drug, a score or an organ."));
     } });
   const hero = chapter("hero",
-    h("h1", { class: "display" }, "OpenWard"),
+    h("h1", { class: "display" }, "Wardo"),
     h("p", { class: "lead" }, `Free clinical calculators that show the source behind every number. ${FIGURES.calculators} calculators, ${FIGURES.ecgStrips} ECG strips, ${FIGURES.neuroCases} neurology cases and ${FIGURES.antibioticRows} regimens from India's national antibiotic guideline. Works offline, no account.`),
     h("div", { class: "w-search" }, box, results),
     exampleCard(),
@@ -190,7 +190,10 @@ export function worldPage(ctx: Ctx): HTMLElement {
   });
   if (device && !use3D({ ...device, userOff: false })) motionBtn.hidden = true; // this device can't show it anyway
 
+  const why = !device ? "" : device.userOff ? "3D is off because you turned it off." : device.reducedMotion ? "3D is off because your device asks for less motion."
+    : device.saveData ? "3D is off because data saver is on." : !device.webgl2 ? "3D is off because this browser has no WebGL2." : !want3D ? "3D is off because this device looks low-powered." : "";
   const foot = h("footer", { class: "w-foot" },
+    why ? h("p", { class: "w-mode", id: "w-mode", role: "status" }, `${why} Every chapter works the same without it.`) : null,
     h("p", { class: "disclaimer" }, DISCLAIMER),
     h("p", {}, h("a", { href: "#/about" }, "About and privacy"), " · ", h("a", { href: "#/" }, "All tools")));
 

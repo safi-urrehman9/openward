@@ -82,13 +82,14 @@ test("UI: a calculation writes its share link into the address, and the link rep
   assert.equal(again.doc.querySelector('[data-output="doseMg"] [data-value]')!.textContent, "22.5");
 });
 
-test("UI: danger warnings sit above the numbers, are announced, and cannot be collapsed", async () => {
+test("UI: danger warnings sit directly under the numbers, are announced, and cannot be collapsed", async () => {
   const { doc, app } = setup();
   await app.render("#/c/tenecteplase-stroke?weightKg=70");
   const result = doc.getElementById("result")!;
   const danger = result.querySelector(".warn.danger")!;
   assert.equal(danger.getAttribute("role"), "alert");
-  assert.ok(danger.compareDocumentPosition(result.querySelector(".outputs")!) & doc.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING);
+  assert.ok(result.querySelector(".outputs")!.compareDocumentPosition(danger) & doc.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING);
+  assert.equal(result.querySelector(".outputs")!.nextElementSibling, danger, "nothing sits between the answer and its first warning");
   assert.equal(danger.closest("details"), null);
   assert.match(danger.textContent!, /^Danger: /, "severity is in words, not colour only");
 });
@@ -298,8 +299,8 @@ test("app: neuro cases list, mark answers on screen and open each calculator wit
     assert.equal(doc.querySelectorAll(".case-step").length, c.steps.length);
     c.steps.forEach((s, i) => {
       const expected = stepAnswer(CALCULATORS, c, s).answer;
-      const el = doc.getElementById(`step-${i}`) as HTMLInputElement | HTMLSelectElement | null;
-      if (s.kind !== "reveal") el!.value = String(expected);
+      if (s.kind === "pick") (doc.querySelector(`input[name="step-${i}"][value="${String(expected).replace(/"/g, '\\"')}"]`) as HTMLInputElement).checked = true;
+      else if (s.kind === "number") (doc.getElementById(`step-${i}`) as HTMLInputElement).value = String(expected);
       (doc.querySelector(`button[data-step="${i}"]`) as HTMLButtonElement).click();
       const fb = doc.getElementById(`step-${i}-fb`)!.textContent!;
       if (s.kind === "reveal") assert.match(fb, new RegExp(String(expected).slice(0, 10).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
@@ -331,17 +332,17 @@ test("app: neuro cases list, mark answers on screen and open each calculator wit
   void dom;
 });
 
-test("app: carries the owner's name OpenWard, the connector address and the educational label", async () => {
+test("app: carries the owner's name Wardo, the connector address and the educational label", async () => {
   const { doc, app } = setup();
   await app.render("#/about");
-  assert.equal(doc.title, "About · OpenWard");
-  assert.equal(doc.querySelector(".brand")?.textContent, "OpenWard");
+  assert.equal(doc.title, "About · Wardo");
+  assert.equal(doc.querySelector(".brand")?.textContent, "Wardo");
   const text = doc.getElementById("main")!.textContent ?? "";
   assert.ok(text.includes("https://clinicalcalc-mcp.clinicalcalc.workers.dev/mcp"), "connector address on About");
   assert.ok(doc.querySelector(".disclaimer"), "disclaimer on About");
   const { readFileSync } = await import("node:fs");
   const manifest = JSON.parse(readFileSync(new URL("../../app/static/manifest.webmanifest", import.meta.url), "utf8"));
-  assert.equal(manifest.name, "OpenWard");
-  assert.equal(manifest.short_name, "OpenWard");
-  assert.match(readFileSync(new URL("../../app/static/index.html", import.meta.url), "utf8"), /<title>OpenWard<\/title>/);
+  assert.equal(manifest.name, "Wardo");
+  assert.equal(manifest.short_name, "Wardo");
+  assert.match(readFileSync(new URL("../../app/static/index.html", import.meta.url), "utf8"), /<title>Wardo<\/title>/);
 });

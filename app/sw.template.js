@@ -3,7 +3,13 @@ const CACHE = __CACHE__;
 const FILES = __FILES__;
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
+  // A new version waits until the person taps "Reload" in the app (see the message handler below). On a first
+  // visit there is nothing to wait for, so it takes over at once.
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -14,8 +20,9 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Cache first: the app never needs the network once installed. Only same-origin GETs are handled;
-// the app makes no other requests.
+// Cache first: the app never needs the network once installed. Only same-origin GETs are handled; the app makes
+// no other requests. Pages (navigations) try the cache, then the network, then the app shell, so a path that has no
+// file yet (the legal pages before they exist, an old bookmark) still opens the app, also with no signal.
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
@@ -23,7 +30,14 @@ self.addEventListener("fetch", (event) => {
     caches.open(CACHE).then(async (cache) => {
       const hit = await cache.match(req, { ignoreSearch: true });
       if (hit) return hit;
-      if (req.mode === "navigate") { const shell = await cache.match("./index.html"); if (shell) return shell; }
+      if (req.mode === "navigate") {
+        const path = new URL(req.url).pathname;
+        if (path.endsWith("/")) { const idx = await cache.match(new URL(path + "index.html", self.location.origin)); if (idx) return idx; } // /privacy/ and friends
+        const page = await cache.match(path.replace(/\/$/, "") + ".html");
+        if (page) return page;
+        try { const res = await fetch(req); if (res.ok) return res; } catch { /* offline */ }
+        return (await cache.match("./index.html")) || Response.error();
+      }
       return fetch(req);
     }),
   );

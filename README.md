@@ -1,11 +1,11 @@
-# OpenWard
+# Wardo
 
 **Live app:** https://openward.clinicalcalc.workers.dev · Free, open source, community-built. Led by [@safi-urrehman9](https://github.com/safi-urrehman9).
 
-> ⚠️ **Unreviewed and educational only.** OpenWard is not a medical device and must not be used for diagnosis or treatment decisions. No content has been signed off by a clinician yet. Always check doses against the current product label and your local protocol.
+> ⚠️ **Unreviewed and educational only.** Wardo is not a medical device and must not be used for diagnosis or treatment decisions. No content has been signed off by a clinician yet. Always check doses against the current product label and your local protocol.
 
 
-OpenWard: open, cited and tested clinical calculators, served to people through an offline web app and to AI assistants (Claude, ChatGPT, Gemini) through an MCP server.
+Wardo: open, cited and tested clinical calculators, served to people through an offline web app and to AI assistants (Claude, ChatGPT, Gemini) through an MCP server.
 
 > Educational and decision-support use only. Not a medical device, not for diagnosis. Every result carries its sources, data version and a disclaimer. Clinician review status is "unreviewed" for every calculator until a named clinician signs off.
 
@@ -40,7 +40,7 @@ docs/                    Data model, review workflow, adding a calculator
 
 ## Hosting
 
-Web app: Cloudflare Worker with static assets, free plan, at https://openward.clinicalcalc.workers.dev (docs/app-hosting.md). Connector: Cloudflare Worker `clinicalcalc-mcp` (docs/connector-launch.md).
+Web app: Cloudflare Worker with static assets, free plan, at https://openward.clinicalcalc.workers.dev (docs/app-hosting.md). Connector: Cloudflare Worker `clinicalcalc-mcp` (docs/connector-launch.md). Use it from Claude, ChatGPT, Gemini or Grok: docs/connectors/.
 
 ## Run
 
@@ -68,5 +68,5 @@ Contributions from developers, students and clinicians are welcome, especially c
 ## Licence
 
 - Code: [MIT](LICENSE).
-- Original content written for OpenWard (drug pages in `content/`, evidence notes in `verification/evidence/`, docs): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Original content written for Wardo (drug pages in `content/`, evidence notes in `verification/evidence/`, docs): [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Quoted or transcribed third-party material (drug labels, NCDC/ICMR guideline tables, cited papers) remains the property of its owners and is reproduced for verification and citation only.

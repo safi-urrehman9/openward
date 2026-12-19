@@ -1,5 +1,5 @@
 /**
- * The OpenWard 3D world, as one cloud of glowing points. Everything is drawn from formulas in this file
+ * The Wardo 3D world, as one cloud of glowing points. Everything is drawn from formulas in this file
  * (no model files, no textures, no libraries), so the whole world is a few kilobytes and works offline.
  *
  * Each "station" is one chapter of the landing page. The camera flies from station to station as the

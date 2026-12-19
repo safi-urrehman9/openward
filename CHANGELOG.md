@@ -1,5 +1,13 @@
 # Changelog
 
+## Connector 0.6.0: works from ChatGPT, Gemini, Grok and any HTTP client
+
+- New REST + OpenAPI 3.1 facade on the same Worker (`/api/v1/...`, `/openapi.json`): list/get/run calculators, sources, drug pages, India NTG guide. Seven operations, descriptions inside ChatGPT Actions limits, responses under 100,000 characters, 16 KB request cap, JSON errors (422 names the bad field). Same core code as MCP; a test runs every test vector through REST and compares with the core result.
+- CORS now covers GET and preflight on every route, allows `authorization` and `mcp-session-id`, exposes `mcp-session-id`.
+- `/llms.txt` index; `/.well-known/openai-apps-challenge` served from the optional `OPENAI_APPS_CHALLENGE` Worker variable (404 when unset).
+- `/docs` page lists setup for ChatGPT, Gemini CLI, Grok and REST. Per-platform guides and directory submission drafts in docs/connectors/.
+- Not deployed. No change to any calculator or dose.
+
 ## Code 0.9.0, connector 0.5.0 (data 2026.12.17-1): drug pages, held doses and v1 study features
 
 - Drug pages for the 34 antibacterials drafted in content/drugs, in the Antibiotics tab: grouped list with search (#/drugs), one page per drug (#/drugs/<id>), compare up to three (#/drugs/compare), and a daily five-drug quiz (#/drugs/quiz). Order follows the reference app's drug page (chips, summary, dose table, collapsible sections, calculator chip, sources); wording is our own.

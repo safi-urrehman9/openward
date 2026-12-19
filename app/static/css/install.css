@@ -1,0 +1,28 @@
+/* Add to Home Screen offer and the legal footer. Sits just above the tab bar; never on the Emergency screen. */
+.install { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); bottom: calc(var(--tabs-h) + .5rem + env(safe-area-inset-bottom));
+  width: min(32rem, calc(100vw - 1.5rem)); display: flex; flex-direction: column; gap: .75rem; padding: .9rem 1rem 1rem;
+  background: var(--surface); border: 1px solid var(--accent); border-radius: var(--r-box); box-shadow: var(--shadow); color: var(--fg); }
+.install h2 { margin: 0; font-family: var(--font-head); font-size: 1.125rem; line-height: 1.25; }
+.install p { margin: .2rem 0 0; font-size: 1rem; line-height: 1.4; color: var(--muted); }
+.install-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.install button { min-height: 52px; font-size: 1rem; width: 100%; }
+.install button.primary { min-height: 56px; }
+.install-ios .install-later { align-self: stretch; }
+.install-steps { margin: 0; padding-left: 1.4rem; display: flex; flex-direction: column; gap: .5rem; font-size: 1rem; line-height: 1.4; }
+.install-steps li::marker { font-weight: 700; color: var(--accent); }
+.share-wrap { display: inline-flex; vertical-align: -5px; margin: 0 .15rem; padding: 2px; border: 1px solid var(--line); border-radius: 8px; color: var(--accent); }
+.share-icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Landscape phone: a short screen cannot spare a tall card, so the actions sit beside the text. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .install { flex-direction: row; align-items: center; width: min(40rem, calc(100vw - 1.5rem)); }
+  .install-ios { flex-wrap: wrap; max-height: calc(100dvh - var(--tabs-h) - 1.5rem); overflow: auto; }
+  .install-actions { grid-template-columns: auto auto; }
+}
+@media (min-width: 1024px) { .install { left: auto; right: 1.5rem; transform: none; bottom: 1.5rem; width: 26rem; } }
+@media print { .install, .site-foot { display: none; } }
+
+.site-foot { margin-top: 1rem; }
+.site-foot nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.site-foot a { display: inline-flex; align-items: center; min-height: 48px; color: var(--muted); font-size: 1rem; text-underline-offset: 3px; }
+/* The first-run tour has the screen first. */
+body:has(#tour) .install { display: none; }

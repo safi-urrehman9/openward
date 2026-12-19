@@ -7,6 +7,8 @@ import { ANTIBIOTIC_GUIDE, searchGuide } from "../../../src/modules/clinical/gui
 import { NEURO_CASES } from "../../../src/modules/clinical/cases/neuro.js";
 import { ECG_CASES } from "../../../src/modules/clinical/ecg/cases.js";
 import type { Ctx } from "../dom.js";
+import { CALCULATORS } from "../../../src/calc.js";
+import { readLast, progress } from "../study.js";
 import { studyItems } from "../study-items.js";
 import { DRUGS } from "../../../src/modules/clinical/drugs/data.js";
 import { searchDrugs } from "../../../src/modules/clinical/drugs/index.js";
@@ -76,4 +78,42 @@ export function searchMore({ h }: Ctx, q: string): HTMLElement[] {
         h("span", { class: "name" }, c.title), h("span", { class: "sub" }, `${levelWord(c.level)} neurology case`))))));
   }
   return out;
+}
+
+const AREA_LABEL: Record<string, string> = { calcs: "Calculators", fluids: "Fluids", abx: "Antibiotic guide", ecg: "ECG simulator", cases: "Neurology cases", drugs: "Drugs", study: "Study" };
+
+/** The last opened page as one card, or nothing on a first visit. Home itself is never recorded. */
+export function continueCard({ h, env }: Ctx): HTMLElement[] {
+  const path = readLast(env.storage);
+  if (!path) return [];
+  const [area, id] = path.slice(2).split("/");
+  let title: string | undefined, sub = AREA_LABEL[area] ?? "";
+  if (area === "c") { const c = CALCULATORS.find((x) => x.id === id); title = c?.name; sub = "Calculator"; }
+  else if (area === "cases" && id) { title = NEURO_CASES.find((x) => x.id === id)?.title; sub = "Neurology case"; }
+  else if (area === "ecg" && id) { const i = ECG_CASES.findIndex((x) => x.id === id); title = i >= 0 ? `Strip ${i + 1}` : undefined; sub = "ECG simulator"; }
+  else if (area === "drugs" && id) { title = id === "quiz" ? "Drug quiz" : DRUGS.find((x) => x.id === id)?.name; sub = "Drug"; }
+  else title = AREA_LABEL[area];
+  if (!title) return [];
+  return [h("h2", {}, "Continue"), h("a", { href: path, class: "continue-card", id: "continue-card" }, h("span", { class: "title" }, title), h("span", { class: "sub" }, `${sub}. Open where you left off`))];
+}
+
+/** Rows for cases, rhythms and drugs: items tried out of the total, from the Study store. */
+export function progressRows({ h, study }: Ctx): HTMLElement[] {
+  const items = studyItems();
+  const cards = study.load().cards;
+  const row = (key: string, label: string, group: string, unit: string) => {
+    const parents = new Map<string, string[]>();
+    for (const it of items) if (it.group === group) parents.set(it.parent, [...(parents.get(it.parent) ?? []), it.id]);
+    const tried = [...parents.values()].filter((ids) => ids.some((id) => cards[id])).length;
+    const total = parents.size;
+    const p = progress(cards, items.filter((x) => x.group === group).map((x) => x.id));
+    return h("li", { "data-progress": key },
+      h("span", { class: "label" }, label),
+      h("progress", { max: String(total || 1), value: String(tried), "aria-label": `${label}: ${tried} of ${total} ${unit} tried` }),
+      h("span", { class: "count" }, `${tried} of ${total}`),
+      h("span", { class: "visually-hidden" }, `${unit} tried, ${p.learned} learned`));
+  };
+  return [
+    h("div", { class: "section-head" }, h("h2", { id: "learn-progress-h" }, "Learning progress"), h("a", { href: "#/study", class: "hint-link tap" }, "Study")),
+    h("ul", { class: "progress-rows" }, row("cases", "Cases", "case", "cases"), row("ecg", "Rhythms", "ecg", "rhythms"), row("drugs", "Drugs", "drug", "drugs"))];
 }

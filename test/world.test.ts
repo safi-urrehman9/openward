@@ -1,5 +1,5 @@
 /**
- * The OpenWard landing world: the 3D scene's geometry, when it is shown, and that every chapter works
+ * The Wardo landing world: the 3D scene's geometry, when it is shown, and that every chapter works
  * without it (jsdom has no WebGL2, so the page renders its flat form here, as on a low-end phone).
  */
 import { test } from "node:test";
@@ -10,6 +10,7 @@ import { decodeRoute, CONNECTOR_URL } from "../app/src/model.js";
 import { use3D, FIGURES, FEATURED, FLUIDS, CHIP_RHYTHMS, MOTION_KEY, HERO_EXAMPLE, type Device } from "../app/src/pages/world.js";
 import { calculate } from "../src/calc.js";
 import { readFileSync } from "node:fs";
+import { allCss } from "./css-all.js";
 import { STATIONS, STRIDE, ECG_POINTS, COLORS, buildWorld, cameraAt, heartParts, progressAt, resampleTrace, rng } from "../app/src/world/scene.js";
 import { CALCULATORS, ANTIBIOTIC_GUIDE, ECG_CASES, NEURO_CASES, RHYTHMS, DISCLAIMER } from "../src/index.js";
 
@@ -122,7 +123,7 @@ test("world: flat page has every chapter, in station order, and each leads to a 
   assert.ok(main.classList.contains("is-flat"), "jsdom has no WebGL2, so the flat page shows");
   assert.equal(main.querySelector("canvas"), null);
   assert.deepEqual([...main.querySelectorAll("[data-station]")].map((e) => e.getAttribute("data-station")), STATIONS.map((s) => s.id));
-  assert.equal(doc.title, "Tour · OpenWard");
+  assert.equal(doc.title, "Tour · Wardo");
 
   // hero search
   const box = doc.getElementById("w-search") as HTMLInputElement;
@@ -166,7 +167,7 @@ test("world: header links to it, and leaving it for a tool works", async () => {
   const { doc, app } = setup();
   await app.render("#/");
   assert.ok(doc.querySelector('.top a[href="#/world"]'), "Explore link in the header");
-  assert.equal(doc.title, "OpenWard");
+  assert.equal(doc.title, "Wardo");
   await app.render("#/world");
   await app.render("#/c/curb65");
   assert.equal(doc.getElementById("app")!.getAttribute("data-view"), "calc");
@@ -180,8 +181,11 @@ test("world: the first-screen example is a real engine result matching the label
 });
 
 test("design: none of the template tells listed in DESIGN.md are in the stylesheet or landing page", () => {
-  const css = readFileSync(new URL("../../app/static/styles.css", import.meta.url), "utf8");
-  for (const bad of ["backdrop-filter", "gradient(", "999px", "text-shadow", ".eyebrow", ".tile", ".rise"]) assert.ok(!css.includes(bad), `styles.css contains ${bad}`);
+  const css = allCss();
+  for (const bad of ["999px", "text-shadow", ".eyebrow", ".tile", ".rise"]) assert.ok(!css.includes(bad), `styles.css contains ${bad}`);
+  // Style A allows two things, each in one place: the page gradient (the --page token) and glass on the tab bar and round top buttons.
+  assert.ok(!css.replace(/--(?:page|hi): linear-gradient\([^;]*;/g, "").includes("gradient("), "gradients only in the --page and --hi tokens");
+  for (const chunk of css.split("}")) if (chunk.includes("backdrop-filter: blur") && !chunk.includes("backdrop-filter: none")) assert.ok(/\.tabs, \.top-search, \.menu-btn|\.mode-switch|\.tabs \{/.test(chunk), "glass only on the tab bar, the round top buttons and the mode switch");
   const page = readFileSync(new URL("../../app/src/pages/world.ts", import.meta.url), "utf8");
   assert.ok(!page.includes("eyebrow"), "no eyebrow labels above headings");
   assert.ok(!/class: "display" \}, "[^"]*", h\("br"\)/.test(page), "no two-line slogan headings");

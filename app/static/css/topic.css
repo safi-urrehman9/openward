@@ -1,0 +1,39 @@
+/* Study topic (S3): Learn, Try, Quiz in the working-demo look. */
+.topic { display: flex; flex-direction: column; gap: 12px; }
+.topic-back { align-self: flex-start; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--glass); border: 1px solid var(--glass-line); color: var(--fg); text-decoration: none; font-size: 1.6rem; line-height: 1; }
+.topic h1 { margin: 0; font-size: 32px; line-height: 1.04; letter-spacing: -.03em; font-weight: 300; font-family: var(--font-head); }
+.topic h1 b { display: block; font-weight: 800; font-style: italic; }
+.topic-tabs { display: flex; padding: 3px; border-radius: 99px; background: rgba(255, 255, 255, .7); }
+[data-theme="night"] .topic-tabs { background: var(--chip); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="day"]) .topic-tabs { background: var(--chip); } }
+.topic-tab { flex: 1; min-height: 44px; padding: 13px 6px; border: 0; border-radius: 99px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; }
+.topic-tab[aria-pressed="true"] { background: var(--btn); color: var(--btn-fg); }
+.topic-body { display: flex; flex-direction: column; gap: 12px; outline: none; touch-action: pan-y; }
+.topic-card { padding: 16px; border-radius: 24px; background: var(--card); box-shadow: 0 1px 8px rgba(0, 0, 0, .06); }
+.topic-card h2 { margin: 0 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.topic-card p { margin: 0 0 8px; }
+.topic-mort { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; text-align: center; }
+.topic-mort li { display: flex; flex-direction: column; gap: 2px; }
+.topic-mort strong { font-size: 15px; }
+.topic-mort span { font-size: 12px; color: var(--muted); }
+.topic-fold { border-radius: 18px; background: var(--card); padding: 0 14px; box-shadow: 0 1px 8px rgba(0, 0, 0, .06); }
+.topic-fold > summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-size: 13.5px; font-weight: 700; }
+.topic-fold > *:not(summary) { margin: 0 0 12px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.topic-fold textarea { width: 100%; min-height: 84px; padding: 12px; border: 0; border-radius: 14px; background: var(--soft); color: var(--fg); font: inherit; font-size: 13px; resize: vertical; }
+.topic-switches { display: flex; flex-direction: column; gap: 8px; }
+.topic-sw { min-height: 50px; display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 12px 14px; border: 0; border-radius: 16px; background: var(--card); box-shadow: 0 1px 6px rgba(0, 0, 0, .05); color: var(--fg); font-size: 13.5px; font-weight: 500; text-align: left; }
+.topic-sw i { flex: none; position: relative; width: 44px; height: 26px; border-radius: 99px; background: var(--line); }
+.topic-sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .15s; }
+.topic-sw[aria-checked="true"] i { background: var(--btn); }
+.topic-sw[aria-checked="true"] i::after { left: 21px; background: var(--btn-fg); }
+.topic-result { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px 18px; border-radius: 24px; background: var(--btn); color: var(--btn-fg); }
+.topic-result .cap, .topic-result .hint { color: inherit; opacity: .8; font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+.topic-score { margin: 0; font-size: 44px; line-height: 1; letter-spacing: -.04em; font-weight: 800; }
+.topic-band { display: inline-flex; padding: 5px 10px; border-radius: 99px; background: rgba(255, 255, 255, .85); color: #17141F; font-size: 12px; font-weight: 700; }
+.topic-band.high { background: #FDE3E1; color: #8C1D18; }
+.topic-q { margin: 0; font-size: 19px; line-height: 1.22; font-weight: 700; letter-spacing: -.02em; }
+.topic-opt { min-height: 50px; width: 100%; display: flex; align-items: center; gap: 10px; padding: 13px; border: 0; border-radius: 16px; background: var(--card); box-shadow: 0 1px 6px rgba(0, 0, 0, .05); color: var(--fg); font-size: 14px; font-weight: 500; text-align: left; }
+.topic-opt.right { background: #E3F3E7; color: #14502A; font-weight: 700; }
+.topic-opt.wrong { background: #FDE3E1; color: #8C1D18; }
+.topic .disclaimer { margin: 4px 0 0; }
+@media (prefers-reduced-motion: reduce) { .topic-sw i::after { transition: none; } }

@@ -166,7 +166,9 @@ test("app: answering case questions saves progress, sets the next review and lis
   const qs = c.steps.map((s, i) => ({ s, i })).filter(({ s }) => s.kind !== "reveal");
   // First question right, second wrong, the rest left alone.
   const [q0, q1] = qs;
-  (doc.getElementById(`step-${q0.i}`) as HTMLInputElement).value = String(stepAnswer(CALCULATORS, c, q0.s).answer);
+  const ans0 = String(stepAnswer(CALCULATORS, c, q0.s).answer);
+  if (q0.s.kind === "pick") (doc.querySelector(`input[name="step-${q0.i}"][value="${ans0}"]`) as HTMLInputElement).checked = true;
+  else (doc.getElementById(`step-${q0.i}`) as HTMLInputElement).value = ans0;
   (doc.querySelector(`button[data-step="${q0.i}"]`) as HTMLButtonElement).click();
   assert.match(doc.querySelector(`#step-${q0.i}-fb [data-next-review]`)!.textContent!, /Next review in 3 days/);
   (doc.querySelector(`button[data-step="${q1.i}"]`) as HTMLButtonElement).click(); // blank = wrong

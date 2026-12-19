@@ -1,17 +1,27 @@
 {
-  "name": "OpenWard",
-  "short_name": "OpenWard",
-  "description": "OpenWard: free, open clinical calculators and dose tools with the source behind every number. Works offline.",
-  "start_url": "./#/",
+  "id": "./",
+  "name": "Wardo",
+  "short_name": "Wardo",
+  "description": "Clinical calculators and dose tools for the ward, with the source behind every number. Works offline.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
-  "background_color": "#0f1c2b",
-  "theme_color": "#0f1c2b",
+  "background_color": "#0B1B2B",
+  "theme_color": "#0B1B2B",
+  "categories": ["medical", "health", "education", "reference"],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "On the ward", "short_name": "On the ward", "description": "Emergency doses and steps", "url": "./#/emergency", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Calculators", "short_name": "Calculators", "url": "./#/calcs", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Antibiotics", "short_name": "Antibiotics", "url": "./#/abx", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }
