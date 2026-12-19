@@ -1,6 +1,7 @@
 /** "Ask your AI" for the drug pages and antibiotic guide (loaded on demand). See ai-apps.ts. */
 import type { Ctx } from "./dom.js";
 import { aiAppLinks } from "./ai-apps.js";
+import { flashDone } from "./feel.js";
 
 /** Button plus status line. On copy the status names the apps; if the clipboard is blocked, the text is shown to select by hand. */
 export function askAiBlock(ctx: Ctx, prompt: () => string, hint: string): HTMLElement {
@@ -9,7 +10,7 @@ export function askAiBlock(ctx: Ctx, prompt: () => string, hint: string): HTMLEl
   const btn = h("button", { type: "button", "data-action": "ask-ai" }, "Ask your AI");
   btn.addEventListener("click", async () => {
     const text = prompt();
-    try { await env.copy(text); status.replaceChildren("Prompt copied. ", aiAppLinks(h)); }
+    try { await env.copy(text); flashDone(btn); status.replaceChildren("Prompt copied. ", aiAppLinks(h)); }
     catch { status.replaceChildren(h("textarea", { readonly: true, rows: "6", "aria-label": "Prompt for your AI app" }, text)); }
   });
   return h("div", { class: "ask-ai" }, h("div", { class: "actions" }, btn), h("p", { class: "hint" }, hint), status);
