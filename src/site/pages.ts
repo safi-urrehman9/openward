@@ -1,13 +1,14 @@
 /**
  * Public pages served by the connector itself, so one deploy gives Claude's directory
  * the documentation and privacy URLs it asks for. Plain HTML, no scripts, no cookies, no trackers.
- * PRODUCT_NAME is the owner's choice (Wardo, 2026-12-15). SUPPORT_CONTACT is a placeholder until the owner decides it.
+ * PRODUCT_NAME is the owner's choice (Wardo, 2026-12-15). Support is the public GitHub issues page (owner, 2026-12-19: no support email).
  */
 import { CALCULATORS, CITATIONS, DATA_VERSION, DISCLAIMER } from "../index.js";
 import { SERVER_VERSION } from "../mcp/server.js";
 
 export const PRODUCT_NAME = "Wardo";
-export const SUPPORT_CONTACT = "SUPPORT_EMAIL_TO_BE_SET";
+export const SUPPORT_CONTACT = "https://github.com/safi-urrehman9/openward/issues";
+const supportLink = () => `<a href="${esc(SUPPORT_CONTACT)}">the public issues page on GitHub</a> (do not include patient details; issues are public)`;
 export const LAST_UPDATED = "2026-12-13";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -40,7 +41,7 @@ export function docsPage(origin: string): string {
 <li>In a chat, enable the connector and ask, for example: "Loading dose of levetiracetam for a 90 kg adult in status epilepticus?"</li></ol>
 <p>The connector is read-only. It changes nothing, stores nothing and needs no account.</p>
 <h2>Other AI assistants</h2>
-<ul><li><b>ChatGPT</b>: the free plan cannot add custom connectors. Ask ChatGPT (with web browsing on) to open <code>${esc(origin)}/llms.txt</code> and use the calculators there. Business, Enterprise and Edu plans can add <code>${esc(origin)}/mcp</code> as a custom app.</li>
+<ul><li><b>ChatGPT</b>: the free plan cannot add custom connectors. With web search on, ask ChatGPT to open <code>${esc(origin)}/llms.txt</code> and use the calculators there; ChatGPT may ask you to confirm before it opens a calculator link. Plans that can add custom apps can use <code>${esc(origin)}/mcp</code> with no authentication.</li>
 <li><b>Gemini CLI</b>: <code>gemini mcp add --transport http openward ${esc(origin)}/mcp</code>. The Gemini app can add custom connectors in some regions; if it needs sign-in, use the REST API.</li>
 <li><b>Grok</b>: add a custom connector at grok.com/connectors with the same URL, or pass it as an <code>mcp</code> tool in the xAI API.</li>
 <li><b>Anything else</b>: REST API at <code>${esc(origin)}/api/v1</code>, described by <a href="/openapi.json">OpenAPI 3.1</a>. Machine-readable index: <a href="/llms.txt">llms.txt</a>.</li></ul>
@@ -52,7 +53,7 @@ export function docsPage(origin: string): string {
 <p>The numbers, any warnings (for example when a dose hit its maximum), the interpretation, the sources with links, the calculator and data versions, and a disclaimer. Invalid or implausible inputs are refused with the reason, never guessed.</p>
 <h2>Example</h2>
 <p>Input to <code>calc_tenecteplase_stroke</code>: <code>{"weightKg": 82}</code>. Output: 22.5 mg (4.5 mL at 5 mg/mL) from the label's weight-band table, as a single bolus over 5 seconds, with a warning that the stroke dose differs from the heart attack dose.</p>
-<h2>Support</h2><p>Questions or a wrong number? Contact ${esc(SUPPORT_CONTACT)}. Reports of a discrepancy get a public test that reproduces it and a written answer citing the source.</p>`);
+<h2>Support</h2><p>Questions or a wrong number? Use ${supportLink()}. Reports of a discrepancy get a public test that reproduces it and a written answer citing the source.</p>`);
 }
 
 export function privacyPage(): string {
@@ -64,5 +65,5 @@ export function privacyPage(): string {
 <h2>Sharing with third parties</h2><p>We do not sell, share or send your inputs to anyone. The connector runs on Cloudflare Workers, and Cloudflare handles network traffic for the service under its own privacy policy, which may include its own short-lived network logs. Your AI assistant's provider (for example Anthropic for Claude) sends the tool calls and handles your conversation under its own policy.</p>
 <h2>Health information</h2><p>The service is designed so that it never holds personal health information: inputs are not linked to any person and are not stored.</p>
 <h2>Children</h2><p>The service is meant for medical students, teachers and clinicians, not for children.</p>
-<h2>Changes and contact</h2><p>Changes to this policy are dated above. Contact: ${esc(SUPPORT_CONTACT)}.</p>`);
+<h2>Changes and contact</h2><p>Changes to this policy are dated above. Contact: ${supportLink()}.</p>`);
 }

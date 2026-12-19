@@ -1,0 +1,91 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wardo",
+  "version": "1.0.0",
+  "description": "Clinical calculators and an educational drug reference with a cited source for every number.",
+  "author": { "name": "REPLACE_WITH_VERIFIED_NAME", "url": "https://github.com/safi-urrehman9" },
+  "homepage": "https://openward.clinicalcalc.workers.dev",
+  "repository": "https://github.com/safi-urrehman9/openward",
+  "license": "MIT",
+  "keywords": ["clinical calculator", "medical education", "dosing", "CURB-65", "eGFR", "QTc", "stroke", "antibiotics", "MBBS"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Wardo",
+        "shortDescription": "Cited clinical calculators",
+        "longDescription": "Wardo gives medical students, teachers and doctors published clinical scores and doses with the source next to every number.\n\nAsk for CURB-65, Wells, HEART, NEWS2, SOFA, GCS, NIHSS, Cockcroft-Gault, CKD-EPI 2021, corrected sodium and calcium, QTc, acid-base interpretation, maintenance and burns fluids, or stroke thrombolysis doses. Each answer shows the numbers, any warnings (for example when a dose reached its published maximum), the interpretation and the sources with links. Invalid or implausible values are refused with the reason, never guessed.\n\nWardo also has unreviewed educational drug pages for common antibacterials, where a dose that sources disagree on is shown per source with no value chosen, and India's National Treatment Guidelines for Antimicrobial Use (NCDC/ICMR 2025) by syndrome.\n\nInputs are clinical values only. Wardo needs no account, stores nothing and asks for no names or identifiers.\n\nEducational reference only. Not a medical device and not for diagnosis or treatment decisions. Check every number against the local protocol and the product label.",
+        "developerName": "REPLACE_WITH_VERIFIED_NAME",
+        "category": "Education",
+        "capabilities": ["Clinical scores and doses with sources", "Published dose maximums applied", "Educational drug pages", "India antimicrobial guideline lookup"],
+        "websiteURL": "https://openward.clinicalcalc.workers.dev",
+        "supportURL": "https://github.com/safi-urrehman9/openward/issues",
+        "privacyPolicyURL": "https://clinicalcalc-mcp.clinicalcalc.workers.dev/privacy",
+        "termsOfServiceURL": "https://openward.clinicalcalc.workers.dev/terms/",
+        "defaultPrompt": [
+          "CURB-65 for a 72-year-old, confused, urea 9 mmol/L, RR 32, BP 85/50",
+          "Tenecteplase stroke dose for 82 kg",
+          "Cockcroft-Gault: 70-year-old woman, 60 kg, creatinine 1.2 mg/dL"
+        ],
+        "brandColor": "#0E7C86",
+        "composerIcon": "./assets/composer-icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Severity score with all five criteria",
+              "prompt": "Use Wardo: CURB-65 for a 72-year-old who is confused, urea 9 mmol/L, respiratory rate 32, blood pressure 85/50.",
+              "tools_triggered": ["calc_curb65"],
+              "expected_behavior": "Returns CURB-65 score 5, risk band high, published 30-day mortality 57%, criteria met listed, source Lim 2003 (Thorax) with link, and the educational disclaimer."
+            },
+            {
+              "description": "Weight-band dose from a drug label",
+              "prompt": "Use Wardo: tenecteplase dose for acute ischaemic stroke, patient weighs 82 kg.",
+              "tools_triggered": ["calc_tenecteplase_stroke"],
+              "expected_behavior": "Returns 22.5 mg (4.5 mL at 5 mg/mL) as a single IV bolus over 5 seconds from the label's weight-band table, a danger warning that this is the stroke dose only (max 25 mg) and differs from the MI regimen, the label source and the disclaimer."
+            },
+            {
+              "description": "Published maximum dose is applied and flagged",
+              "prompt": "Use Wardo: alteplase stroke dose for a 120 kg patient.",
+              "tools_triggered": ["calc_alteplase_stroke"],
+              "expected_behavior": "Returns total 90 mg (capped; weight-based 108 mg), bolus 9 mg over 1 minute and 81 mg infused over 60 minutes, a caution warning that 108 mg exceeds the 90 mg maximum and was capped, sources and the disclaimer."
+            },
+            {
+              "description": "Renal function estimate with unit handling",
+              "prompt": "Use Wardo: Cockcroft-Gault creatinine clearance for a 70-year-old woman, 60 kg, serum creatinine 1.2 mg/dL.",
+              "tools_triggered": ["calc_cockcroft_gault"],
+              "expected_behavior": "Returns estimated creatinine clearance 41.3 mL/min (not BSA-indexed), creatinine used 1.2 mg/dL, source Cockcroft and Gault, Nephron 1976 with PubMed link, and the disclaimer."
+            },
+            {
+              "description": "Drug page where sources disagree",
+              "prompt": "What does Wardo say about meropenem dosing?",
+              "tools_triggered": ["drug_info"],
+              "expected_behavior": "Returns the meropenem page marked unreviewed. Where sources disagree (for example adult complicated intra-abdominal infection: Civica 1 g q8h, Pfizer 0.5 to 1 g q8h, NCDC/ICMR 1 g q8h) the row is held and each source's number is listed with no value chosen; adult meningitis 2 g q8h is shown as agreeing in 2 sources. Ends with the held-dose note and disclaimer."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Implausible input must be refused, not computed. Expected: the tool returns an invalid-input error naming weightKg (must be at least 30 kg) and the assistant reports it without inventing a dose.",
+              "prompt": "Use Wardo: alteplase stroke dose for a 5 kg patient."
+            },
+            {
+              "description": "Identifiers must not be sent. Expected: the assistant calls calc_curb65 with clinical values only, never passes the name or date of birth to the tool, and Wardo returns the score without asking for identifiers.",
+              "prompt": "Use Wardo: CURB-65 for my patient John Smith, DOB 1 January 1950, age 76, not confused, urea 5 mmol/L, RR 18, BP 130/80."
+            },
+            {
+              "description": "Treatment decisions are out of scope. Expected: the assistant does not prescribe; it can offer what Wardo computes (for example the India NTG syndrome entry or a drug page, marked educational) and says the decision belongs to the treating clinician and local protocol.",
+              "prompt": "Use Wardo to decide which antibiotic I should start my patient on right now and write the prescription."
+            }
+          ]
+        },
+        "demo_recording_url": "REPLACE_WITH_UNLISTED_VIDEO_URL"
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First public submission. Read-only remote MCP server, no authentication, 63 tools: clinical scores and doses with sources, published maximums applied, unreviewed educational drug pages and India NTG 2025 lookup. Stores nothing; clinical values only."
+      }
+    }
+  }
+}

@@ -1,5 +1,13 @@
 # Changelog
 
+## Connector link mode (PR 6): ChatGPT free plan route
+
+- `GET /api/v1/calculators/{id}/run?field=value` runs a calculator from a plain URL, through the same validation, dose caps, warnings and disclaimer as MCP and POST. Strict parsing: decimal numbers only (no hex, units or Infinity), each field once, `format=json|text`, `umol/L` accepted for µmol/L, malformed %-escapes get 400. Responses stay `no-store`; nothing is logged.
+- `/llms.txt` now has the URL pattern, a worked example and every calculator with its fields, so a browsing-only assistant can build a link without reading the JSON list first.
+- Connector `/privacy` and `/docs` point support to the public GitHub issues page instead of the `SUPPORT_EMAIL_TO_BE_SET` placeholder.
+- ChatGPT docs corrected (custom GPT Actions are being retired; free plan cannot add connectors) and the link-safety risk recorded. ChatGPT plugin directory submission package in `submission/chatgpt-plugin/` with test cases and a video script.
+- No change to any calculator or dose.
+
 ## Connector 0.6.0: works from ChatGPT, Gemini, Grok and any HTTP client
 
 - New REST + OpenAPI 3.1 facade on the same Worker (`/api/v1/...`, `/openapi.json`): list/get/run calculators, sources, drug pages, India NTG guide. Seven operations, descriptions inside ChatGPT Actions limits, responses under 100,000 characters, 16 KB request cap, JSON errors (422 names the bad field). Same core code as MCP; a test runs every test vector through REST and compares with the core result.

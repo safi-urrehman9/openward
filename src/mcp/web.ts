@@ -5,6 +5,7 @@
  */
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { buildServer } from "./server.js";
+import { CALCULATORS } from "../index.js";
 import { homePage, docsPage, privacyPage } from "../site/pages.js";
 import { handleApi, openapi, API_PREFIX } from "../api/rest.js";
 
@@ -39,7 +40,16 @@ const llmsTxt = (origin: string) => `# Wardo
 - Privacy: ${origin}/privacy
 
 ## For assistants that can only open web pages (no connector)
-Compute by opening a URL: ${origin}${API_PREFIX}/calculators lists every calculator and its input fields; then open ${origin}${API_PREFIX}/calculators/{id}/run?{field}={value}&... with numbers as digits and booleans as true or false. Show the sources and warnings in the answer and never invent a number. Educational reference only.
+Compute by opening a URL. Pattern: ${origin}${API_PREFIX}/calculators/{id}/run?{field}={value}&...&format=text
+Numbers as plain digits (82, 1.2), booleans as true or false, enum fields as one of the listed options, URL-encoded (a space is %20; umol/L is accepted for µmol/L). Missing optional fields can be left out. An invalid or implausible value returns an error naming the field: report it, do not guess.
+Example: ${origin}${API_PREFIX}/calculators/tenecteplase-stroke/run?weightKg=82&format=text
+Full field limits and units: ${origin}${API_PREFIX}/calculators
+Always show the numbers, warnings and sources exactly as returned, and never invent a number. Send clinical values only, never names, dates of birth or record numbers.
+
+## Calculators (id: fields; * = required)
+${CALCULATORS.map((c) => `- ${c.id}: ${c.inputs.map((i) => `${i.name}${i.optional ? "" : "*"}${i.type === "enum" ? `(${(i.options ?? []).join("|")})` : i.type === "boolean" ? "(true|false)" : ""}`).join(", ")}`).join("\n")}
+
+Educational reference only. Not a medical device and not for diagnosis or treatment decisions.
 `;
 
 const html = (body: string) => new Response(body, {

@@ -9,7 +9,11 @@ import {
   CALCULATORS, CITATIONS, DATA_VERSION, DISCLAIMER, ValidationError, run, ANTIBIOTIC_GUIDE, GUIDE_CITATION, GUIDE_VERSION,
   searchGuide, DRUGS, DRUG_NOTE, HELD_NOTE, getDrug, searchDrugs, factCounts, drugFamily,
 } from "../index.js";
-import { SERVER_VERSION } from "../mcp/server.js";
+import { SERVER_VERSION, renderText } from "../mcp/server.js";
+import type { Result } from "../core/types.js";
+
+/** Decimal only: rejects hex/octal/binary literals, Infinity and unit suffixes that Number() would accept or mangle. */
+const DECIMAL = /^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/;
 
 export const API_PREFIX = "/api/v1";
 export const MAX_API_BODY = 16 * 1024;
@@ -43,7 +47,9 @@ async function readJson(req: Request): Promise<{ ok: true; value: unknown } | { 
 
 export async function handleApi(req: Request, url: URL): Promise<Response> {
   const path = url.pathname.slice(API_PREFIX.length).replace(/\/+$/, "") || "/";
-  const seg = path.split("/").filter(Boolean).map(decodeURIComponent);
+  let seg: string[];
+  try { seg = path.split("/").filter(Boolean).map(decodeURIComponent); }
+  catch { return err(400, "bad_path", "The address has a malformed %-escape."); }
   if (req.method === "OPTIONS") return new Response(null, { status: 204 });
   const get = req.method === "GET" || req.method === "HEAD";
 
@@ -57,25 +63,37 @@ export async function handleApi(req: Request, url: URL): Promise<Response> {
     const spec = CALCULATORS.find((c) => c.id === seg[1]);
     if (!spec) return err(404, "unknown_calculator", `No calculator '${seg[1]}'. GET ${API_PREFIX}/calculators lists the ids.`);
     if (seg.length === 2 && get) return sized(calcSummary(spec));
-    // GET run: lets an assistant with only web browsing (no connector) compute by opening a URL. Same code path as POST.
+    // GET run ("link mode"): lets an assistant with only web browsing (no connector) compute by opening a URL.
+    // Same validation and code path as POST. Strict parsing: decimal numbers only, each field once, `format` reserved.
     if (seg.length === 3 && seg[2] === "run" && get) {
       const inputs: Record<string, unknown> = {};
+      let format = "json";
       for (const [k, raw] of url.searchParams) {
+        if (k === "format") {
+          if (raw !== "json" && raw !== "text") return err(422, "invalid_input", "format: must be json or text", { field: k });
+          format = raw; continue;
+        }
+        if (k in inputs) return err(422, "invalid_input", `${k}: given more than once`, { field: k });
         const f = spec.inputs.find((i) => i.name === k);
         if (f?.type === "number") {
-          const n = raw.trim() === "" ? NaN : Number(raw);
-          if (!Number.isFinite(n)) return err(422, "invalid_input", `${k}: must be a number`, { field: k });
-          inputs[k] = n;
+          const t = raw.trim();
+          if (!DECIMAL.test(t)) return err(422, "invalid_input", `${k}: must be a plain decimal number, e.g. 82 or 1.2`, { field: k });
+          inputs[k] = Number(t);
         } else if (f?.type === "boolean") {
           if (raw !== "true" && raw !== "false") return err(422, "invalid_input", `${k}: must be true or false`, { field: k });
           inputs[k] = raw === "true";
+        } else if (f?.type === "enum" && !f.options?.includes(raw) && f.options?.includes(raw.replace(/umol/g, "\u00b5mol"))) {
+          inputs[k] = raw.replace(/umol/g, "\u00b5mol"); // ASCII alias, so a typed URL needs no µ
         } else inputs[k] = raw;
       }
-      try { return sized(run(spec, inputs)); }
+      let result: Result;
+      try { result = run(spec, inputs); }
       catch (e) {
         if (e instanceof ValidationError) return err(422, "invalid_input", e.message, { field: e.field });
         return err(500, "calculation_failed", "The calculation failed. No input was stored.");
       }
+      if (format === "text") return new Response(renderText(result), { headers: { "content-type": "text/plain; charset=utf-8" } });
+      return sized(result);
     }
     if (seg.length === 3 && seg[2] === "run" && req.method === "POST") {
       const body = await readJson(req);
