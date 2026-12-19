@@ -58,7 +58,7 @@ export function wardHome(ctx: Ctx): HTMLElement {
   sync();
   const stop = patient.subscribe(sync);
   const root = h("section", { class: "ward-home", "aria-labelledby": "ward-h" },
-    h("h2", { id: "ward-h", class: "ward-q" }, h("span", {}, "What is"), h("strong", {}, "happening?")),
+    h("h2", { id: "ward-h", class: "ward-q" }, h("span", {}, "What is "), h("strong", {}, "happening?")),
     weightBtn, rail, dots,
     h("p", { class: "hint ward-hint" }, "Swipe the cards. Search is in the bar below."),
     h("a", { href: "#/emergency", class: "em-all", id: "em-all" }, icon("emerg"), h("span", {}, "All emergency tools"), h("span", { "aria-hidden": "true" }, "\u203a")));

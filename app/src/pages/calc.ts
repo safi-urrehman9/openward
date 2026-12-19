@@ -1,5 +1,6 @@
 /** Calculator page: the form, live result bar, working, points table and sources. */
 import { CALCULATORS, CITATIONS, DISCLAIMER, ValidationError, run, type CalculatorSpec, type InputField, type Result, type Warning } from "../../../src/calc.js";
+import { optionPoints } from "../option-points.js";
 import type { Ctx, Env, H } from "../dom.js";
 import { patient, patientFields, URGENT_CALCS, cameFromApp, watchNavigation } from "../session.js";
 import { aiPrompt, encodeShare, fieldHint, parseForm, resultAsText, showWorking, type RawForm } from "../model.js";
@@ -7,12 +8,7 @@ import { aiPrompt, encodeShare, fieldHint, parseForm, resultAsText, showWorking,
 /** Indian units by default; the user can switch, and a share link keeps whatever they chose. */
 const UNIT_DEFAULTS: Record<string, string> = { ureaUnit: "mg/dL urea", creatinineUnit: "mg/dL" };
 
-/** Score options are written "4 Spontaneous"; the number becomes a badge at the end of the row.
- *  Age ranges such as "1 to 4 years" are not points, so they stay as written. */
-export function optionPoints(option: string): { points: string; text: string } | null {
-const m = /^(-?\d+|NT)\s+(?!to\b|or\b)(.+)$/.exec(option);
-return m ? { points: m[1], text: m[2] } : null;
-}
+export { optionPoints };
 
 function fieldEl(h: H, spec: CalculatorSpec, f: InputField, raw: RawForm): HTMLElement {
   const id = `f-${f.name}`;

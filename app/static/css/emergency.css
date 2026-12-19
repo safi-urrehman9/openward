@@ -6,7 +6,7 @@
 .menu nav a.menu-emerg { border: 2px solid var(--danger-line); background: var(--danger-bg); margin-bottom: .35rem; min-height: 56px; display: flex; align-items: center; }
 @media (max-width: 480px) { .brand-text { display: none; } .top-emerg { padding: .4rem .6rem; } }
 
-main.emergency { max-width: 60rem; padding-bottom: calc(var(--tabs-h) + 6rem + env(safe-area-inset-bottom)); }
+main.emergency { padding-bottom: calc(var(--tabs-h) + 6rem + env(safe-area-inset-bottom)); }
 main.emergency h1 { margin-top: .25rem; }
 .em-search { min-height: 60px; font-size: 1.2rem; }
 .em-group { margin: 1.1rem 0 .5rem; font-size: .95rem; color: var(--muted); text-transform: none; }
