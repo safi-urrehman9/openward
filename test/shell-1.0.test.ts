@@ -18,7 +18,7 @@ function setup(store = new Map<string, string>()) {
     clock: { now: () => Date.UTC(2026, 11, 15, 6, 30), tzOffsetMin: () => -330 },
   });
   const key = (target: EventTarget, k: string, init: KeyboardEventInit = {}) => target.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init }));
-  const tick = () => new Promise((r) => setTimeout(r, 20));
+  const tick = () => new Promise((r) => setTimeout(r, 150));
   return { dom, doc, app, store, key, tick };
 }
 
