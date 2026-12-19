@@ -82,8 +82,82 @@ test("discovery: llms.txt lists the endpoints; openai-apps-challenge is 404 unle
   const t = await (await get("/llms.txt")).text();
   assert.match(t, /example\.test\/mcp/);
   assert.match(t, /example\.test\/openapi\.json/);
+  assert.match(t, /only open web pages/);
   assert.equal((await get("/.well-known/openai-apps-challenge")).status, 404);
   const r = await handle(new Request(`${BASE}/.well-known/openai-apps-challenge`), { OPENAI_APPS_CHALLENGE: "tok123" });
   assert.equal(await r.text(), "tok123");
   assert.equal((await get("/.well-known/oauth-protected-resource")).status, 404);
+});
+
+test("api: GET /run with query parameters matches POST (link mode for browsing-only assistants)", async () => {
+  const v = VECTORS.find((x) => x.calc === "tenecteplase-stroke") ?? VECTORS[0];
+  const qs = new URLSearchParams(Object.entries(v.input).map(([k, val]) => [k, String(val)])).toString();
+  const g = await get(`/api/v1/calculators/${v.calc}/run?${qs}`);
+  const p = await post(`/api/v1/calculators/${v.calc}/run`, v.input);
+  assert.equal(g.status, 200);
+  assert.deepEqual(await g.json(), await p.json());
+  assert.equal((await get(`/api/v1/calculators/${v.calc}/run?${[...new URLSearchParams(qs).keys()][0]}=abc`)).status, 422);
+  assert.equal((await get(`/api/v1/calculators/${v.calc}/run?bogus=1`)).status, 422);
+});
+
+test("api: link mode parses strictly (decimal only, one value per field, reserved format) and can answer as plain text", async () => {
+  const base = "/api/v1/calculators/tenecteplase-stroke/run";
+  for (const bad of ["0x52", "82kg", "Infinity", "", "8 2"]) {
+    const r = await get(`${base}?weightKg=${encodeURIComponent(bad)}`);
+    assert.equal(r.status, 422, `weightKg=${bad}`);
+  }
+  assert.equal((await get(`${base}?weightKg=82&weightKg=120`)).status, 422);
+  assert.equal((await get(`${base}?weightKg=82&format=html`)).status, 422);
+  assert.equal((await get(`${base}?weightKg=82.0`)).status, 200);
+  const t = await get(`${base}?weightKg=82&format=text`);
+  assert.equal(t.status, 200);
+  assert.match(t.headers.get("content-type") ?? "", /text\/plain/);
+  assert.equal(t.headers.get("cache-control"), "no-store");
+  const body = await t.text();
+  assert.match(body, /22\.5 mg/);
+  assert.match(body, /Sources:/);
+  assert.match(body, /Educational reference only/);
+  assert.equal((await get("/api/v1/calculators/%E0%A4%A/run")).status, 400);
+  const cg = (u: string) => get(`/api/v1/calculators/cockcroft-gault/run?age=70&weightKg=60&sex=female&creatinine=106&creatinineUnit=${u}`);
+  const [ascii, micro] = await Promise.all([cg("umol/L"), cg(encodeURIComponent("\u00b5mol/L"))]);
+  assert.equal(ascii.status, 200);
+  assert.deepEqual(await ascii.json(), await micro.json());
+});
+
+test("llms.txt: the worked example opens and computes, and every calculator is listed with its fields", async () => {
+  const t = await (await get("/llms.txt")).text();
+  const ex = t.match(/Example: (\S+)/)?.[1];
+  assert.ok(ex, "example URL present");
+  const r = await handle(new Request(ex!));
+  assert.equal(r.status, 200);
+  assert.match(await r.text(), /22\.5 mg/);
+  for (const c of CALCULATORS) {
+    assert.ok(t.includes(`- ${c.id}: `), `${c.id} listed`);
+    for (const i of c.inputs) assert.ok(t.includes(i.name), `${c.id}.${i.name} listed`);
+  }
+});
+
+test("connector pages: support goes to the public GitHub issues page, no placeholder left", async () => {
+  for (const p of ["/privacy", "/docs"]) {
+    const h = await (await get(p)).text();
+    assert.ok(!h.includes("SUPPORT_EMAIL_TO_BE_SET"), p);
+    assert.match(h, /github\.com\/safi-urrehman9\/openward\/issues/, p);
+  }
+});
+
+test("chatgpt plugin package: valid JSON, 5 positive and 3 negative cases naming real tools, listing limits, files present", async () => {
+  const { readFileSync, existsSync } = await import("node:fs");
+  const root = new URL("../../submission/chatgpt-plugin/", import.meta.url);
+  const p = JSON.parse(readFileSync(new URL("plugin.json", root), "utf8"));
+  const m = JSON.parse(readFileSync(new URL("mcp.json", root), "utf8"));
+  const o = p.extensions["com.openai"];
+  assert.equal(o.review.test_cases.positive.length, 5);
+  assert.equal(o.review.test_cases.negative.length, 3);
+  const tools = new Set(["drug_info", ...CALCULATORS.map((c) => `calc_${c.id.replace(/-/g, "_")}`)]);
+  for (const t of o.review.test_cases.positive) for (const n of t.tools_triggered) assert.ok(tools.has(n), n);
+  assert.ok(o.interface.displayName.length <= 30 && o.interface.shortDescription.length <= 30 && o.interface.longDescription.length <= 4000);
+  assert.ok(!/\bfree\b/i.test(o.interface.longDescription + o.interface.shortDescription), "no pricing words");
+  for (const k of ["websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"]) assert.match(o.interface[k], /^https:\/\//);
+  for (const f of [o.interface.logo, o.interface.composerIcon, o.onboardingSkill]) assert.ok(existsSync(new URL(f, root)), f);
+  assert.equal(m.mcpServers.wardo.extensions["com.openai"].auth.type, "none");
 });

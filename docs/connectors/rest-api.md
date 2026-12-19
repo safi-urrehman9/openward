@@ -6,6 +6,7 @@ Base `https://YOUR-HOST/api/v1`. Spec: `/openapi.json` (OpenAPI 3.1). CORS open 
 |---|---|---|
 | GET | `/calculators` | all calculators with exact input fields, limits, sources |
 | GET | `/calculators/{id}` | one calculator |
+| GET | `/calculators/{id}/run?field=value&…` | same computation from a URL, for assistants that can only browse the web. Decimal numbers only, each field once, `umol/L` accepted for µmol/L; add `format=text` for a plain-text answer with sources and disclaimer |
 | POST | `/calculators/{id}/run` | body = input values (or `{"inputs":{...}}`); returns outputs, warnings, interpretation, citations |
 | GET | `/sources/{id}` | full citation |
 | GET | `/drugs?q=` , `/drugs/{id}` | unreviewed antibacterial pages, held doses shown per source |
