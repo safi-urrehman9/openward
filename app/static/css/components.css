@@ -1,0 +1,101 @@
+/* Wardo components 2.0: how every control looks and answers, in one place. Page files say where a control sits and how
+   big it is; this file says how it behaves. Loaded after the page files and before look.css, layout.css and print.css.
+
+   Sources, all MIT, saved under docs/references/:
+   - Astryx (Meta): the press recipes in docs/architecture/press-feedback.md and design:user-states (a translucent overlay
+     on the pressed surface; a press never moves the target or changes its size; disabled means no response; a selected
+     segment keeps its raised surface), the shared focus ring, and the motion tokens with no travel under reduced motion.
+   - 21st (serafimcloud/21st, apps/web/components/ui): the field look (a soft halo ring on focus), the segmented tabs
+     (a track with the chosen item raised), quiet one-edge cards, colour-only transitions of about 200 ms.
+   - Hallmark (nutlope/hallmark): one edge language per surface (a defined edge or a shadow, not both), tokens for every
+     spacing and colour.
+   - The owner's button-feel video: "Copied" feedback in place, slide to confirm for a destructive step, and a disabled
+     button that says why. Those three live at the end of this file and in app/src/feel.ts. */
+
+/* ---- 1. State overlay. Every pressable surface paints hover and press as an inset overlay over its own fill.
+   A surface that wants elevation sets --elev instead of box-shadow, so the overlay and the shadow stack. ---- */
+:where(button, a.chip, .chip, a.row-b, .row-b, .btn-primary, a.practice-card, a.continue-card, a.em-tile, .em-all, a.sit, .sit,
+  .palette-opt, .topic-opt, .topic-sw, .tab, .rail-tab, .rail-menu, .rail-search, .menu nav a, .rail-more nav a, .ward-chip,
+  .ward-step, .ward-weight, .theme-opt, .mode-btn, .topic-tab, details > summary, a.drug-link, .quiz-opt, a.calc-row, .calcs a, nav.seg a) {
+  box-shadow: var(--elev, 0 0 #0000);
+  transition: background-color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(button, a.chip, .chip, a.row-b, .row-b, .btn-primary, a.practice-card, a.continue-card, a.em-tile, .em-all, a.sit, .sit,
+    .palette-opt, .topic-opt, .topic-sw, .tab, .rail-tab, .rail-menu, .rail-search, .menu nav a, .rail-more nav a, .ward-chip,
+    .ward-step, .ward-weight, .theme-opt, .mode-btn, .topic-tab, details > summary, a.drug-link, .quiz-opt, a.calc-row, .calcs a, nav.seg a):not(:disabled, [aria-disabled="true"]):hover {
+    box-shadow: var(--elev, 0 0 #0000), inset 0 0 0 100vmax var(--hover, var(--color-overlay-hover));
+  }
+}
+:where(button, a.chip, .chip, a.row-b, .row-b, .btn-primary, a.practice-card, a.continue-card, a.em-tile, .em-all, a.sit, .sit,
+  .palette-opt, .topic-opt, .topic-sw, .tab, .rail-tab, .rail-menu, .rail-search, .menu nav a, .rail-more nav a, .ward-chip,
+  .ward-step, .ward-weight, .theme-opt, .mode-btn, .topic-tab, details > summary, a.drug-link, .quiz-opt, a.calc-row, .calcs a, nav.seg a):not(:disabled, [aria-disabled="true"]):active {
+  box-shadow: var(--elev, 0 0 #0000), inset 0 0 0 100vmax var(--press, var(--color-overlay-pressed));
+  transition-duration: 0s;
+}
+/* Dark fills (near-black in Day, near-white in Night) take the inverted overlay so the change shows. */
+:where(button.primary, .btn-primary, .sit:first-child, .mode-btn[aria-pressed="true"], .topic-tab[aria-pressed="true"],
+  .theme-opt[aria-pressed="true"], .rail-tab[aria-current="page"], .home-hero, .ward-chip.on, .ward-weight .w-edit, .skip-link) {
+  --hover: var(--color-overlay-hover-inverted); --press: var(--color-overlay-pressed-inverted);
+}
+/* A selected segment keeps its raised surface while pressed (Astryx design:user-states DR3). */
+:where(.mode-btn, .topic-tab, .theme-opt)[aria-pressed="true"]:active { box-shadow: var(--elev, 0 0 #0000); }
+
+/* ---- 2. Buttons (21st's variants, Wardo's sizes). The base is the quiet outline button. ---- */
+button { display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-2); }
+button.primary, .btn-primary { font-weight: var(--font-weight-bold); }
+button.danger { background: var(--surface); }
+:where(button, .btn-primary):disabled, :where(button, .btn-primary)[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+
+/* ---- 3. Fields: the 21st look. A clear edge at rest, a halo ring when focused. ---- */
+:where(input[type="search"], input[type="text"], input[type="number"], select, textarea) {
+  transition: border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+}
+:where(input[type="search"], input[type="text"], input[type="number"], select, textarea):focus-visible {
+  outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus), 0 0 0 5px var(--focus-halo);
+}
+
+/* ---- 4. Focus: one ring for every other control (Astryx focusDefaults). ---- */
+:where(a, button, summary, [tabindex], [role="slider"], input[type="range"]):focus-visible {
+  outline: var(--focus-outline-width) solid var(--focus); outline-offset: var(--focus-outline-offset);
+}
+
+/* ---- 5. Segmented control: the theme switch, the Ward/Study mode switch and the Learn/Try/Quiz tabs share one recipe
+   (21st tabs): a track, the chosen item raised as the demo's dark pill. ---- */
+.theme-seg, .topic-tabs { padding: var(--spacing-1); gap: var(--spacing-1); border-radius: var(--radius-full); }
+.theme-seg .theme-opt { border-radius: var(--radius-full); }
+.theme-seg .theme-opt[aria-pressed="true"] { background: var(--btn); color: var(--btn-fg); box-shadow: none; }
+
+/* ---- 6. Motion: no travel under reduced motion (Astryx design:reduced-motion DR1). Colour fades stay. ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
+
+/* ---- 7. Button feel: "Copied" in place, a disabled button that says why, slide to confirm. Behaviour in app/src/feel.ts. ---- */
+/* Copied: the label is swapped for a tick and the word for a moment; the button keeps its size so nothing jumps. */
+.feel-done { color: var(--ok); }
+button.primary.feel-done, .btn-primary.feel-done { color: var(--btn-fg); }
+.feel-tick { width: var(--size-icon); height: var(--size-icon); flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .feel-tick path { stroke-dasharray: 24; stroke-dashoffset: 24; animation: feel-draw var(--duration-fast-max) var(--ease-standard) forwards; }
+  @keyframes feel-draw { to { stroke-dashoffset: 0; } }
+}
+/* Disabled with a reason: the button stays focusable and its reason is printed under it, not hidden in a tooltip. */
+.feel-why { display: block; margin: var(--spacing-1) 0 0; font-size: var(--text-supporting-size); color: var(--muted); }
+.feel-why:empty { display: none; }
+/* Slide to confirm: a track with a round handle. Drag the handle to the end, or focus it and press End or Enter twice. */
+.slide-confirm { position: relative; display: flex; align-items: center; min-height: var(--size-tab); padding: var(--spacing-1);
+  border-radius: var(--radius-full); background: var(--danger-bg); border: 1.5px solid var(--danger-line); color: var(--danger-line);
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; overflow: hidden; }
+.slide-confirm .slide-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 1%); background: var(--danger-line); opacity: .14; pointer-events: none; }
+.slide-confirm .slide-label { position: absolute; inset: 0; display: grid; place-items: center; padding-inline: var(--size-tab);
+  font-weight: var(--font-weight-bold); font-size: var(--text-label-size); text-align: center; pointer-events: none; }
+.slide-confirm .slide-handle { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: var(--size-control); height: var(--size-control);
+  min-height: var(--size-control); padding: 0; border: 0; border-radius: var(--radius-full); background: var(--danger-line); color: var(--surface);
+  transform: translateX(calc(var(--x, 0) * 1px)); cursor: grab; touch-action: none; }
+.slide-confirm .slide-handle:active { cursor: grabbing; }
+.slide-confirm.is-sprung .slide-handle { transition: transform var(--duration-fast-max) var(--ease-standard); }
+.slide-confirm.is-done { background: var(--surface); border-color: var(--ok); color: var(--ok); }
+.slide-confirm.is-done .slide-handle { background: var(--ok); }

@@ -102,6 +102,8 @@ for (const [w, h] of [[1320, 2868], [1206, 2622], [1290, 2796], [1179, 2556], [1
 <title>${esc(d.title)} · Wardo</title>
 <link rel="icon" href="../icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/layout.css">
 </head>
 <body>
 <div id="app">

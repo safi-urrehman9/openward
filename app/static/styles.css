@@ -21,7 +21,20 @@
   --emerg-bg: #A23E14; --emerg-fg: #FFFFFF; --emerg-ring: #F3D2BA;
   --ok: #1E6B3A;
   --ecg-bg: #FFF7F7; --ecg-minor: #F4C7C7; --ecg-major: #E08A8A; --ecg-trace: #111111; --ecg-ink: #111111;
-  --scrim: rgba(42, 42, 38, .45); --shadow: 0 10px 28px rgba(42, 42, 38, .18);
+  --scrim: rgba(20, 10, 40, .3); --shadow: var(--shadow-high);
+  /* Elevation, state overlays and the demo's glass details (Astryx shadow and overlay roles) */
+  --shadow-low: 0 1px 2px rgba(20, 10, 50, .05), 0 2px 8px rgba(20, 10, 50, .06);
+  --shadow-med: 0 1px 2px rgba(20, 10, 50, .06), 0 4px 14px rgba(20, 10, 50, .1);
+  --shadow-high: 0 2px 4px rgba(20, 10, 50, .08), 0 12px 32px rgba(20, 10, 50, .18);
+  --shadow-sheet: 0 -14px 34px -12px rgba(30, 20, 60, .4);
+  --shadow-glass: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 0 0 1px var(--glass-line), 0 8px 22px -10px rgba(20, 10, 50, .35);
+  --tab-on-bg: rgba(255, 255, 255, .8); --tab-on-fg: #14121C; --shadow-tab-on: inset 0 1px 0 #FFFFFF, 0 2px 8px -2px rgba(20, 10, 50, .3);
+  --color-overlay-hover: rgba(20, 10, 50, .05); --color-overlay-pressed: rgba(20, 10, 50, .1);
+  --color-overlay-hover-inverted: rgba(255, 255, 255, .12); --color-overlay-pressed-inverted: rgba(255, 255, 255, .22);
+  --focus-halo: rgba(91, 53, 224, .22);
+  --color-success-muted: #E3F3E7; --color-on-success-muted: #14502A; --color-error-muted: #FDE3E1; --color-on-error-muted: #8C1D18;
+  --color-light-fill: rgba(255, 255, 255, .85); --color-on-light: #17141F; --on-btn-soft: rgba(255, 255, 255, .16);
+  --seg-track: rgba(255, 255, 255, .7); --switch-knob: #FFFFFF;
   color-scheme: light;
 }
 /* Night: the same layout on a warm dark screen. Chosen in the menu, or followed from the device when unset. */
@@ -38,7 +51,19 @@
   --emerg-bg: #E58A5A; --emerg-fg: #1A0E08; --emerg-ring: #F2E3D3;
   --ok: #7FD39A;
   --ecg-bg: #0F1618; --ecg-minor: #1C3328; --ecg-major: #2A5238; --ecg-trace: #7FD39A; --ecg-ink: #C4F0D2;
-  --scrim: rgba(5, 8, 9, .66); --shadow: 0 12px 32px rgba(0, 0, 0, .5);
+  --scrim: rgba(5, 8, 9, .66); --shadow: var(--shadow-high);
+  --shadow-low: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 8px rgba(0, 0, 0, .25);
+  --shadow-med: 0 1px 2px rgba(0, 0, 0, .35), 0 4px 14px rgba(0, 0, 0, .35);
+  --shadow-high: 0 2px 4px rgba(0, 0, 0, .4), 0 12px 32px rgba(0, 0, 0, .5);
+  --shadow-sheet: 0 -14px 34px -12px rgba(0, 0, 0, .7);
+  --shadow-glass: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px var(--glass-line), 0 8px 22px -10px rgba(0, 0, 0, .6);
+  --tab-on-bg: rgba(255, 255, 255, .16); --tab-on-fg: #F2EFFA; --shadow-tab-on: inset 0 1px 0 rgba(255, 255, 255, .25);
+  --color-overlay-hover: rgba(255, 255, 255, .06); --color-overlay-pressed: rgba(255, 255, 255, .12);
+  --color-overlay-hover-inverted: rgba(20, 18, 26, .08); --color-overlay-pressed-inverted: rgba(20, 18, 26, .16);
+  --focus-halo: rgba(167, 139, 250, .28);
+  --color-success-muted: #1E3A28; --color-on-success-muted: #A8E6BC; --color-error-muted: #3D1E1C; --color-on-error-muted: #F6B8B2;
+  --color-light-fill: rgba(20, 18, 26, .1); --color-on-light: #14121A; --on-btn-soft: rgba(20, 18, 26, .1);
+  --seg-track: #272333; --switch-knob: #FFFFFF;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -55,7 +80,19 @@
     --emerg-bg: #E58A5A; --emerg-fg: #1A0E08; --emerg-ring: #F2E3D3;
     --ok: #7FD39A;
     --ecg-bg: #0F1618; --ecg-minor: #1C3328; --ecg-major: #2A5238; --ecg-trace: #7FD39A; --ecg-ink: #C4F0D2;
-    --scrim: rgba(5, 8, 9, .66); --shadow: 0 12px 32px rgba(0, 0, 0, .5);
+    --scrim: rgba(5, 8, 9, .66); --shadow: var(--shadow-high);
+    --shadow-low: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 8px rgba(0, 0, 0, .25);
+    --shadow-med: 0 1px 2px rgba(0, 0, 0, .35), 0 4px 14px rgba(0, 0, 0, .35);
+    --shadow-high: 0 2px 4px rgba(0, 0, 0, .4), 0 12px 32px rgba(0, 0, 0, .5);
+    --shadow-sheet: 0 -14px 34px -12px rgba(0, 0, 0, .7);
+    --shadow-glass: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px var(--glass-line), 0 8px 22px -10px rgba(0, 0, 0, .6);
+    --tab-on-bg: rgba(255, 255, 255, .16); --tab-on-fg: #F2EFFA; --shadow-tab-on: inset 0 1px 0 rgba(255, 255, 255, .25);
+    --color-overlay-hover: rgba(255, 255, 255, .06); --color-overlay-pressed: rgba(255, 255, 255, .12);
+    --color-overlay-hover-inverted: rgba(20, 18, 26, .08); --color-overlay-pressed-inverted: rgba(20, 18, 26, .16);
+    --focus-halo: rgba(167, 139, 250, .28);
+    --color-success-muted: #1E3A28; --color-on-success-muted: #A8E6BC; --color-error-muted: #3D1E1C; --color-on-error-muted: #F6B8B2;
+    --color-light-fill: rgba(20, 18, 26, .1); --color-on-light: #14121A; --on-btn-soft: rgba(20, 18, 26, .1);
+    --seg-track: #272333; --switch-knob: #FFFFFF;
     color-scheme: dark;
   }
 }

@@ -1,0 +1,68 @@
+/* Wardo tokens 2.0: every size, radius, shadow, duration and z-index the pages use. Colours live in styles.css (Day,
+   Night and Auto blocks); everything else is here, so a page file names a token and never a raw number.
+
+   Ported from Meta's Astryx design system (docs/references/astryx; source packages/core/src/theme/tokens.stylex.ts and
+   docs/architecture/theme-tokens.md, MIT):
+   - the token families and their names: spacing, size, radius, shadow, duration, ease, font size, font weight, focus;
+   - INV9: spacing is rem, 1 step = .25rem, so gaps follow the reader's root font size like the type does;
+   - the 1.2 type ramp anchored at 14 px (12, 14, 17, 20, 24, 29, 35, 42);
+   - motion: three duration bands and a decelerating standard ease, an accelerating exit ease;
+   - state: hover and pressed are a translucent overlay painted over the fill (design:user-states DR1), never a move
+     or a size change (architecture:press-feedback, "a press paints and does nothing else").
+   Wardo-only tokens (Astryx INV8 "theme-local"): the demo's display sizes (32, 44, 50 px), its light (300) and heavy (800)
+   weights, its 16/20/24/28 px radii and its touch sizes, which follow the phone rule of 44 px or more.
+   Rules and reasons: docs/DESIGN.md, section "Tokens". */
+
+:root {
+  /* ---- Spacing (Astryx --spacing-N = N x .25rem). layout.css names the page scale (--space-*) from these. ---- */
+  --spacing-0: 0rem; --spacing-0-5: .125rem; --spacing-1: .25rem; --spacing-2: .5rem; --spacing-3: .75rem;
+  --spacing-4: 1rem; --spacing-5: 1.25rem; --spacing-6: 1.5rem; --spacing-8: 2rem; --spacing-10: 2.5rem; --spacing-16: 4rem;
+
+  /* ---- Type: the Astryx ramp, then the roles a page uses ---- */
+  --font-size-sm: .75rem;      /* 12 px, the smallest text in the app */
+  --font-size-base: .875rem;   /* 14 px */
+  --font-size-lg: 1.0625rem;   /* 17 px, body */
+  --font-size-xl: 1.25rem;     /* 20 px */
+  --font-size-2xl: 1.5rem;     /* 24 px */
+  --font-size-3xl: 1.8125rem;  /* 29 px */
+  --font-size-4xl: 2.1875rem;  /* 35 px */
+  --font-size-5xl: 2.625rem;   /* 42 px */
+  --text-body-size: var(--font-size-lg);
+  --text-label-size: var(--font-size-base);
+  --text-supporting-size: var(--font-size-sm);
+  --text-heading-1-size: var(--font-size-3xl);
+  --text-heading-2-size: var(--font-size-xl);
+  --text-heading-3-size: var(--font-size-lg);
+  --text-hero-size: 2rem;        /* Wardo: the demo's two-line question headings */
+  --text-figure-size: 2.75rem;   /* Wardo: one big number (due count, score) */
+  --text-figure-lg-size: 3.125rem; /* Wardo: the weight in the weight sheet */
+  --font-weight-light: 300; --font-weight-normal: 400; --font-weight-medium: 500; --font-weight-semibold: 600;
+  --font-weight-bold: 700; --font-weight-heavy: 800;
+  --line-height-tight: 1.05; --line-height-snug: 1.25; --line-height-body: 1.5;
+  --tracking-display: -.04em; --tracking-heading: -.03em; --tracking-tight: -.02em; --tracking-label: .04em;
+
+  /* ---- Size: touch targets. 44 px is the floor everywhere; ward controls are bigger. ---- */
+  --size-target: 44px; --size-control: 48px; --size-row: 52px; --size-tab: 56px; --size-hero-control: 60px;
+  --size-icon: 22px; --size-icon-lg: 26px;
+
+  /* ---- Radius (Astryx roles; Wardo values from the approved demo) ---- */
+  --radius-inner: 8px;        /* inside a control: kbd, small badges */
+  --radius-element: 16px;     /* buttons, inputs, rows */
+  --radius-box: 20px;         /* boxes, menus, the search sheet */
+  --radius-container: 24px;   /* cards */
+  --radius-page: 28px;        /* the situation cards and sheets */
+  --radius-full: 99px;        /* pills and round buttons */
+
+  /* ---- Focus ring: one definition (Astryx focusDefaults); 3 px for the ward's glare ---- */
+  --focus-outline-width: 3px; --focus-outline-offset: 2px;
+
+  /* ---- Motion (Astryx durationDefaults, easeDefaults) ---- */
+  --duration-fast-min: 130ms; --duration-fast: 175ms; --duration-fast-max: 230ms;
+  --duration-medium: 410ms; --duration-slow: 975ms;
+  --duration-exit: var(--duration-fast);
+  --ease-standard: cubic-bezier(.24, 1, .4, 1);
+  --ease-exit: cubic-bezier(.3, 0, .6, .6);
+
+  /* ---- Stacking ---- */
+  --z-bar: 20; --z-raised: 21; --z-install: 30; --z-sheet: 60; --z-palette: 80; --z-toast: 85; --z-tour: 90; --z-skip: 100;
+}
