@@ -65,10 +65,10 @@ export function homePage(ctx: Ctx): HTMLElement {
     const tile = (cap: string, big: string, small?: string) => h("div", { class: "duo-tile" }, h("span", { class: "cap" }, cap), h("strong", {}, big, small ? h("em", {}, ` ${small}`) : null));
     const explore: Array<[string, string, string]> = [["#/cases", "Cases", "Neurology, one at a time"], ["#/ecg", "ECG", "Read a rhythm"], ["#/abx", "Antibiotics", "Regimens by condition"], ["#/drugs", "Drugs", "Doses, labels and sources"], ["#/fluids", "Fluids", "Maintenance, deficit, infusates"], ["#/calcs", "Calculators", `All ${CALCULATORS.length} scores and doses`]];
     return [
-      h("h2", { class: "hl", id: "study-hl" }, h("span", {}, "Learn one"), h("b", {}, "thing today")),
+      h("h2", { class: "hl", id: "study-hl" }, h("span", {}, "Learn one "), h("b", {}, "thing today")),
       h("a", { href: "#/learn/curb65", class: "home-hero", id: "study-hero" },
-        h("span", { class: "cap" }, "CONTINUE"), h("strong", {}, "CURB-65"), h("span", { class: "s" }, "Read, try it, then a 3-question quiz"), h("span", { class: "open" }, "Open \u203a")),
-      h("div", { class: "duo" }, tile("ANSWERED", String(st.answers)), tile("TOPICS", String(TOPICS.length), "ready")),
+        h("span", { class: "cap" }, "Continue"), h("strong", {}, "CURB-65"), h("span", { class: "s" }, "Read, try it, then a 3-question quiz"), h("span", { class: "open" }, "Open \u203a")),
+      h("div", { class: "duo" }, tile("Answered", String(st.answers)), tile("Topics", String(TOPICS.length), "ready")),
       h("section", { class: "explore", "aria-labelledby": "explore-h" }, h("h2", { id: "explore-h" }, "Explore"),
         h("ul", { class: "explore-list" }, ...explore.map(([href, name, sub]) => h("li", {}, h("a", { href, class: "row-b" }, h("span", {}, h("b", {}, name), h("small", {}, sub)), h("span", { "aria-hidden": "true" }, "\u203a")))),
           h("li", {}, h("a", { href: "#/about", class: "row-b" }, h("span", {}, h("b", {}, "Settings and about"), h("small", {}, "Day or Night, tour, privacy, your AI assistant")), h("span", { "aria-hidden": "true" }, "\u203a"))))),

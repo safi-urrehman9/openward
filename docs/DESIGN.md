@@ -10,6 +10,16 @@ Wardo is for the emergency ward and for daily practice by doctors and students, 
 
 **1.3 change, 19 Dec 2026 (reason first).** Every page had its own margins. Layout is now one rule, in `docs/LAYOUT.md` and `app/static/css/layout.css`: one container, one gutter scale, one spacing scale, three block distances. A page-specific width or margin is a rule break and needs a written reason here; none exist except the full-bleed tour.
 
+**1.4 decision, 19 Dec 2026 (reason first): the demo look is a documented exception to two Hallmark rules.** Hallmark (`docs/references/hallmark/gates.md`) bans one italic word inside a roman heading (gate 38i) and small tracked capital labels (gate 67). The Wardo working demo uses both: the italic second line of "Learn one *thing today*" and "What is *happening?*", and the labels CONTINUE, ANSWERED and TOPICS. The owner asked for the demo "exactly" and left this choice to us, so the demo look stays. Hallmark's two rules are taste rules against machine-made pages; the demo is a deliberate, owner-approved look, used in two headings and three labels, not a page-wide habit. The exception holds only on these conditions, checked against accessibility (WCAG 2.1 AA) and tested in `test/demo-look.test.ts`:
+
+- The italic part sits on its own line (a block), so it reads as a second line, never as a highlighted word mid-sentence. Only the Study and Ward headings use it.
+- The split headings keep a space between their two parts, so the heading's accessible name is "Learn one thing today", not "Learn onething today".
+- Capitals come from CSS (`text-transform: uppercase`), never typed: the text is "Continue", "Answered", "Topics", so screen readers read a word, not letters.
+- Tracking stays at .04em or less, labels stay one or two words, and text stays 12 px or more.
+- Contrast (measured 19 Dec): label on card 6.7:1 Day, 7.0:1 Night; Explore heading on page 5.9:1 Day, 7.6:1 Night; hero label 12.4:1 Day, 9.3:1 Night. All above 4.5:1.
+
+Any new italic heading word or capital label outside these is still a rule break.
+
 ## Layout and flow
 
 - Top bar: the Wardo mark and name (links Home) and a menu button. The menu holds Study and review, Take the tour (the 3D world, now at #/world), About, Use with your AI assistant, and Screen look: Day, Night or Auto (saved on the device as `ow.theme`; unset or an old "monitor" value means Auto, "day" stays Day).
