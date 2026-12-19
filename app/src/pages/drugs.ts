@@ -7,14 +7,16 @@ import { DISCLAIMER } from "../../../src/calc.js";
 import { DRUGS } from "../../../src/modules/clinical/drugs/data.js";
 import { DRUG_NOTE, HELD_NOTE, FAMILY_ORDER, drugFamily, factCounts, formatDose, getDrug, isHeld, readAt, searchDrugs, statusLabel, type DoseFact, type DrugPage } from "../../../src/modules/clinical/drugs/index.js";
 import { searchGuide } from "../../../src/modules/clinical/guides/antibiotics.js";
-import type { Ctx } from "../dom.js";
+import { APP_NAME, type Ctx } from "../dom.js";
 import { drugItemId } from "../study-items.js";
 import { abxSegmented } from "./drugs-nav.js";
 
 type DrugRoute = { mode: "list"; q: string } | { mode: "page"; id: string } | { mode: "compare"; ids: string[] } | { mode: "quiz"; id?: string };
 
 export function drugsPage(ctx: Ctx, r: DrugRoute): HTMLElement {
-  if (r.mode === "page") { const d = getDrug(r.id); if (d) return drugPage(ctx, d); return listPage(ctx, ""); }
+  // The shell titles a drug page from its address before this loads; correct it here: the drug's own name, or the
+  // list's title when the id is unknown (the list is shown then).
+  if (r.mode === "page") { const d = getDrug(r.id); ctx.env.doc.title = `${d ? d.name : "Drugs"} · ${APP_NAME}`; if (d) return drugPage(ctx, d); return listPage(ctx, ""); }
   if (r.mode === "compare") return comparePage(ctx, r.ids);
   if (r.mode === "quiz") return quizPage(ctx, r.id);
   return listPage(ctx, r.q);
