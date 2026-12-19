@@ -7,6 +7,7 @@
  * turned it off; the same chapters then show as calm, flat panels. Nothing here is needed to use a tool.
  */
 import { CALCULATORS, DISCLAIMER, calculate, getCitation } from "../../../src/calc.js";
+import { copyWithFeel } from "../feel.js";
 import { generate as generateEcg, type Rhythm } from "../../../src/modules/clinical/ecg/generator.js";
 import { RHYTHM_NAMES } from "../../../src/modules/clinical/ecg/reader.js";
 import { ECG_CASES, type EcgCase } from "../../../src/modules/clinical/ecg/cases.js";
@@ -171,7 +172,7 @@ export function worldPage(ctx: Ctx): HTMLElement {
     h("p", { class: "lead" }, "Add this address as a custom connector in Claude, or another assistant that accepts MCP connectors. The assistant then calls these calculators for the numbers instead of working them out itself. No sign-in; inputs are not stored."),
     h("p", {}, h("code", { id: "w-connector" }, CONNECTOR_URL)),
     h("div", { class: "cta" },
-      h("button", { type: "button", class: "pill primary", id: "w-copy", onclick: () => { void env.copy(CONNECTOR_URL).then(() => { copied.textContent = "Copied."; }, () => { copied.textContent = "Could not copy. Select the address and copy it."; }); } }, "Copy address"),
+      h("button", { type: "button", class: "pill primary", id: "w-copy", onclick: (e) => { void copyWithFeel(e.currentTarget as HTMLElement, env.copy, CONNECTOR_URL, () => { copied.textContent = "Address copied."; }, () => { copied.textContent = "Could not copy. Select the address and copy it."; }); } }, "Copy address"),
       copied));
 
   const qa = (q: string, a: string) => h("details", {}, h("summary", {}, q), h("p", {}, a));

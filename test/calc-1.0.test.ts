@@ -80,7 +80,7 @@ test("calculator page: review status sits beside the title in words, favourite a
   (doc.querySelector('[data-action="copy-link"]') as HTMLButtonElement).click();
   await new Promise((r) => setTimeout(r, 0));
   assert.match(copied[0], /#\/c\/qtc\?/);
-  assert.equal(doc.querySelector('[data-action="copy-link"]')!.textContent, "Copy link");
+  assert.equal(doc.querySelector('[data-action="copy-link"]')!.textContent, "Copied", "the button says it copied");
 });
 
 test("fluids: tools still listed, each with a favourite star", async () => {

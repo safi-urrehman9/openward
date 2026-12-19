@@ -38,7 +38,7 @@ export function showUpdateToast(doc: Document, h: Ctx["h"], reload: () => void):
   const btn = h("button", { type: "button", class: "primary" }, "Reload");
   const close = h("button", { type: "button", "aria-label": "Not now, reload later" }, "Not now");
   const bar = h("div", { id: "update-toast", class: "toast", role: "status" }, h("span", {}, "A new version of Wardo is ready."), btn, close);
-  btn.addEventListener("click", () => { btn.disabled = true; reload(); });
+  btn.addEventListener("click", () => { btn.disabled = true; btn.textContent = "Reloading"; reload(); });
   close.addEventListener("click", () => bar.remove());
   doc.body.append(bar);
   return bar;

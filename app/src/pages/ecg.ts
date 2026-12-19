@@ -1,5 +1,6 @@
 /** ECG simulator pages, loaded when first opened. */
 import { CITATIONS, DISCLAIMER } from "../../../src/calc.js";
+import { isOff, setOff } from "../feel.js";
 import { generate as generateEcg, RHYTHMS, type EcgParams, type Rhythm } from "../../../src/modules/clinical/ecg/generator.js";
 import { RHYTHM_NAMES } from "../../../src/modules/clinical/ecg/reader.js";
 import { layoutPaper } from "../../../src/modules/clinical/ecg/render.js";
@@ -42,12 +43,12 @@ export function ecgPage({ h, doc, env, study }: Ctx, route: { id?: string; custo
       const svg = box.querySelector("svg");
       svg?.classList.remove(...sizes); svg?.classList.add(sizes[z]);
       state.textContent = `Size: ${labels[z]}.`;
-      out.disabled = z === 0; inn.disabled = z === sizes.length - 1;
+      setOff(out, z === 0 ? "Already at the smallest size." : null); setOff(inn, z === sizes.length - 1 ? "Already at the largest size." : null);
     };
     const inn = h("button", { type: "button", "data-zoom": "in", "aria-label": "Zoom in on the strip" }, "Zoom in +");
-    const out = h("button", { type: "button", "data-zoom": "out", "aria-label": "Zoom out of the strip", disabled: "" }, "Zoom out −");
-    inn.addEventListener("click", () => apply(z + 1));
-    out.addEventListener("click", () => apply(z - 1));
+    const out = h("button", { type: "button", "data-zoom": "out", "aria-label": "Zoom out of the strip" }, "Zoom out −");
+    inn.addEventListener("click", () => { if (!isOff(inn)) apply(z + 1); });
+    out.addEventListener("click", () => { if (!isOff(out)) apply(z - 1); });
     const scroll = (dir: number) => () => box.scrollBy?.({ left: dir * box.clientWidth * 0.6 });
     const left = h("button", { type: "button", "data-scroll": "left", "aria-label": "Earlier part of the strip" }, "◀ Earlier");
     const right = h("button", { type: "button", "data-scroll": "right", "aria-label": "Later part of the strip" }, "Later ▶");
@@ -56,7 +57,9 @@ export function ecgPage({ h, doc, env, study }: Ctx, route: { id?: string; custo
       if (e.key === "+" || e.key === "=") { apply(z + 1); e.preventDefault(); }
       else if (e.key === "-") { apply(z - 1); e.preventDefault(); }
     });
-    return h("div", { class: "ecg-controls actions", role: "group", "aria-label": "Strip controls" }, out, inn, left, right, state);
+    const group = h("div", { class: "ecg-controls actions", role: "group", "aria-label": "Strip controls" }, out, inn, left, right, state);
+    setOff(out, "Already at the smallest size.");
+    return group;
   }
 
   function ecgSources(): HTMLElement {
