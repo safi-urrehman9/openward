@@ -138,3 +138,34 @@ test("QA F4, F6, F7: notes field is 16 px or more, legal links are full targets,
   await app.render("#/study");
   for (const th of doc.querySelectorAll("#study-progress thead th")) assert.ok(th.textContent!.trim(), "no empty header cell");
 });
+
+test("tour: never blocks a page; opening another page, tapping outside or the close button ends it", async () => {
+  const tick = () => new Promise((r) => setTimeout(r, 20));
+  const a = setup();
+  await a.app.render("#/"); await tick();
+  assert.ok(a.doc.getElementById("tour"), "first visit shows the tour");
+  assert.notEqual(a.doc.activeElement?.closest?.("#tour") ?? null, a.doc.getElementById("tour"), "it does not take focus");
+  await a.app.render("#/calcs");
+  assert.equal(a.doc.getElementById("tour"), null, "another page ends it");
+  assert.equal(a.store.get("ow.tour"), "done");
+
+  const b = setup();
+  await b.app.render("#/"); await tick();
+  b.doc.body.dispatchEvent(new b.win.MouseEvent("pointerdown", { bubbles: true }));
+  assert.equal(b.doc.getElementById("tour"), null, "a tap outside ends it");
+
+  const c = setup();
+  await c.app.render("#/"); await tick();
+  c.doc.querySelector<HTMLButtonElement>(".tour-close")!.click();
+  assert.equal(c.doc.getElementById("tour"), null, "the close button ends it");
+});
+
+test("calculator page: Show working appears once; CURB-65 names its criteria in words", async () => {
+  const { doc, app } = setup();
+  await app.render("#/c/curb65?confusion=true&urea=8&ureaUnit=mmol%2FL&respiratoryRate=32&systolicBp=85&diastolicBp=50&age=70");
+  const all = [...doc.querySelectorAll("#main button, #main summary")].filter((e) => /^\s*Show working\s*$/.test(e.textContent!));
+  assert.equal(all.length, 1);
+  const text = doc.getElementById("result")?.textContent ?? "";
+  assert.doesNotMatch(text, /respiratoryRate|bloodPressure/);
+  assert.match(text, /Respiratory rate 30\/min or more/);
+});

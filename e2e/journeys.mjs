@@ -287,7 +287,7 @@ await journey("calc-favourite-and-share", async ({ page, shot, fail }) => {
   await page.waitForTimeout(100);
   const st = await text(page, ".copy-status");
   if (!/copied|^$/.test(st) && !(await page.locator(".copy-status textarea").count())) fail(`copy status "${st}"`);
-  await page.click("summary:has-text('Show working')").catch(() => {});
+  await page.click("summary:has-text('Constants and sources')").catch(() => {});
 });
 
 // ---------------------------------------------------------------- fluids

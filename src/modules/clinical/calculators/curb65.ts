@@ -47,6 +47,14 @@ export const curb65: CalculatorSpec<Curb65Input> = {
       bloodPressure: i.systolicBp < k.sbpThreshold.value || i.diastolicBp <= k.dbpThreshold.value,
       age: i.age >= k.ageThreshold.value,
     };
+    // Display names for the criteria met (the same thresholds as above, read from the constants).
+    const critLabel: Record<keyof typeof crit, string> = {
+      confusion: "Confusion",
+      urea: `Urea over ${k.ureaThresholdMmol.value} mmol/L`,
+      respiratoryRate: `Respiratory rate ${k.respRateThreshold.value}/min or more`,
+      bloodPressure: `Systolic under ${k.sbpThreshold.value} or diastolic ${k.dbpThreshold.value} mmHg or less`,
+      age: `Age ${k.ageThreshold.value} or older`,
+    };
     const score = Object.values(crit).filter(Boolean).length;
     const mortality = k.mortalityPct[score];
     const warnings: Warning[] = [];
@@ -61,7 +69,7 @@ export const curb65: CalculatorSpec<Curb65Input> = {
       ureaMmol: num("Urea", ureaMmol, "mmol/L", ["si-units-urea"], 2),
       mortality30d: { label: "30-day mortality in derivation/validation cohorts", value: mortality, unit: "%", raw: mortality, citations: ["lim-2003-curb65"] },
       riskBand: { label: "Risk band", value: band, citations: ["lim-2003-curb65"] },
-      criteriaMet: { label: "Criteria met", value: Object.entries(crit).filter(([, v]) => v).map(([n]) => n).join(", ") || "none", citations: ["lim-2003-curb65"] },
+      criteriaMet: { label: "Criteria met", value: (Object.keys(crit) as Array<keyof typeof crit>).filter((n) => crit[n]).map((n) => critLabel[n]).join("; ") || "none", citations: ["lim-2003-curb65"] },
     }, [
       `CURB-65 = ${score}: published 30-day mortality ${mortality}%.`,
       "Lim 2003 grouped 0-1 as low risk, 2 as intermediate and 3-5 as high risk; management thresholds follow local guidelines.",

@@ -67,6 +67,7 @@ export function mount(root: HTMLElement, env: Env) {
   /** Draws the screen for a hash. Screens other than the calculators load their code on first use;
    *  the promise resolves once the screen, and anything it loads, is in place. */
   async function render(hash: string): Promise<void> {
+    doc.getElementById("tour")?.dispatchEvent(new (doc.defaultView ?? globalThis).Event("tour:end")); // a new page ends the first-visit tour
     const route = decodeRoute(hash);
     recordLast(env.storage, hash);
     const mine = ++renderCount;

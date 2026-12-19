@@ -288,7 +288,7 @@ export function calcPage(ctx: Ctx, id: string, raw: RawForm): HTMLElement {
     // On wide screens the inputs and the result sit side by side, so the result stays in view while you type.
     h("div", { class: "calc-body" }, calcInput, out),
     ...(compact ? [explainer] : []),
-    ...(working.length ? [h("details", { class: "working" }, h("summary", {}, "Show working"),
+    ...(working.length ? [h("details", { class: "working" }, h("summary", {}, "Constants and sources"),
       h("p", {}, spec.summary),
       h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "Constant"), h("th", {}, "Value"), h("th", {}, "Source line"))),
         h("tbody", {}, ...working.map((w) => h("tr", {},

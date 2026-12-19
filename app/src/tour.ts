@@ -1,6 +1,8 @@
 /**
  * First-visit tour: four coach marks on Home. Each points at an element with data-tour="search|today|practice|menu";
  * a step whose element is missing is skipped. Finishing or skipping sets ow.tour, so it never shows again.
+ * It never stands in the way: tapping anywhere outside the card, Escape, the close button or opening another page
+ * ends it (the shell sends "tour:end" on every render), and it does not take focus from what the user was doing.
  */
 import type { Ctx } from "./dom.js";
 
@@ -33,8 +35,9 @@ export function startTour(ctx: Ctx): boolean {
   const text = h("p", { class: "tour-text", id: "tour-text" });
   const count = h("span", { class: "tour-count" });
   const skip = h("button", { type: "button", class: "tour-skip" }, "Skip");
+  const close = h("button", { type: "button", class: "tour-close", "aria-label": "Close the tour" }, "\u00d7");
   const next = h("button", { type: "button", class: "primary tour-next" }, "Next");
-  const card = h("div", { id: "tour", class: "tour", role: "dialog", "aria-labelledby": "tour-title", "aria-describedby": "tour-text" }, count, title, text, h("div", { class: "tour-actions" }, skip, next));
+  const card = h("div", { id: "tour", class: "tour", role: "dialog", "aria-modal": "false", "aria-labelledby": "tour-title", "aria-describedby": "tour-text" }, h("div", { class: "tour-head" }, count, close), title, text, h("div", { class: "tour-actions" }, skip, next));
   let lit: HTMLElement | null = null;
 
   const place = () => {
@@ -54,16 +57,22 @@ export function startTour(ctx: Ctx): boolean {
     next.textContent = i === steps.length - 1 ? "Done" : "Next";
     place();
   };
-  const end = () => {
-    markSeen(ctx); lit?.classList.remove("tour-target"); card.remove(); doc.removeEventListener("keydown", onKey, true);
-    if (opener && opener.isConnected) opener.focus();
+  let ended = false;
+  const end = (refocus = true) => {
+    if (ended) return; ended = true;
+    markSeen(ctx); lit?.classList.remove("tour-target"); card.remove();
+    doc.removeEventListener("keydown", onKey, true); doc.removeEventListener("pointerdown", onOutside, true);
+    if (refocus && card.contains(doc.activeElement) && opener && opener.isConnected) opener.focus();
   };
+  function onOutside(e: Event) { if (!card.contains(e.target as Node)) end(false); }
   function onKey(e: KeyboardEvent) { if (e.key === "Escape") { e.preventDefault(); end(); } }
-  skip.addEventListener("click", end);
+  skip.addEventListener("click", () => end());
+  close.addEventListener("click", () => end());
+  card.addEventListener("tour:end", () => end(false));
   next.addEventListener("click", () => { if (i === steps.length - 1) end(); else { i++; show(); next.focus(); } });
   doc.addEventListener("keydown", onKey, true);
+  doc.addEventListener("pointerdown", onOutside, true);
   doc.body.append(card);
   show();
-  next.focus();
   return true;
 }

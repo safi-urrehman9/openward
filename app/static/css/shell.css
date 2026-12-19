@@ -85,7 +85,9 @@ kbd { font: inherit; font-size: var(--text-supporting-size); padding: var(--spac
 .palette-empty { margin: var(--spacing-4) var(--spacing-3); color: var(--muted); }
 
 /* ---- First-visit tour and update toast ---- */
-.tour { position: fixed; z-index: var(--z-tour); padding: var(--spacing-4); background: var(--surface); border: 2px solid var(--accent); border-radius: var(--radius-box); }
+.tour { position: fixed; z-index: var(--z-tour); padding: var(--spacing-3) var(--spacing-4) var(--spacing-4); background: var(--card); border-radius: var(--radius-box); box-shadow: var(--shadow-high); }
+.tour-head { display: flex; align-items: center; justify-content: space-between; }
+.tour-close { width: var(--size-target); height: var(--size-target); min-height: var(--size-target); padding: 0; margin-right: calc(var(--spacing-2) * -1); border: 0; border-radius: var(--radius-full); background: transparent; color: var(--muted); font-size: var(--font-size-2xl); line-height: 1; }
 .tour p { margin: 0; }
 .tour-count { font-size: var(--text-supporting-size); color: var(--muted); font-variant-numeric: tabular-nums; }
 .tour-title { font-weight: var(--font-weight-bold); margin-top: var(--spacing-0-5) !important; }
