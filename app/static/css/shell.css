@@ -26,7 +26,7 @@
 .tab svg.icon { width: 26px; height: 26px; }
 .tab[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
 
-main { max-width: 40rem; margin: 0 auto; padding: 1rem 1rem calc(var(--tabs-h) + 2.5rem + env(safe-area-inset-bottom)); outline: none; }
+main { padding-bottom: calc(var(--tabs-h) + 2.5rem + env(safe-area-inset-bottom)); outline: none; }  /* width, margins and gutters: layout.css */
 h1 { font-family: var(--font-head); font-size: 1.85rem; line-height: 1.15; font-weight: 600; letter-spacing: -.01em; margin: .5rem 0 .5rem; }
 h2 { font-family: var(--font-head); font-size: 1.3rem; line-height: 1.25; font-weight: 600; margin: 1.75rem 0 .6rem; }
 h3 { font-size: 1rem; }

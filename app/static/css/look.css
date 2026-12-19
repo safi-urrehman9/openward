@@ -15,7 +15,7 @@ button.primary { border-radius: 99px; background: var(--btn); border-color: var(
 h2.hl { margin: 4px 0 0; font-size: 32px; line-height: 1.04; letter-spacing: -.03em; font-weight: 300; text-transform: none; }
 h2.hl b { display: block; font-weight: 800; font-style: italic; }
 .home-hero { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 24px; background: var(--btn); color: var(--btn-fg); text-decoration: none; }
-.home-hero .cap, .duo-tile .cap { font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+.home-hero .cap, .duo-tile .cap { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
 .home-hero .cap { opacity: .8; }
 .home-hero strong { font-size: 44px; line-height: 1; letter-spacing: -.04em; font-weight: 800; }
 .home-hero .s { font-size: 12px; opacity: .8; }

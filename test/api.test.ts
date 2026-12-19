@@ -27,6 +27,7 @@ test("api: invalid input is 422 naming the field; unknown ids are 404; wrong met
   assert.equal(j.error.code, "invalid_input");
   assert.ok(j.error.field);
   assert.equal((await get("/api/v1/calculators/nope")).status, 404);
+  assert.equal((await get("/api/v1/calculators/%E0%A4")).status, 400); // broken % escape is a client error, not a 500
   assert.equal((await post("/api/v1/calculators", {})).status, 405);
   assert.equal((await post("/api/v1/calculators/curb65/run", [1])).status, 400);
   assert.equal((await handle(new Request(`${BASE}/api/v1/calculators/curb65/run`, { method: "POST", body: "{x" }))).status, 400);

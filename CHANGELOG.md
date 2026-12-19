@@ -8,6 +8,13 @@
 - ChatGPT docs corrected (custom GPT Actions are being retired; free plan cannot add connectors) and the link-safety risk recorded. ChatGPT plugin directory submission package in `submission/chatgpt-plugin/` with test cases and a video script.
 - No change to any calculator or dose.
 
+## Ask your AI on drug pages and antibiotic regimens
+
+- "Ask your AI" now also sits on every drug page and every antibiotic guide row, not only calculators. It copies the page or the printed regimen with its sources as a prompt for any AI chat app, so free plans need no connector and the AI never has to open a link.
+- Drug-page prompts keep held doses held: each source's number is copied as shown and the AI is told not to choose one. Every prompt tells the AI not to change or add numbers and not to give a treatment decision.
+- After copying, the status line links ChatGPT, Gemini, Claude and Grok by their plain home pages (nothing in the address, so nothing leaves the device unless the user pastes it). If the clipboard is blocked, the text is shown to select by hand.
+- Start-up JS unchanged at 122.9 KB gzipped: the link list is a tiny module; the prompt builders load with the drug and guide pages. No calculator or dose changed.
+
 ## Connector 0.6.0: works from ChatGPT, Gemini, Grok and any HTTP client
 
 - New REST + OpenAPI 3.1 facade on the same Worker (`/api/v1/...`, `/openapi.json`): list/get/run calculators, sources, drug pages, India NTG guide. Seven operations, descriptions inside ChatGPT Actions limits, responses under 100,000 characters, 16 KB request cap, JSON errors (422 names the bad field). Same core code as MCP; a test runs every test vector through REST and compares with the core result.

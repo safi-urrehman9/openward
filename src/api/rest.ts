@@ -47,10 +47,10 @@ async function readJson(req: Request): Promise<{ ok: true; value: unknown } | { 
 
 export async function handleApi(req: Request, url: URL): Promise<Response> {
   const path = url.pathname.slice(API_PREFIX.length).replace(/\/+$/, "") || "/";
+  if (req.method === "OPTIONS") return new Response(null, { status: 204 });
   let seg: string[];
   try { seg = path.split("/").filter(Boolean).map(decodeURIComponent); }
-  catch { return err(400, "bad_path", "The address has a malformed %-escape."); }
-  if (req.method === "OPTIONS") return new Response(null, { status: 204 });
+  catch { return err(400, "bad_path", "The address has a broken % escape."); }
   const get = req.method === "GET" || req.method === "HEAD";
 
   if (seg.length === 0 && get) return json({ name: "Wardo API", version: SERVER_VERSION, dataVersion: DATA_VERSION, openapi: `${url.origin}/openapi.json`, disclaimer: DISCLAIMER });

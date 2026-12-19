@@ -159,7 +159,7 @@ const START_LIMIT = 130 * 1024, TOTAL_LIMIT = 400 * 1024;
 console.log(`app/build: ${assets.length + 1} files, ${(allBytes / 1024).toFixed(1)} KB total, ${(jsBytes / 1024).toFixed(1)} KB JS; gzipped JS ${(gzStart / 1024).toFixed(1)} KB at start (${startup.size} files), ${(gzJs / 1024).toFixed(1)} KB in all; cache cc-${version}`);
 if (gzStart > START_LIMIT) { console.error(`Start-up JS is over the ${START_LIMIT / 1024} KB gzipped budget`); process.exit(1); }
 if (gzJs > TOTAL_LIMIT) { console.error(`All JS is over the ${TOTAL_LIMIT / 1024} KB gzipped budget`); process.exit(1); }
-for (const lazy of ["js/app/src/pages/world.js", "js/app/src/world/engine.js", "js/app/src/world/scene.js", "js/app/src/pages/ecg.js", "js/app/src/pages/abx.js", "js/app/src/pages/cases.js", "js/app/src/pages/drugs.js", "js/src/modules/clinical/drugs/data.js", "js/test/vectors.js"]) {
+for (const lazy of ["js/app/src/pages/calc.js", "js/app/src/pages/world.js", "js/app/src/world/engine.js", "js/app/src/world/scene.js", "js/app/src/pages/ecg.js", "js/app/src/pages/abx.js", "js/app/src/pages/cases.js", "js/app/src/pages/drugs.js", "js/src/modules/clinical/drugs/data.js", "js/test/vectors.js"]) {
   if (startup.has(lazy)) { console.error(`${lazy} should load on demand but main.js imports it at start`); process.exit(1); }
   if (!assets.includes(lazy)) { console.error(`${lazy} is missing from the build`); process.exit(1); }
 }

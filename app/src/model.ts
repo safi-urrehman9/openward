@@ -97,7 +97,8 @@ export function decodeRoute(hash: string): Route {
   if (cs) return cs[1] ? { view: "cases", id: cs[1] } : { view: "cases" }; // the page shows the list for an unknown id
   const m = /^\/c\/([^?]+)(?:\?(.*))?$/.exec(h);
   if (!m) return { view: "home" };
-  const id = decodeURIComponent(m[1]);
+  let id = "";
+  try { id = decodeURIComponent(m[1]); } catch { return { view: "home" }; } // a broken link (bad % escape) opens Home, not a crash
   if (!CALCULATORS.some((c) => c.id === id)) return { view: "home" };
   const raw: RawForm = {};
   const spec = CALCULATORS.find((c) => c.id === id)!;

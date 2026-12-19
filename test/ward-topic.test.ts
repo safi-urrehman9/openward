@@ -20,7 +20,8 @@ function setup(mode = "ward") {
   });
   return { doc, app, store, win: dom.window };
 }
-const tick = () => new Promise((r) => setTimeout(r, 20));
+/** Waits until a lazy-loaded piece is in the page (a dynamic import takes longer on a slow disk), up to 5 s. */
+const until = async (ok: () => unknown) => { for (let i = 0; i < 250 && !ok(); i++) await new Promise((r) => setTimeout(r, 20)); };
 const click = (el: Element | null) => (el as HTMLElement).click();
 
 test("ward situations: every card opens a calculator that exists", () => {
@@ -44,7 +45,7 @@ test("ward home: weight sheet sets the weight, rejects out-of-range, closes on E
   const btn = doc.getElementById("ward-weight") as HTMLElement;
   assert.match(btn.textContent!, /Not set/);
   assert.match(doc.querySelector('[data-situation="tenecteplase-stroke"] .sit-preview')!.textContent!, /Set the weight/);
-  click(btn); await tick();
+  click(btn); await until(() => doc.getElementById("ward-w-in"));
   const input = doc.getElementById("ward-w-in") as HTMLInputElement;
   assert.ok(input && doc.querySelector('.ward-sheet[role="dialog"][aria-modal="true"]'));
   input.value = "500"; input.dispatchEvent(new win.Event("change", { bubbles: true }));
@@ -65,7 +66,7 @@ test("ward home: Done closes the sheet when the weight is valid and the stepper 
   patient.set("weightKg", "60");
   const { doc, app } = setup();
   await app.render("#/");
-  click(doc.getElementById("ward-weight")); await tick();
+  click(doc.getElementById("ward-weight")); await until(() => doc.getElementById("ward-w-done"));
   click(doc.querySelector('.ward-step[aria-label="One kilogram more"]'));
   assert.equal(patient.get().weightKg, "61");
   click(doc.getElementById("ward-w-done"));
