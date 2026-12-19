@@ -20,3 +20,7 @@ a.btn-primary.big { width: 100%; min-height: var(--size-tab); font-size: var(--t
 .about .plain-list { padding-left: var(--spacing-5); margin: 0; }
 .about-links { display: flex; flex-wrap: wrap; gap: var(--spacing-1) var(--spacing-5); margin-top: var(--spacing-4); padding-top: var(--spacing-2); border-top: 1px solid var(--line); }
 .about-links a { min-height: var(--size-control); display: inline-flex; align-items: center; }
+/* Your progress: one table. The Tried cell carries the bar and the count, so the numbers are not shown twice. */
+#study-progress td.tried { display: flex; align-items: center; gap: var(--spacing-2); min-width: 9rem; }
+#study-progress td.tried progress { flex: 1 1 4rem; }
+#study-progress .count { white-space: nowrap; font-variant-numeric: tabular-nums; }

@@ -41,10 +41,11 @@ export function studyPage({ h, env, study }: Ctx): HTMLElement {
   const row = (label: string, ids: string[], key: string) => {
     const p = progress(data.cards, ids);
     return h("tr", { "data-progress": key }, h("th", { scope: "row" }, label),
-      h("td", {}, `${p.tried} of ${p.total}`), h("td", {}, String(p.right)), h("td", {}, String(p.learned)));
+      h("td", { class: "tried" }, h("progress", { max: String(p.total || 1), value: String(p.tried), "aria-hidden": "true" }), h("span", { class: "count" }, `${p.tried} of ${p.total}`)),
+      h("td", {}, String(p.right)), h("td", {}, String(p.learned)));
   };
   const progressTable = h("table", { id: "study-progress" },
-    h("thead", {}, h("tr", {}, h("th", {}, ""), h("th", {}, "Tried"), h("th", {}, "Right last time"), h("th", {}, "Learned"))),
+    h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Area"), h("th", { scope: "col" }, "Tried"), h("th", { scope: "col" }, "Right last time"), h("th", { scope: "col" }, "Learned"))),
     h("tbody", {}, row("Neurology case questions", caseIds, "cases"), row("ECG strips", ecgIds, "ecg"), row("Drug quiz", drugIds, "drugs")));
 
   const nextUp = Object.entries(data.cards).filter(([id, c]) => byId.has(id) && c.due > study.today()).sort(([, a], [, b]) => a.due - b.due)[0];
@@ -90,10 +91,7 @@ export function studyPage({ h, env, study }: Ctx): HTMLElement {
       h("div", {}, h("dt", {}, "day streak"), h("dd", { id: "study-streak" }, String(st.streak))),
       h("div", {}, h("dt", {}, "answered"), h("dd", {}, String(st.answers))),
       h("div", {}, h("dt", {}, "accuracy"), h("dd", {}, st.accuracy === null ? "\u2013" : `${st.accuracy}%`))),
-    h("ul", { class: "area-progress", id: "study-areas" }, ...([["Neurology cases", caseIds], ["ECG strips", ecgIds], ["Drug quiz", drugIds]] as Array<[string, string[]]>).map(([label, ids]) => {
-      const p = progress(data.cards, ids);
-      return h("li", {}, h("span", { class: "label" }, label), h("progress", { max: String(p.total || 1), value: String(p.tried), "aria-label": `${label}: ${p.tried} of ${p.total} tried` }), h("span", { class: "count" }, `${p.tried} of ${p.total}`));
-    })));
+  );
 
   return h("main", { id: "main" },
     h("h1", {}, "Study"),

@@ -80,5 +80,6 @@ test("study page: empty state, then due count and Start review", async () => {
   await app.render("#/study");
   assert.equal(doc.getElementById("study-due-count")!.textContent, "1");
   assert.ok(doc.getElementById("study-start")!.getAttribute("href")!.startsWith("#/drugs/quiz"));
-  assert.equal(doc.querySelectorAll("#study-areas li").length, 3);
+  assert.equal(doc.querySelectorAll("#study-progress tbody tr td.tried progress").length, 3, "one progress display: bars sit in the table");
+  assert.equal(doc.getElementById("study-areas"), null);
 });

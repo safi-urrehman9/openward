@@ -121,3 +121,6 @@ svg.icon { width: var(--size-icon); height: var(--size-icon); fill: none; stroke
 main.legal h2 { margin-top: var(--spacing-6); text-wrap: balance; }
 main.legal .legal-meta, main.legal .legal-links { color: var(--muted); font-size: var(--text-label-size); }
 main.legal .legal-links { margin-top: var(--spacing-8); border-top: 1px solid var(--line); padding-top: var(--spacing-4); }
+/* The links between the legal pages are a row of full-size targets (44 px), not inline text. */
+main.legal .legal-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--spacing-2); }
+main.legal .legal-links a { display: inline-flex; align-items: center; min-height: var(--size-target); }

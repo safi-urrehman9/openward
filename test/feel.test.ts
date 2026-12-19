@@ -128,3 +128,13 @@ test("feel: styles for the three behaviours exist and a press never moves the ta
   const shell = readFileSync("app/static/css/shell.css", "utf8");
   assert.doesNotMatch(shell, /:active\s*\{[^}]*transform/, "a press paints; it never moves the button");
 });
+
+test("QA F4, F6, F7: notes field is 16 px or more, legal links are full targets, the progress table has a header", async () => {
+  const topic = readFileSync("app/static/css/topic.css", "utf8");
+  assert.match(topic, /\.topic-fold textarea \{[^}]*font-size: var\(--text-body-size\)/);
+  const styles = readFileSync("app/static/styles.css", "utf8");
+  assert.match(styles, /main\.legal \.legal-links a \{[^}]*min-height: var\(--size-target\)/);
+  const { doc, app } = setup();
+  await app.render("#/study");
+  for (const th of doc.querySelectorAll("#study-progress thead th")) assert.ok(th.textContent!.trim(), "no empty header cell");
+});

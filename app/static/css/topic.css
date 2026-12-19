@@ -17,7 +17,7 @@
 .topic-fold { border-radius: var(--radius-box); background: var(--card); padding: 0 var(--spacing-4); box-shadow: var(--shadow-low); }
 .topic-fold > summary { min-height: var(--size-control); display: flex; align-items: center; cursor: pointer; font-size: var(--text-label-size); font-weight: var(--font-weight-bold); }
 .topic-fold > *:not(summary) { margin: 0 0 var(--spacing-3); font-size: var(--text-supporting-size); line-height: var(--line-height-body); color: var(--muted); }
-.topic-fold textarea { width: 100%; min-height: 84px; padding: var(--spacing-3); border: 0; border-radius: var(--radius-element); background: var(--soft); color: var(--fg); font: inherit; font-size: var(--text-supporting-size); resize: vertical; }
+.topic-fold textarea { width: 100%; min-height: 84px; padding: var(--spacing-3); border: 0; border-radius: var(--radius-element); background: var(--soft); color: var(--fg); font: inherit; font-size: var(--text-body-size); /* 16 px or more, so iOS Safari does not zoom the page when the field is tapped */ resize: vertical; }
 .topic-switches { display: flex; flex-direction: column; gap: var(--spacing-2); }
 .topic-sw { min-height: 50px; display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-3); width: 100%; padding: var(--spacing-3) var(--spacing-4); border: 0; border-radius: var(--radius-element); background: var(--card); --elev: var(--shadow-low); color: var(--fg); font-size: var(--text-label-size); font-weight: var(--font-weight-medium); text-align: left; }
 /* The switch: a 44 x 26 track, a 20 px knob inset evenly; on, the knob slides by transform (no layout animation). */
