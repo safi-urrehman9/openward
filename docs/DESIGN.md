@@ -8,6 +8,8 @@ Wardo is for the emergency ward and for daily practice by doctors and students, 
 
 **1.2 change, 18 Dec 2026 (reason first).** The owner rejected the 1.1 restyle ("looks bad") and named the Wardo working demo (artifact NiWeRWTWSen9tRotpHLuAW) as the exact reference. 1.2 therefore makes that demo the visual reference and sets these rules: primary buttons, the active tab and the mode switch are near-black pills (`--btn`, accent #0B0E14 in Day); the page gradient and the highlight gradient (`--hi`, used on the weight "Edit" chip and the chosen weight) are the only gradients; glass (blur) is allowed on the floating tab pill, the round buttons and the mode switch; phones have a three-tab bar (Ward, Search, Study) with the other areas reached from Study "Explore" and the search sheet, desktop keeps the six-tab rail; text is never below 12 px (the demo used 10 to 11 px; the phone check needs 12); touch targets stay 44 px. The solid orange Emergency block is kept. Pages other than Ward, Study and Learn only take the new tokens for now.
 
+**1.3 change, 19 Dec 2026 (reason first).** Every page had its own margins. Layout is now one rule, in `docs/LAYOUT.md` and `app/static/css/layout.css`: one container, one gutter scale, one spacing scale, three block distances. A page-specific width or margin is a rule break and needs a written reason here; none exist except the full-bleed tour.
+
 ## Layout and flow
 
 - Top bar: the Wardo mark and name (links Home) and a menu button. The menu holds Study and review, Take the tour (the 3D world, now at #/world), About, Use with your AI assistant, and Screen look: Day, Night or Auto (saved on the device as `ow.theme`; unset or an old "monitor" value means Auto, "day" stays Day).

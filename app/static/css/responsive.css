@@ -20,13 +20,11 @@
 
 /* Tablets and up */
 @media (min-width: 720px) {
-  main { padding: 1.5rem 1.5rem calc(var(--tabs-h) + 3rem + env(safe-area-inset-bottom)); }
-  main.home, main.tools, main.fluids-page { max-width: 60rem; }
-  main.home > input[type="search"], main.tools > input[type="search"] { max-width: 40rem; }
+  main { padding-bottom: calc(var(--tabs-h) + 3rem + env(safe-area-inset-bottom)); }
+  main.home > input[type="search"], main.tools > input[type="search"] { max-width: var(--measure); }
   ul.calcs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   ul.practice { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   ul.abx-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  #app[data-view="ecg"] main, #app[data-view="abx"] main, #app[data-view="cases"] main, #app[data-view="study"] main { max-width: 60rem; }
   .ecg-cases { columns: 3; }
   .tabs { justify-content: center; grid-template-columns: repeat(6, minmax(0, 7.5rem)); }
   .tab { font-size: .8rem; }
@@ -41,13 +39,12 @@
   #app { padding-left: 15rem; }
   .toast { bottom: 1rem; }
   ul.calcs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #app[data-view="ecg"] main { max-width: 76rem; }
-  main.calc-page { max-width: 72rem; padding-bottom: calc(var(--tabs-h) + 3rem); }
+  main.calc-page { padding-bottom: calc(var(--tabs-h) + 3rem); }
   main.calc-page .calc-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
   main.calc-page #out { position: sticky; top: 5rem; max-height: calc(100vh - 5rem - var(--tabs-h) - 1rem); overflow-y: auto; }
   main.calc-page #out:empty::before { content: "Your result appears here as you answer, with its sources."; display: block; margin: 1rem 0; padding: 2rem 1rem; border: 1px dashed var(--line); border-radius: var(--r-box); color: var(--muted); text-align: center; }
   main.calc-page .result { margin-top: 1rem; }
-  main.calc-page > details, main.calc-page > h2, main.calc-page > ul, main.calc-page > .disclaimer, main.calc-page > .explainer, main.calc-page > .review { max-width: 52rem; }
+  main.calc-page > details, main.calc-page > h2, main.calc-page > ul, main.calc-page > .disclaimer, main.calc-page > .explainer, main.calc-page > .review { max-width: var(--measure); }
   .calc-bar { display: none; }
 }
 
@@ -55,7 +52,6 @@
 @media (min-width: 1600px) {
   body { font-size: 18px; }
   ul.calcs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  main.home, main.tools, main.fluids-page, main.calc-page { max-width: 84rem; }
 }
 
 /* Phones and small tablets held sideways: short screens, so a slimmer top bar and tab strip */

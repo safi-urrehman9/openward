@@ -1,0 +1,57 @@
+/* Wardo page layout rule 1.0. One file owns the margins, the container and the vertical rhythm of every page.
+   The rule and its reasons are in docs/LAYOUT.md. Built on the spacing scale and one-container idea in
+   docs/references/hallmark (layout.md, craft.md, responsive.md) and the "tokens, gap for siblings" convention of
+   docs/references/astryx. A page that needs a different value changes a token here, never a number in its own file. */
+
+:root {
+  /* Spacing scale. Every margin, padding and gap in a page is one of these; no other lengths. */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px;
+  --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  /* One container for every page: the same width, centred, with the same gutter at each size. */
+  --container: 72rem;
+  --gutter: var(--space-md);
+  --measure: 46rem;          /* longest line of running text; text sits on the container's left edge, never centred */
+  --text-page: 1.85rem;      /* the one title size for a page (h1) */
+}
+@media (min-width: 40rem) { :root { --gutter: var(--space-lg); } }
+@media (min-width: 60rem) { :root { --gutter: 32px; } }
+
+/* 1. The container. Every page, same left edge, same width. At 1920 px the side margins grow; the content does not. */
+main { max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; padding-top: var(--space-lg); padding-inline: var(--gutter); }
+main.world { max-width: none; padding: 0; }                 /* the tour is full-bleed by design */
+
+/* 2. Full-width bars that sit inside the container (sticky filters, the drug header, chip rows, the ward rail) bleed to the page edge by exactly one gutter. */
+.calc-filter, .filter-bar, .drug-head, .case-bar { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+.cat-chips { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+.ward-rail { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+@media (min-width: 720px) { .ward-rail { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; } .calc-filter, .filter-bar, .drug-head, .cat-chips { margin-inline: calc(var(--gutter) * -1); } }
+@media (max-width: 719px) { .ecg-scroll { margin-inline: calc(var(--gutter) * -1); } }
+
+/* 3. Vertical rhythm. Three distances between the blocks of a page, nothing else:
+      12  a heading and what it introduces, a field and its hint
+      24  one block and the next
+      40  before a new section heading                                             */
+#app main:not(.world) > * { margin-block: 0; }
+#app main:not(.world) > * + * { margin-top: var(--space-lg); }
+#app main:not(.world) > :is(h1, h2, h3, .crumb, .topic-back, .lede, .hint, .review) + * { margin-top: var(--space-sm); }
+#app main:not(.world) > :is(h1, .topic-back) + :is(.lede, .review, .hint) { margin-top: var(--space-sm); }
+#app main:not(.world) > * + h2 { margin-top: var(--space-xl); }
+#app main:not(.world) > .disclaimer { margin-top: var(--space-xl); }
+
+/* 4. Titles and running text. One page title size; text keeps a readable line and a shared left edge. */
+main h1 { font-size: var(--text-page); line-height: 1.15; margin: 0; }
+.lede, main.legal > p, main.legal > ul, .about-sec > p, .about-sec > ul { max-width: var(--measure); }
+p.crumb, .topic-back { display: flex; align-items: center; min-height: 44px; }
+.crumb a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* 5. Collections of cards or rows: one gap. Controls inside a row: one tighter gap. */
+ul.calcs, ol.calcs, ul.practice, ul.em-tiles, ul.progress-rows, ul.abx-tiles, .compare-pick, .quiz-opts, .duo, .explore-list, .case-list, #abx-list, .ecg-cases { display: grid; gap: var(--space-sm); }
+.case-list, ul.progress-rows { list-style: none; padding: 0; }
+.explore-list { display: flex; flex-direction: column; gap: var(--space-sm); }
+.abx-row { margin: 0; }
+.abx-row summary { align-items: flex-start; text-align: left; }
+.rows, .opts, .ecg-grade-rows, ul.chips, .actions, .filter { gap: var(--space-xs); }
+
+/* 6. Controls that sit side by side or stacked keep at least 8 px between them (the phone check reports less). */
+.theme-seg { gap: var(--space-xs); }
+.drug-head .dchips, .drug-head nav { margin-top: var(--space-xs); }

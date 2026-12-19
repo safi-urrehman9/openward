@@ -12,7 +12,7 @@
     "test": "npm run build && node --test dist/test/*.test.js",
     "mcp:stdio": "node dist/src/mcp/stdio.js",
     "mcp:http": "node dist/src/mcp/http.js",
-    "e2e": "node e2e/journeys.mjs && node e2e/emergency.mjs && node e2e/phone.mjs",
+    "e2e": "node e2e/journeys.mjs && node e2e/emergency.mjs && node e2e/phone.mjs && CHECK=1 node e2e/probe-layout.mjs",
     "app:serve": "node scripts/serve-app.mjs",
     "app:deploy": "npm run build && wrangler deploy --config wrangler.app.jsonc"
   },
