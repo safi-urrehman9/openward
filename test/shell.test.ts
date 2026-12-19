@@ -31,6 +31,7 @@ test("shell: routes for the six tabs; a fresh visit opens Home", () => {
   assert.deepEqual(decodeRoute(""), { view: "home" });
   assert.deepEqual(decodeRoute("#/"), { view: "home" });
   assert.deepEqual(decodeRoute("#/calcs"), { view: "calcs" });
+  assert.deepEqual(decodeRoute("#/c/%E0%A4"), { view: "home" }); // broken % escape: Home, no URIError
   assert.deepEqual(decodeRoute("#/fluids"), { view: "fluids" });
   assert.deepEqual(decodeRoute("#/world"), { view: "world" });
 });
