@@ -108,7 +108,7 @@ export function worldPage(ctx: Ctx): HTMLElement {
     oninput: () => {
       const q = box.value.trim();
       results.replaceChildren(...(q ? search(q).slice(0, 6).map((c) => h("li", {}, h("a", { href: `#/c/${c.id}`, "data-calc-link": c.id }, c.name))) : []));
-      if (q && !results.childElementCount) results.append(h("li", { class: "none" }, "No match. Try a drug, a score or an organ."));
+      if (q && !results.childElementCount) results.append(h("li", { class: "none" }, "No matches. Try a drug, a score or a condition."));
     } });
   const hero = chapter("hero",
     h("h1", { class: "display" }, "Wardo"),
@@ -171,7 +171,7 @@ export function worldPage(ctx: Ctx): HTMLElement {
     h("p", { class: "lead" }, "Add this address as a custom connector in Claude, or another assistant that accepts MCP connectors. The assistant then calls these calculators for the numbers instead of working them out itself. No sign-in; inputs are not stored."),
     h("p", {}, h("code", { id: "w-connector" }, CONNECTOR_URL)),
     h("div", { class: "cta" },
-      h("button", { type: "button", class: "pill primary", id: "w-copy", onclick: () => { void env.copy(CONNECTOR_URL).then(() => { copied.textContent = "Copied."; }, () => { copied.textContent = "Copy did not work; select the address above."; }); } }, "Copy connector address"),
+      h("button", { type: "button", class: "pill primary", id: "w-copy", onclick: () => { void env.copy(CONNECTOR_URL).then(() => { copied.textContent = "Copied."; }, () => { copied.textContent = "Could not copy. Select the address and copy it."; }); } }, "Copy address"),
       copied));
 
   const qa = (q: string, a: string) => h("details", {}, h("summary", {}, q), h("p", {}, a));

@@ -239,7 +239,7 @@ test("update toast: appears with a Reload button that asks for the new version, 
   assert.equal(doc.querySelectorAll("#update-toast").length, 1, "one at a time");
   doc.querySelector<HTMLElement>("#update-toast .primary")!.click();
   assert.equal(reloads, 1);
-  doc.querySelector<HTMLElement>('#update-toast [aria-label="Dismiss"]')!.click();
+  doc.querySelector<HTMLElement>('#update-toast [aria-label="Not now, reload later"]')!.click();
   assert.equal(doc.getElementById("update-toast"), null);
 });
 

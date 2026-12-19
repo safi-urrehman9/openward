@@ -87,7 +87,7 @@ export function mount(root: HTMLElement, env: Env) {
       try {
         view = route.view === "legal" ? (await import("./pages/legal.js")).legalPage(ctx, route.doc) : route.view === "drugs" ? (await import("./pages/drugs.js")).drugsPage(ctx, route) : route.view === "world" ? (await import("./pages/world.js")).worldPage(ctx) : route.view === "abx" ? (await import("./pages/abx.js")).abxPage(ctx, route.q) : route.view === "cases" ? (await import("./pages/cases.js")).casesPage(ctx, route.id) : route.view === "study" ? (await import("./pages/study.js")).studyPage(ctx) : route.view === "topic" ? (await import("./pages/topic.js")).topicPage(ctx, route.id) : route.view === "calc" ? (await import("./pages/calc.js")).calcPage(ctx, route.id, route.raw) : route.view === "emergency" ? (await import("./pages/emergency.js")).emergencyPage(ctx) : (await import("./pages/ecg.js")).ecgPage(ctx, route);
       } catch {
-        view = h("main", { id: "main" }, h("p", { class: "warn caution", role: "alert" }, "This page could not load. Check your connection once, then it works offline."));
+        view = h("main", { id: "main" }, h("p", { class: "warn caution", role: "alert" }, "This page could not load. Connect to the internet and reload. After that it also works offline."));
       }
       if (mine === renderCount) { frame(view); if (route.view === "emergency") doc.getElementById("em-search")?.focus(); }
       await Promise.all(pending.map((p) => p.catch(() => undefined)));

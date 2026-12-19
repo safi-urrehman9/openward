@@ -9,7 +9,7 @@ const STEPS: Array<{ key: string; title: string; text: string }> = [
   { key: "search", title: "Search", text: "Search calculators, drugs, regimens, cases and rhythms. On a keyboard, press / or Ctrl+K." },
   { key: "today", title: "Today", text: "Streak, answers and reviews due." },
   { key: "practice", title: "Today's practice", text: "One case, rhythm, regimen and drug a day." },
-  { key: "menu", title: "Menu", text: "Study, privacy, the AI connector and the light screen option." },
+  { key: "menu", title: "Menu", text: "Study, screen look, privacy and the AI connector." },
 ];
 
 export const tourSeen = (ctx: Ctx): boolean => { try { return (ctx.env.storage?.getItem(TOUR_KEY) ?? null) !== null; } catch { return true; } };

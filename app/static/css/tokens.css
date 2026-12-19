@@ -44,6 +44,7 @@
   /* ---- Size: touch targets. 44 px is the floor everywhere; ward controls are bigger. ---- */
   --size-target: 44px; --size-control: 48px; --size-row: 52px; --size-tab: 56px; --size-hero-control: 60px;
   --size-icon: 22px; --size-icon-lg: 26px;
+  --top-h: 64px;  /* the phone top bar; sticky bars below it sit at this offset (0 from 1024 px, where the rail replaces it) */
 
   /* ---- Radius (Astryx roles; Wardo values from the approved demo) ---- */
   --radius-inner: 8px;        /* inside a control: kbd, small badges */

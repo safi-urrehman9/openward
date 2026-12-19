@@ -44,13 +44,13 @@ export function ecgPage({ h, doc, env, study }: Ctx, route: { id?: string; custo
       state.textContent = `Size: ${labels[z]}.`;
       out.disabled = z === 0; inn.disabled = z === sizes.length - 1;
     };
-    const inn = h("button", { type: "button", "data-zoom": "in", "aria-label": "Zoom strip in" }, "Zoom in +");
-    const out = h("button", { type: "button", "data-zoom": "out", "aria-label": "Zoom strip out", disabled: "" }, "Zoom out −");
+    const inn = h("button", { type: "button", "data-zoom": "in", "aria-label": "Zoom in on the strip" }, "Zoom in +");
+    const out = h("button", { type: "button", "data-zoom": "out", "aria-label": "Zoom out of the strip", disabled: "" }, "Zoom out −");
     inn.addEventListener("click", () => apply(z + 1));
     out.addEventListener("click", () => apply(z - 1));
     const scroll = (dir: number) => () => box.scrollBy?.({ left: dir * box.clientWidth * 0.6 });
-    const left = h("button", { type: "button", "data-scroll": "left", "aria-label": "Scroll strip left" }, "◀ Earlier");
-    const right = h("button", { type: "button", "data-scroll": "right", "aria-label": "Scroll strip right" }, "Later ▶");
+    const left = h("button", { type: "button", "data-scroll": "left", "aria-label": "Earlier part of the strip" }, "◀ Earlier");
+    const right = h("button", { type: "button", "data-scroll": "right", "aria-label": "Later part of the strip" }, "Later ▶");
     left.addEventListener("click", scroll(-1)); right.addEventListener("click", scroll(1));
     box.addEventListener("keydown", (e) => {
       if (e.key === "+" || e.key === "=") { apply(z + 1); e.preventDefault(); }
@@ -95,7 +95,7 @@ export function ecgPage({ h, doc, env, study }: Ctx, route: { id?: string; custo
     const mark = (correct: boolean) => {
       const card = study.record(ecgItemId(c.id), correct);
       box.remove();
-      status.textContent = card ? `Saved on this device${correct ? "" : " as missed"}. Next review ${whenText(study.daysUntil(card))}.${correct ? "" : " Read the teaching points above, then try it again later."}` : "This browser is not letting the app save progress.";
+      status.textContent = card ? `Saved on this device${correct ? "" : " as missed"}. Next review ${whenText(study.daysUntil(card))}.${correct ? "" : " Read the teaching points above, then try it again later."}` : "Could not save progress. This browser is blocking storage.";
       status.append(" ", nextCase ? h("a", { href: `#/ecg/${nextCase.id}`, id: "ecg-after-next" }, `Next strip: ${nextCase.level}`) : h("a", { href: "#/ecg", id: "ecg-after-next" }, "All strips"));
     };
     box.append(h("p", { id: "ecg-grade-q" }, "Compare with the answer above. Did you name it right?"),
@@ -123,7 +123,7 @@ export function ecgPage({ h, doc, env, study }: Ctx, route: { id?: string; custo
     const strip = paper(c.params, `ECG strip ${i + 1}: six limb leads and a lead II rhythm strip, 25 mm/s, 10 mm/mV.`);
     const next = ECG_CASES[i + 1];
     return h("main", { id: "main" },
-      h("p", { class: "crumb" }, h("a", { href: "#/ecg" }, "ECG simulator"), ` · case ${i + 1} of ${ECG_CASES.length} · ${c.level}`),
+      h("p", { class: "crumb" }, h("a", { href: "#/ecg" }, "ECG simulator"), ` · strip ${i + 1} of ${ECG_CASES.length} · ${c.level}`),
       h("h1", {}, `Strip ${i + 1}`),
       markButton(ecgItemId(c.id)),
       h("p", { class: "lede" }, c.question, c.sex ? ` The patient is a ${c.sex === "female" ? "woman" : "man"}.` : ""),

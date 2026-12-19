@@ -1,3 +1,8 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · posture: restrained · modes: light+dark · nav: three-tab glass bar on phones, six-tab left rail on desktop · footer: legal links on About and the static legal pages · hero: the ward question and the weight · signature: the swipe rail of ward situations */
+/* Hallmark · critique: tokens from Astryx, one container, one edge language per surface; the demo look (italic second line, two capital labels) is an owner-approved exception, see docs/DESIGN.md 1.4 */
+/* Hallmark · waive 38ii · two headings, italic second line set as its own block · the owner approved the Wardo working demo exactly, see docs/DESIGN.md 1.4 */
+/* Hallmark · waive 38iii · the second line is a separate block in a heavier weight, never one word mid sentence · Ward and Study headings keep the demo pairing of a light first line and a heavy second line */
+/* Hallmark · waive 37 · one system face for text and headings, one mono face · the linter counts the --font-size-* tokens of the Astryx type ramp as families */
 /* Wardo 1.1, style A "Lavender": a lavender, mint and peach page, white soft cards, violet accent, sans headings.
    Glass (blur) is only on the tab bar and the round top buttons; content and the Emergency block stay solid.
    Day is the default; Night follows the device when the user has not chosen. Thumb-sized controls; no colour-only
@@ -21,6 +26,9 @@
   --emerg-bg: #A23E14; --emerg-fg: #FFFFFF; --emerg-ring: #F3D2BA;
   --ok: #1E6B3A;
   --ecg-bg: #FFF7F7; --ecg-minor: #F4C7C7; --ecg-major: #E08A8A; --ecg-trace: #111111; --ecg-ink: #111111;
+  /* The 3D tour is always dark, whatever the theme (css/world.css maps these onto --bg, --fg, ... inside the tour). */
+  --world-bg: #0F1C2B; --world-fg: #EAF2F8; --world-muted: #9DB2C6; --world-line: #24405B; --world-card: #152739; --world-accent: #5CC8EC; --world-accent-fg: #06202E;
+  --world-panel: rgba(11, 14, 18, .94); --world-trace: #5FD39A;
   --scrim: rgba(20, 10, 40, .3); --shadow: var(--shadow-high);
   /* Elevation, state overlays and the demo's glass details (Astryx shadow and overlay roles) */
   --shadow-low: 0 1px 2px rgba(20, 10, 50, .05), 0 2px 8px rgba(20, 10, 50, .06);
@@ -99,16 +107,17 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+html, body { overflow-x: clip; }  /* nothing pushes the page sideways; the ECG strip scrolls inside its own box */
 /* The page gradient sits behind everything and never scrolls, so it also works where background-attachment: fixed does not (iOS). */
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--page); }
-body { margin: 0; position: relative; color: var(--fg); font: 17px/1.5 var(--font-text); font-variant-numeric: tabular-nums; }
+body { margin: 0; position: relative; color: var(--fg); font: var(--text-body-size)/var(--line-height-body) var(--font-text); font-variant-numeric: tabular-nums; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: var(--accent); }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+:focus-visible { outline: var(--focus-outline-width) solid var(--focus); outline-offset: var(--focus-outline-offset); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-svg.icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+svg.icon { width: var(--size-icon); height: var(--size-icon); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Legal pages (#/privacy, #/terms, #/disclaimer and the static /privacy/ etc.) */
-main.legal h2 { margin-top: 1.6rem; }
-main.legal .legal-meta, main.legal .legal-links { color: var(--muted); font-size: .88rem; }
-main.legal .legal-links { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+main.legal h2 { margin-top: var(--spacing-6); text-wrap: balance; }
+main.legal .legal-meta, main.legal .legal-links { color: var(--muted); font-size: var(--text-label-size); }
+main.legal .legal-links { margin-top: var(--spacing-8); border-top: 1px solid var(--line); padding-top: var(--spacing-4); }

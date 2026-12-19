@@ -1,49 +1,51 @@
 /* Ward Home (W1): the working-demo look. One question, the weight, a swipe rail of situations; search is the tab bar. */
-.ward-home { display: flex; flex-direction: column; gap: 12px; }
-.ward-q { margin: 4px 0 0; font-size: 32px; line-height: 1.04; letter-spacing: -.03em; font-weight: 300; text-transform: none; }
+.ward-home { display: flex; flex-direction: column; gap: var(--spacing-3); }
+.ward-q { margin: var(--spacing-1) 0 0; font-size: var(--text-hero-size); line-height: var(--line-height-tight); letter-spacing: var(--tracking-heading); font-weight: var(--font-weight-light); text-transform: none; }
 .ward-q span, .ward-q strong { display: block; }
-.ward-q strong { font-weight: 800; font-style: italic; }
-.ward-weight { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 56px; padding: 7px 8px 7px 16px; border: 0; border-radius: 99px; background: var(--card); color: var(--muted); font-size: 12px; text-align: left; font-weight: 500; }
-.ward-weight .w-val { font-size: 18px; color: var(--fg); }
-.ward-weight .w-edit { margin-left: auto; min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 99px; background: var(--hi); color: var(--hi-fg); font-size: 13px; font-weight: 700; }
-.ward-rail { display: flex; gap: 12px; margin: 0 -1rem; padding: 2px 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; overscroll-behavior-x: contain; scrollbar-width: none; }
+.ward-q strong { font-weight: var(--font-weight-heavy); font-style: italic; }
+.ward-weight { display: flex; align-items: center; gap: var(--spacing-2); width: 100%; min-height: var(--size-tab); padding: var(--spacing-1) var(--spacing-2) var(--spacing-1) var(--spacing-4); border: 0; border-radius: var(--radius-full); background: var(--card); color: var(--muted); font-size: var(--text-supporting-size); text-align: left; font-weight: var(--font-weight-medium); }
+.ward-weight .w-val { font-size: var(--text-body-size); color: var(--fg); }
+.ward-weight .w-edit { margin-left: auto; min-height: var(--size-target); display: inline-flex; align-items: center; padding: 0 var(--spacing-4); border-radius: var(--radius-full); background: var(--hi); color: var(--hi-fg); font-size: var(--text-supporting-size); font-weight: var(--font-weight-bold); }
+.ward-rail { display: flex; gap: var(--spacing-3); margin: 0 calc(var(--spacing-4) * -1); padding: var(--spacing-0-5) var(--spacing-4); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; overscroll-behavior-x: contain; scrollbar-width: none; }
 .ward-rail::-webkit-scrollbar { display: none; }
-.sit { flex: 0 0 200px; height: 236px; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; border: 0; border-radius: 28px; background: var(--card); box-shadow: 0 1px 8px rgba(0, 0, 0, .06); color: var(--fg); text-decoration: none; }
+.sit { flex: 0 0 200px; height: 236px; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; padding: var(--spacing-4); border: 0; border-radius: var(--radius-page); background: var(--card); --elev: var(--shadow-low); color: var(--fg); text-decoration: none; }
 .sit:first-child { background: var(--btn); color: var(--btn-fg); }
-.sit-mark { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); font-weight: 800; }
-.sit:first-child .sit-mark { background: rgba(255, 255, 255, .16); }
-.sit-text { display: flex; flex-direction: column; gap: 4px; }
-.sit-title { font-size: 22px; font-weight: 800; line-height: 1.08; letter-spacing: -.02em; }
-.sit-sub { font-size: 12px; color: var(--muted); }
+.sit-mark { width: var(--spacing-10); height: var(--spacing-10); border-radius: var(--radius-full); display: grid; place-items: center; background: var(--soft); font-weight: var(--font-weight-heavy); }
+.sit:first-child .sit-mark { background: var(--on-btn-soft); }
+.sit-text { display: flex; flex-direction: column; gap: var(--spacing-1); }
+.sit-title { font-size: var(--font-size-2xl); font-weight: var(--font-weight-heavy); line-height: var(--line-height-tight); letter-spacing: var(--tracking-tight); }
+.sit-sub { font-size: var(--text-supporting-size); color: var(--muted); }
 .sit:first-child .sit-sub { color: inherit; opacity: .8; }
-.sit-preview { margin-top: 2px; font-size: 13px; min-height: 1.3rem; }
-.sit-preview strong { font-size: 16px; }
+.sit-preview { margin-top: var(--spacing-0-5); font-size: var(--text-supporting-size); min-height: var(--spacing-5); }
+.sit-preview strong { font-size: var(--text-body-size); }
 .sit-preview .dim { opacity: .8; }
-.ward-dots { display: flex; justify-content: center; gap: 5px; margin: 0; }
-.ward-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--ctl); transition: width .2s; }
-.ward-dots i.on { width: 20px; border-radius: 9px; background: var(--btn); }
-.ward-hint { margin: 0; text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); }
+/* Rail position: the current dot is a longer pill. It changes colour, not size, over time (no layout animation). */
+.ward-dots { display: flex; justify-content: center; gap: var(--spacing-1); margin: 0; }
+.ward-dots i { width: calc(var(--spacing-1) + var(--spacing-0-5)); height: calc(var(--spacing-1) + var(--spacing-0-5)); border-radius: var(--radius-full); background: var(--ctl); transition: background-color var(--duration-fast) var(--ease-standard); }
+.ward-dots i.on { width: var(--spacing-5); background: var(--btn); }
+.ward-hint { margin: 0; text-align: center; font-size: var(--text-supporting-size); font-weight: var(--font-weight-bold); color: var(--muted); }
 /* The weight sheet */
-.ward-sheet-wrap { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
-.ward-scrim { position: absolute; inset: 0; background: rgba(20, 10, 40, .3); }
-.ward-sheet { position: relative; width: min(30rem, 100%); max-height: 90%; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 10px 18px calc(18px + env(safe-area-inset-bottom)); border-radius: 30px 30px 0 0; background: var(--card); color: var(--fg); box-shadow: 0 -14px 34px -12px rgba(30, 20, 60, .4); }
-@media (prefers-reduced-motion: no-preference) { .ward-sheet { animation: ward-up .22s ease-out; } @keyframes ward-up { from { transform: translateY(40px); opacity: .4; } } }
-.ward-grab { width: 40px; height: 5px; border-radius: 9px; background: var(--ctl); align-self: center; }
+.ward-sheet-wrap { position: fixed; inset: 0; z-index: var(--z-sheet); display: flex; align-items: flex-end; justify-content: center; }
+.ward-scrim { position: absolute; inset: 0; background: var(--scrim); }
+.ward-sheet { position: relative; width: min(30rem, 100%); max-height: 90%; overflow: auto; display: flex; flex-direction: column; gap: var(--spacing-3); padding: var(--spacing-3) var(--spacing-5) calc(var(--spacing-5) + env(safe-area-inset-bottom)); border-radius: var(--radius-page) var(--radius-page) 0 0; background: var(--card); color: var(--fg); box-shadow: var(--shadow-sheet); }
+@media (prefers-reduced-motion: no-preference) { .ward-sheet { animation: ward-up var(--duration-fast-max) var(--ease-standard); } @keyframes ward-up { from { transform: translateY(var(--spacing-10)); opacity: .4; } } }
+.ward-grab { width: var(--spacing-10); height: var(--spacing-1); border-radius: var(--radius-full); background: var(--ctl); align-self: center; }
 .ward-sheet-head { display: flex; justify-content: space-between; align-items: center; }
-.ward-sheet-head h2 { margin: 0; font-size: 17px; font-weight: 800; text-transform: none; }
-.ward-close { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; border: 0; background: var(--soft); font-size: 1.5rem; color: var(--fg); }
-.ward-stepper { display: flex; align-items: center; justify-content: center; gap: 18px; }
-.ward-step { width: 54px; height: 54px; min-height: 54px; padding: 0; border-radius: 50%; border: 0; background: var(--soft); font-size: 26px; color: var(--fg); }
-.ward-w-in { width: 150px; min-height: 64px; padding: 0; text-align: center; font-size: 50px; font-weight: 800; letter-spacing: -.04em; border: 0; background: transparent; color: var(--fg); }
-.ward-msg { margin: 0; text-align: center; color: var(--muted); font-size: 12px; }
-.ward-msg.bad { color: var(--danger-line); font-weight: 700; }
-.ward-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
-.ward-chip { min-height: 44px; padding: 12px 16px; border: 0; border-radius: 99px; background: var(--soft); font-size: 14px; font-weight: 600; color: var(--fg); }
-.ward-chip.on { background: var(--hi); color: var(--hi-fg); font-weight: 800; }
-.btn-primary { display: block; width: 100%; min-height: 50px; padding: 15px; border: 0; border-radius: 99px; background: var(--btn); color: var(--btn-fg); font-weight: 800; font-size: 14px; text-align: center; text-decoration: none; }
+.ward-sheet-head h2 { margin: 0; font-size: var(--text-body-size); font-weight: var(--font-weight-heavy); text-transform: none; }
+.ward-close { width: var(--size-target); height: var(--size-target); min-height: var(--size-target); padding: 0; border-radius: var(--radius-full); border: 0; background: var(--soft); font-size: var(--font-size-2xl); color: var(--fg); }
+.ward-stepper { display: flex; align-items: center; justify-content: center; gap: var(--spacing-4); }
+.ward-step { width: var(--size-tab); height: var(--size-tab); min-height: var(--size-tab); padding: 0; border-radius: var(--radius-full); border: 0; background: var(--soft); font-size: var(--font-size-2xl); color: var(--fg); }
+.ward-w-in { width: 150px; min-height: var(--spacing-16); padding: 0; text-align: center; font-size: var(--text-figure-lg-size); font-weight: var(--font-weight-heavy); letter-spacing: var(--tracking-display); border: 0; background: transparent; color: var(--fg); }
+.ward-msg { margin: 0; text-align: center; color: var(--muted); font-size: var(--text-supporting-size); }
+.ward-msg.bad { color: var(--danger-line); font-weight: var(--font-weight-bold); }
+.ward-chips { display: flex; flex-wrap: wrap; gap: var(--spacing-2); justify-content: center; }
+.ward-chip { min-height: var(--size-target); padding: var(--spacing-3) var(--spacing-4); border: 0; border-radius: var(--radius-full); background: var(--soft); font-size: var(--text-label-size); font-weight: var(--font-weight-semibold); color: var(--fg); }
+.ward-chip.on { background: var(--hi); color: var(--hi-fg); font-weight: var(--font-weight-heavy); }
+/* The one primary button (the demo pill). Study's full-width Start review adds .big (study.css). */
+.btn-primary { display: block; width: 100%; min-height: 50px; padding: var(--spacing-4); border: 0; border-radius: var(--radius-full); background: var(--btn); color: var(--btn-fg); font-weight: var(--font-weight-heavy); font-size: var(--text-label-size); text-align: center; text-decoration: none; }
 /* The Emergency entry: one solid warm block with a light ring, the same on every screen, so it is the first thing found in a hurry. */
-.ward-home .em-all { display: flex; align-items: center; justify-content: flex-start; gap: .6rem; min-height: 60px; margin-top: .4rem; padding: .5rem 1rem; border: 3px solid var(--emerg-ring); border-radius: 99px; background: var(--emerg-bg); color: var(--emerg-fg); font-size: 1.1rem; font-weight: 800; text-decoration: none; }
-.ward-home .em-all svg.icon { flex: none; width: 26px; height: 26px; }
-.ward-home .em-all span:last-child { margin-left: auto; font-size: 1.5rem; }
-.ward-home + .em-study-link { margin-top: .6rem; }
-@media (min-width: 720px) { .ward-sheet-wrap { align-items: center; } .ward-sheet { border-radius: 30px; } .ward-rail { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; } }
+.ward-home .em-all { display: flex; align-items: center; justify-content: flex-start; gap: var(--spacing-2); min-height: var(--size-hero-control); margin-top: var(--spacing-2); padding: var(--spacing-2) var(--spacing-4); border: 3px solid var(--emerg-ring); border-radius: var(--radius-full); background: var(--emerg-bg); color: var(--emerg-fg); font-size: var(--text-body-size); font-weight: var(--font-weight-heavy); text-decoration: none; }
+.ward-home .em-all svg.icon { flex: none; width: var(--size-icon-lg); height: var(--size-icon-lg); }
+.ward-home .em-all span:last-child { margin-left: auto; font-size: var(--font-size-2xl); }
+.ward-home + .em-study-link { margin-top: var(--spacing-2); }
+@media (min-width: 720px) { .ward-sheet-wrap { align-items: center; } .ward-sheet { border-radius: var(--radius-page); } .ward-rail { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; } }

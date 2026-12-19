@@ -1,31 +1,32 @@
 /* ---- On the ward: big targets, no decoration. Same tokens as the rest of the app. ---- */
-.top-emerg, .rail-emerg { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 48px; padding: .4rem .8rem; border-radius: var(--r-ctl); border: 2px solid var(--danger-line); background: var(--danger-bg); color: var(--fg); font-weight: 700; text-decoration: none; }
-.top-emerg svg.icon, .rail-emerg svg.icon { width: 22px; height: 22px; color: var(--danger-line); }
-.rail-emerg { width: 100%; justify-content: flex-start; min-height: 56px; margin-bottom: .6rem; }
+.top-emerg, .rail-emerg { display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-2); min-height: var(--size-control); padding: var(--spacing-2) var(--spacing-3); border-radius: var(--radius-element); border: 2px solid var(--danger-line); background: var(--danger-bg); color: var(--fg); font-weight: var(--font-weight-bold); text-decoration: none; }
+.top-emerg svg.icon, .rail-emerg svg.icon { width: var(--size-icon); height: var(--size-icon); color: var(--danger-line); }
+.rail-emerg { width: 100%; justify-content: flex-start; min-height: var(--size-tab); margin-bottom: var(--spacing-2); }
 .rail-emerg[aria-current="page"] { background: var(--danger-line); color: var(--bg); } .rail-emerg[aria-current="page"] svg.icon { color: var(--bg); }
-.menu nav a.menu-emerg { border: 2px solid var(--danger-line); background: var(--danger-bg); margin-bottom: .35rem; min-height: 56px; display: flex; align-items: center; }
-@media (max-width: 480px) { .brand-text { display: none; } .top-emerg { padding: .4rem .6rem; } }
+.menu nav a.menu-emerg { border: 2px solid var(--danger-line); background: var(--danger-bg); margin-bottom: var(--spacing-1); min-height: var(--size-tab); display: flex; align-items: center; }
+@media (max-width: 480px) { .brand-text { display: none; } .top-emerg { padding: var(--spacing-2) var(--spacing-2); } }
 
 main.emergency { padding-bottom: calc(var(--tabs-h) + 6rem + env(safe-area-inset-bottom)); }
-main.emergency h1 { margin-top: .25rem; }
-.em-search { min-height: 60px; font-size: 1.2rem; }
-.em-group { margin: 1.1rem 0 .5rem; font-size: .95rem; color: var(--muted); text-transform: none; }
-ul.em-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
-ul.em-tiles.em-list { grid-template-columns: minmax(0, 1fr); margin-top: .6rem; }
+main.emergency h1 { margin-top: var(--spacing-1); text-wrap: balance; }
+.em-search { min-height: var(--size-hero-control); font-size: var(--font-size-xl); }
+.em-group { margin: var(--spacing-4) 0 var(--spacing-2); font-size: var(--text-body-size); color: var(--muted); text-transform: none; }
+ul.em-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-2); }
+ul.em-tiles.em-list { grid-template-columns: minmax(0, 1fr); margin-top: var(--spacing-2); }
 .em-last ul.em-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 520px) { .em-last ul.em-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.em-tile { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 64px; height: 100%; padding: .6rem .8rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--r-box); background: var(--surface); color: var(--fg); text-decoration: none; font-weight: 700; font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere; }
-.em-tile small { color: var(--muted); font-weight: 500; font-size: .82rem; text-align: right; }
-.em-block.compact .em-tile { min-height: 56px; font-size: 1rem; }
-.em-block.compact .em-group { margin: .8rem 0 .4rem; }
+/* Emergency tiles keep a defined edge and no shadow: the border is their one edge language. */
+.em-tile { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); min-height: 64px; height: 100%; padding: var(--spacing-2) var(--spacing-3); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius-box); background: var(--surface); color: var(--fg); text-decoration: none; font-weight: var(--font-weight-bold); font-size: var(--text-body-size); line-height: var(--line-height-snug); overflow-wrap: anywhere; }
+.em-tile small { color: var(--muted); font-weight: var(--font-weight-medium); font-size: var(--text-label-size); text-align: right; }
+.em-block.compact .em-tile { min-height: var(--size-tab); font-size: var(--text-body-size); }
+.em-block.compact .em-group { margin: var(--spacing-3) 0 var(--spacing-2); }
 .em-last[hidden], .em-block[hidden] { display: none; }
-.em-empty { margin: 0; color: var(--muted); font-size: 1rem; }
-.em-all { display: flex; align-items: center; justify-content: space-between; min-height: 56px; margin-top: .6rem; padding: .6rem .9rem; border: 2px solid var(--accent); border-radius: var(--r-box); color: var(--accent); background: var(--surface); font-weight: 700; text-decoration: none; }
-.em-note { margin: 1.2rem 0 0; color: var(--muted); font-size: .88rem; }
-.em-study-link { width: 100%; min-height: 56px; margin-top: 1rem; text-align: left; }
+.em-empty { margin: 0; color: var(--muted); font-size: var(--text-body-size); }
+.em-note { margin: var(--spacing-5) 0 0; color: var(--muted); font-size: var(--text-label-size); }
+.em-study-link { width: 100%; min-height: var(--size-tab); margin-top: var(--spacing-4); text-align: left; }
 
-.mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: .25rem 0 .75rem; border: 2px solid var(--line); border-radius: var(--r-ctl); overflow: hidden; background: var(--surface); }
-.mode-btn { min-height: 56px; border: 0; border-radius: 0; background: transparent; font-size: 1.05rem; font-weight: 600; }
+/* The Ward/Study switch. look.css gives it the demo's glass track; these are its sizes before that. */
+.mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: var(--spacing-1) 0 var(--spacing-3); border: 2px solid var(--line); border-radius: var(--radius-element); overflow: hidden; background: var(--surface); }
+.mode-btn { min-height: 56px; border: 0; border-radius: 0; background: transparent; font-size: var(--text-body-size); font-weight: var(--font-weight-semibold); }
 .mode-btn + .mode-btn { border-left: 1px solid var(--line); }
 .mode-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
 .mode-btn[aria-pressed="true"]::before { content: "\2713\00a0"; }

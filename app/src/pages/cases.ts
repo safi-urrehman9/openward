@@ -29,7 +29,7 @@ export function casesPage({ h, study }: Ctx, id?: string): HTMLElement {
           const bm = study.isMarked(caseMarkId(c.id)) ? " · bookmarked" : "";
           return h("li", {}, h("a", { href: `#/cases/${c.id}`, class: "calc-link", "data-case": c.id },
             h("span", { class: "name" }, c.title, done(c) ? h("span", { class: "done-mark", "data-done": c.id }, " ✓ Done") : null),
-            h("span", { class: "sub", "data-case-progress": c.id }, p.tried ? `${p.right} of ${p.total} questions right now${bm}` : `${p.total} questions${bm}`)));
+            h("span", { class: "sub", "data-case-progress": c.id }, p.tried ? `${p.right} of ${p.total} questions right last time${bm}` : `${p.total} questions${bm}`)));
         })))));
     };
     const chips = h("div", { class: "filter", role: "group", "aria-label": "Level" },

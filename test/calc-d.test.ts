@@ -43,7 +43,7 @@ test("calculator: answer bar shows the answer with its warning text and a Detail
   const s = setup(); await open(s, "#/c/cockcroft-gault");
   const bar = s.doc.getElementById("calc-bar")!;
   assert.ok(bar.querySelector(".bar-warn"));
-  assert.equal(bar.querySelector(".bar-btn")?.textContent, "Details");
+  assert.equal(bar.querySelector(".bar-btn")?.textContent, "View result");
 });
 
 test("result actions: Copy result is first, Show working opens the working", async () => {

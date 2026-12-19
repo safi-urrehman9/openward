@@ -75,7 +75,7 @@ export function homePage(ctx: Ctx): HTMLElement {
       h("section", { class: "today", "aria-label": "Today", "data-tour": "today" },
         h("p", { class: "greet" }, greeting),
         h("p", { class: "date" }, now.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" })),
-        h("p", { class: "today-line", id: "today-line" }, st.answers === 0 && !dueCount ? "Nothing answered yet. Open a card below to start. Progress stays on this phone." : dueCount ? `${dueCount} to review today.` : "Nothing due. Practise one more card."),
+        h("p", { class: "today-line", id: "today-line" }, st.answers === 0 && !dueCount ? "Nothing answered yet. Open a card below to start. Progress stays in this browser." : dueCount ? `${dueCount} to review today.` : "Nothing due. Practise one more card."),
         traceSvg(doc),
         h("dl", { class: "stats" },
           h("div", {}, h("dt", {}, "day streak"), h("dd", { id: "stat-streak" }, String(st.streak))),
@@ -104,7 +104,7 @@ export function homePage(ctx: Ctx): HTMLElement {
     const others = more ? more(q) : [];
     list.replaceChildren(
       h("h2", {}, found.length || others.length ? `${found.length} calculator${found.length === 1 ? "" : "s"}` : "No matches"),
-      found.length ? h("ul", { class: "calcs" }, ...found.map(lnk)) : h("p", {}, "Try a drug, a score or an organ, for example phenytoin, eGFR or snake."),
+      found.length ? h("ul", { class: "calcs" }, ...found.map(lnk)) : h("p", {}, "Try a drug, a score or a condition, for example phenytoin, eGFR or snake."),
       ...others);
   };
   const modeBtns = new Map<Mode, HTMLButtonElement>();
@@ -116,7 +116,7 @@ export function homePage(ctx: Ctx): HTMLElement {
       b.addEventListener("click", () => switchMode(m));
       modeBtns.set(m, b); return b;
     }));
-  const box = h("input", { type: "search", id: "search", "data-tour": "search", placeholder: "Search tools, drugs, antibiotics, cases", enterkeyhint: "search", "aria-label": "Search everything", autocomplete: "off",
+  const box = h("input", { type: "search", id: "search", "data-tour": "search", placeholder: "Search calculators, drugs, regimens, cases", enterkeyhint: "search", "aria-label": "Search everything", autocomplete: "off",
     oninput: (e) => fill((e.target as HTMLInputElement).value) });
   fill(""); syncMode();
   return h("main", { id: "main", class: "home" }, h("h1", { class: "visually-hidden" }, `${APP_NAME} home`), modeSwitch, box, h("p", { class: "keyhint" }, "Press / to search"), list);

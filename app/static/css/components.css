@@ -14,7 +14,7 @@
 
 /* ---- 1. State overlay. Every pressable surface paints hover and press as an inset overlay over its own fill.
    A surface that wants elevation sets --elev instead of box-shadow, so the overlay and the shadow stack. ---- */
-:where(button, a.chip, .chip, a.row-b, .row-b, .btn-primary, a.practice-card, a.continue-card, a.em-tile, .em-all, a.sit, .sit,
+:where(button, a.chip, .chip, a.row-b, .row-b, .btn-primary, a.practice-card, a.continue-card, .em-all, a.sit, .sit,
   .palette-opt, .topic-opt, .topic-sw, .tab, .rail-tab, .rail-menu, .rail-search, .menu nav a, .rail-more nav a, .ward-chip,
   .ward-step, .ward-weight, .theme-opt, .mode-btn, .topic-tab, details > summary, a.drug-link, .quiz-opt, a.calc-row, .calcs a, nav.seg a) {
   box-shadow: var(--elev, 0 0 #0000);
@@ -23,13 +23,13 @@
   -webkit-tap-highlight-color: transparent;
 }
 @media (hover: hover) and (pointer: fine) {
-  :where(button, a.chip, .chip, a.row-b, .row-b, .btn-primary, a.practice-card, a.continue-card, a.em-tile, .em-all, a.sit, .sit,
+  :where(button, a.chip, .chip, a.row-b, .row-b, .btn-primary, a.practice-card, a.continue-card, .em-all, a.sit, .sit,
     .palette-opt, .topic-opt, .topic-sw, .tab, .rail-tab, .rail-menu, .rail-search, .menu nav a, .rail-more nav a, .ward-chip,
     .ward-step, .ward-weight, .theme-opt, .mode-btn, .topic-tab, details > summary, a.drug-link, .quiz-opt, a.calc-row, .calcs a, nav.seg a):not(:disabled, [aria-disabled="true"]):hover {
     box-shadow: var(--elev, 0 0 #0000), inset 0 0 0 100vmax var(--hover, var(--color-overlay-hover));
   }
 }
-:where(button, a.chip, .chip, a.row-b, .row-b, .btn-primary, a.practice-card, a.continue-card, a.em-tile, .em-all, a.sit, .sit,
+:where(button, a.chip, .chip, a.row-b, .row-b, .btn-primary, a.practice-card, a.continue-card, .em-all, a.sit, .sit,
   .palette-opt, .topic-opt, .topic-sw, .tab, .rail-tab, .rail-menu, .rail-search, .menu nav a, .rail-more nav a, .ward-chip,
   .ward-step, .ward-weight, .theme-opt, .mode-btn, .topic-tab, details > summary, a.drug-link, .quiz-opt, a.calc-row, .calcs a, nav.seg a):not(:disabled, [aria-disabled="true"]):active {
   box-shadow: var(--elev, 0 0 #0000), inset 0 0 0 100vmax var(--press, var(--color-overlay-pressed));
@@ -51,7 +51,7 @@ button.danger { background: var(--surface); }
 
 /* ---- 3. Fields: the 21st look. A clear edge at rest, a halo ring when focused. ---- */
 :where(input[type="search"], input[type="text"], input[type="number"], select, textarea) {
-  transition: border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+  transition: border-color var(--duration-fast) var(--ease-standard);  /* the focus ring itself appears at once */
 }
 :where(input[type="search"], input[type="text"], input[type="number"], select, textarea):focus-visible {
   outline: none; border-color: var(--focus); box-shadow: 0 0 0 1px var(--focus), 0 0 0 5px var(--focus-halo);

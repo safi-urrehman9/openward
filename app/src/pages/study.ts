@@ -62,7 +62,7 @@ export function studyPage({ h, env, study }: Ctx): HTMLElement {
   copyBackup.addEventListener("click", async () => {
     const text = study.exportText();
     try { await env.copy(text); status.textContent = "Backup copied. Keep it somewhere safe; it holds only your progress and bookmarks."; }
-    catch { box.value = text; status.textContent = "Copy did not work here, so the backup is in the box above. Select it and copy it yourself."; }
+    catch { box.value = text; status.textContent = "Could not copy, so the backup is in the box above. Select it and copy it."; }
   });
   const restore = h("button", { type: "button", id: "study-restore" }, "Restore from backup");
   restore.addEventListener("click", () => {

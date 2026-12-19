@@ -36,7 +36,7 @@ interface InstallEvent extends Event { prompt(): Promise<unknown> }
 export function showUpdateToast(doc: Document, h: Ctx["h"], reload: () => void): HTMLElement {
   doc.getElementById("update-toast")?.remove();
   const btn = h("button", { type: "button", class: "primary" }, "Reload");
-  const close = h("button", { type: "button", "aria-label": "Dismiss" }, "Later");
+  const close = h("button", { type: "button", "aria-label": "Not now, reload later" }, "Not now");
   const bar = h("div", { id: "update-toast", class: "toast", role: "status" }, h("span", {}, "A new version of Wardo is ready."), btn, close);
   btn.addEventListener("click", () => { btn.disabled = true; reload(); });
   close.addEventListener("click", () => bar.remove());
@@ -91,7 +91,7 @@ export function createShell({ doc, env, h, icon, openSearch, goMode, modeNow }: 
     return b;
   };
   const menuLinks = (label: string, first = false) => h("nav", { "aria-label": label },
-    first ? h("a", { href: "#/emergency", class: "menu-emerg" }, "Emergency: on the ward") : null,
+    first ? h("a", { href: "#/emergency", class: "menu-emerg" }, "Emergency tools") : null,
     h("a", { href: "#/study" }, "Study and review"),
     h("a", { href: "#/world" }, "Take the tour"),
     h("a", { href: "#/about" }, "About, privacy and versions"),

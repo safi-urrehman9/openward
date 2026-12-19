@@ -82,9 +82,9 @@ function resultEl(h: H, env: Env, spec: CalculatorSpec, r: Result, input: Record
     h("div", { class: "actions" },
       h("button", { type: "button", class: "primary", "data-action": "copy-result", onclick: () => void copy(resultAsText(spec, r, share), "Result with sources") }, "Copy result"),
       h("button", { type: "button", "data-action": "show-working", onclick: () => { const d = env.doc.querySelector<HTMLDetailsElement>("details.working"); if (d) { d.open = true; d.scrollIntoView?.({ block: "start" }); d.querySelector("summary")?.focus(); } } }, "Show working"),
-      h("button", { type: "button", "data-action": "ask-ai", onclick: () => void copy(aiPrompt(spec, r, input, share), "Prompt for your AI app").then(() => { if (!status.querySelector("textarea")) status.append(" ", aiAppLinks(h)); }) }, "Ask your AI"),
-      h("button", { type: "button", "data-action": "copy-link", onclick: () => void copy(share, "Share link") }, "Share link")),
-    h("p", { class: "hint" }, "Ask your AI copies the result and its sources, ready to paste into ChatGPT, Gemini, Claude or any AI app, so it explains these numbers instead of working them out again."),
+      h("button", { type: "button", "data-action": "ask-ai", onclick: () => void copy(aiPrompt(spec, r, input, share), "AI prompt").then(() => { if (!status.querySelector("textarea")) status.append(" ", aiAppLinks(h)); }) }, "Ask your AI"),
+      h("button", { type: "button", "data-action": "copy-link", onclick: () => void copy(share, "Link") }, "Copy link")),
+    h("p", { class: "hint" }, "Ask your AI copies the result and its sources, ready to paste into ChatGPT, Gemini, Claude or another AI app. The AI then explains these numbers instead of working them out again."),
     status,
     h("p", { class: "meta" }, `Calculator ${r.calculator} ${r.calculatorVersion} · data ${r.dataVersion}`));
 }
@@ -113,7 +113,7 @@ export function calcPage(ctx: Ctx, id: string, raw: RawForm): HTMLElement {
   const typedOnly = (input: Record<string, unknown>) => Object.fromEntries(Object.entries(input).filter(([k]) => !prefilled.has(k)));
   // The bar at the foot of the screen follows the answers: how many are left, then the main result.
   const barText = h("span", { class: "bar-text" });
-  const barBtn = h("button", { type: "button", class: "bar-btn", hidden: true }, "Details");
+  const barBtn = h("button", { type: "button", class: "bar-btn", hidden: true }, "View result");
   const barWarn = h("p", { class: "bar-warn", hidden: true });
   const bar = h("div", { id: "calc-bar", class: "calc-bar", "aria-hidden": "true" }, h("div", { class: "bar-main" }, barText, barBtn), barWarn);
   barBtn.addEventListener("click", () => { const r = doc.getElementById("result"); r?.scrollIntoView?.({ block: "start" }); (r as HTMLElement | null)?.focus?.(); });

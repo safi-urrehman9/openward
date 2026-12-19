@@ -1,23 +1,22 @@
 /* ---- Study page ---- */
-.study-summary { margin: 1rem 0 0; padding: 1rem; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
-.study-summary .stats { margin: 0 0 .8rem; }
-.btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem 1.2rem; border-radius: var(--r-ctl); background: var(--accent); color: var(--accent-fg); font-weight: 700; text-decoration: none; }
-.btn-primary:hover { background: var(--accent-hover); }
-ul.area-progress { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .5rem; }
-ul.area-progress li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 4.5rem; align-items: center; gap: .75rem; }
-ul.area-progress .count { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; }
-@media (max-width: 480px) { ul.area-progress li { grid-template-columns: 6.5rem minmax(0, 1fr) 3.8rem; gap: .5rem; } }
+.study-summary { margin: var(--spacing-4) 0 0; padding: var(--spacing-4); border-radius: var(--radius-container); background: var(--card); box-shadow: var(--shadow-low); }
+.study-summary .stats { margin: 0 0 var(--spacing-3); }
+/* .btn-primary itself is the demo pill in ward.css; .big is the full-width, taller one that sits in the thumb zone. */
+ul.area-progress { list-style: none; margin: var(--spacing-4) 0 0; padding: 0; display: grid; gap: var(--spacing-2); }
+ul.area-progress li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 4.5rem; align-items: center; gap: var(--spacing-3); }
+ul.area-progress .count { text-align: right; font-variant-numeric: tabular-nums; font-weight: var(--font-weight-semibold); }
+@media (max-width: 480px) { ul.area-progress li { grid-template-columns: 6.5rem minmax(0, 1fr) 3.8rem; gap: var(--spacing-2); } }
 
 /* Study 1.0: the due count is the page; Start review sits in the thumb zone; the rest is quiet */
-.study-hero { margin: .5rem 0 0; }
-.study-hero .due-big { margin: 0; display: flex; align-items: baseline; gap: .5rem; }
-.study-hero .n { font-family: var(--font-head); font-size: 3.5rem; line-height: 1; font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; }
-.study-hero .l { font-size: 1.1rem; color: var(--muted); }
-.study-quiet { margin: .25rem 0 1rem; }
+.study-hero { margin: var(--spacing-2) 0 0; }
+.study-hero .due-big { margin: 0; display: flex; align-items: baseline; gap: var(--spacing-2); }
+.study-hero .n { font-family: var(--font-head); font-size: var(--text-figure-size); line-height: var(--line-height-tight); font-weight: var(--font-weight-semibold); color: var(--fg); font-variant-numeric: tabular-nums; }
+.study-hero .l { font-size: var(--text-body-size); color: var(--muted); }
+.study-quiet { margin: var(--spacing-1) 0 var(--spacing-4); }
 .study-quiet .stats.quiet { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.study-quiet .stats.quiet dd { font-size: 1.1rem; color: var(--muted); }
-a.btn-primary.big { width: 100%; min-height: 56px; font-size: 1.05rem; text-align: center; }
+.study-quiet .stats.quiet dd { font-size: var(--text-body-size); color: var(--muted); }
+a.btn-primary.big { width: 100%; min-height: var(--size-tab); font-size: var(--text-body-size); text-align: center; }
 /* About */
-.about .plain-list { padding-left: 1.2rem; margin: 0; }
-.about-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: 1rem; padding-top: .5rem; border-top: 1px solid var(--line); }
-.about-links a { min-height: 48px; display: inline-flex; align-items: center; }
+.about .plain-list { padding-left: var(--spacing-5); margin: 0; }
+.about-links { display: flex; flex-wrap: wrap; gap: var(--spacing-1) var(--spacing-5); margin-top: var(--spacing-4); padding-top: var(--spacing-2); border-top: 1px solid var(--line); }
+.about-links a { min-height: var(--size-control); display: inline-flex; align-items: center; }

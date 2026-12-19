@@ -16,7 +16,7 @@ export function calcsPage({ h, prefs }: Ctx): HTMLElement {
     if (query.trim()) {
       const found = search(query).filter(inCat);
       list.append(h("h2", { class: "group-label", role: "status" }, found.length ? `${found.length} match${found.length === 1 ? "" : "es"}` : "No matches"),
-        found.length ? grid(found) : h("p", {}, "Try a drug, a score or an organ, for example phenytoin, eGFR or snake."));
+        found.length ? grid(found) : h("p", {}, "Try a drug, a score or a condition, for example phenytoin, eGFR or snake."));
     } else {
       const byId = (ids: string[]) => ids.map((id) => CALCULATORS.find((c) => c.id === id)!).filter(Boolean).filter(inCat);
       const favs = byId(prefs.favourites()), recent = byId(prefs.recent()).filter((c) => !prefs.isFavourite(c.id));
