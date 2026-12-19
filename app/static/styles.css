@@ -1,3 +1,8 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · posture: restrained · modes: light+dark · nav: three-tab glass bar on phones, six-tab left rail on desktop · footer: legal links on About and the static legal pages · hero: the ward question and the weight · signature: the swipe rail of ward situations */
+/* Hallmark · critique: tokens from Astryx, one container, one edge language per surface; the demo look (italic second line, two capital labels) is an owner-approved exception, see docs/DESIGN.md 1.4 */
+/* Hallmark · waive 38ii · two headings, italic second line set as its own block · the owner approved the Wardo working demo exactly, see docs/DESIGN.md 1.4 */
+/* Hallmark · waive 38iii · the second line is a separate block in a heavier weight, never one word mid sentence · Ward and Study headings keep the demo pairing of a light first line and a heavy second line */
+/* Hallmark · waive 37 · one system face for text and headings, one mono face · the linter counts the --font-size-* tokens of the Astryx type ramp as families */
 /* Wardo 1.1, style A "Lavender": a lavender, mint and peach page, white soft cards, violet accent, sans headings.
    Glass (blur) is only on the tab bar and the round top buttons; content and the Emergency block stay solid.
    Day is the default; Night follows the device when the user has not chosen. Thumb-sized controls; no colour-only
@@ -21,7 +26,23 @@
   --emerg-bg: #A23E14; --emerg-fg: #FFFFFF; --emerg-ring: #F3D2BA;
   --ok: #1E6B3A;
   --ecg-bg: #FFF7F7; --ecg-minor: #F4C7C7; --ecg-major: #E08A8A; --ecg-trace: #111111; --ecg-ink: #111111;
-  --scrim: rgba(42, 42, 38, .45); --shadow: 0 10px 28px rgba(42, 42, 38, .18);
+  /* The 3D tour is always dark, whatever the theme (css/world.css maps these onto --bg, --fg, ... inside the tour). */
+  --world-bg: #0F1C2B; --world-fg: #EAF2F8; --world-muted: #9DB2C6; --world-line: #24405B; --world-card: #152739; --world-accent: #5CC8EC; --world-accent-fg: #06202E;
+  --world-panel: rgba(11, 14, 18, .94); --world-trace: #5FD39A;
+  --scrim: rgba(20, 10, 40, .3); --shadow: var(--shadow-high);
+  /* Elevation, state overlays and the demo's glass details (Astryx shadow and overlay roles) */
+  --shadow-low: 0 1px 2px rgba(20, 10, 50, .05), 0 2px 8px rgba(20, 10, 50, .06);
+  --shadow-med: 0 1px 2px rgba(20, 10, 50, .06), 0 4px 14px rgba(20, 10, 50, .1);
+  --shadow-high: 0 2px 4px rgba(20, 10, 50, .08), 0 12px 32px rgba(20, 10, 50, .18);
+  --shadow-sheet: 0 -14px 34px -12px rgba(30, 20, 60, .4);
+  --shadow-glass: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 0 0 1px var(--glass-line), 0 8px 22px -10px rgba(20, 10, 50, .35);
+  --tab-on-bg: rgba(255, 255, 255, .8); --tab-on-fg: #14121C; --shadow-tab-on: inset 0 1px 0 #FFFFFF, 0 2px 8px -2px rgba(20, 10, 50, .3);
+  --color-overlay-hover: rgba(20, 10, 50, .05); --color-overlay-pressed: rgba(20, 10, 50, .1);
+  --color-overlay-hover-inverted: rgba(255, 255, 255, .12); --color-overlay-pressed-inverted: rgba(255, 255, 255, .22);
+  --focus-halo: rgba(91, 53, 224, .22);
+  --color-success-muted: #E3F3E7; --color-on-success-muted: #14502A; --color-error-muted: #FDE3E1; --color-on-error-muted: #8C1D18;
+  --color-light-fill: rgba(255, 255, 255, .85); --color-on-light: #17141F; --on-btn-soft: rgba(255, 255, 255, .16);
+  --seg-track: rgba(255, 255, 255, .7); --switch-knob: #FFFFFF;
   color-scheme: light;
 }
 /* Night: the same layout on a warm dark screen. Chosen in the menu, or followed from the device when unset. */
@@ -38,7 +59,19 @@
   --emerg-bg: #E58A5A; --emerg-fg: #1A0E08; --emerg-ring: #F2E3D3;
   --ok: #7FD39A;
   --ecg-bg: #0F1618; --ecg-minor: #1C3328; --ecg-major: #2A5238; --ecg-trace: #7FD39A; --ecg-ink: #C4F0D2;
-  --scrim: rgba(5, 8, 9, .66); --shadow: 0 12px 32px rgba(0, 0, 0, .5);
+  --scrim: rgba(5, 8, 9, .66); --shadow: var(--shadow-high);
+  --shadow-low: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 8px rgba(0, 0, 0, .25);
+  --shadow-med: 0 1px 2px rgba(0, 0, 0, .35), 0 4px 14px rgba(0, 0, 0, .35);
+  --shadow-high: 0 2px 4px rgba(0, 0, 0, .4), 0 12px 32px rgba(0, 0, 0, .5);
+  --shadow-sheet: 0 -14px 34px -12px rgba(0, 0, 0, .7);
+  --shadow-glass: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px var(--glass-line), 0 8px 22px -10px rgba(0, 0, 0, .6);
+  --tab-on-bg: rgba(255, 255, 255, .16); --tab-on-fg: #F2EFFA; --shadow-tab-on: inset 0 1px 0 rgba(255, 255, 255, .25);
+  --color-overlay-hover: rgba(255, 255, 255, .06); --color-overlay-pressed: rgba(255, 255, 255, .12);
+  --color-overlay-hover-inverted: rgba(20, 18, 26, .08); --color-overlay-pressed-inverted: rgba(20, 18, 26, .16);
+  --focus-halo: rgba(167, 139, 250, .28);
+  --color-success-muted: #1E3A28; --color-on-success-muted: #A8E6BC; --color-error-muted: #3D1E1C; --color-on-error-muted: #F6B8B2;
+  --color-light-fill: rgba(20, 18, 26, .1); --color-on-light: #14121A; --on-btn-soft: rgba(20, 18, 26, .1);
+  --seg-track: #272333; --switch-knob: #FFFFFF;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -55,23 +88,39 @@
     --emerg-bg: #E58A5A; --emerg-fg: #1A0E08; --emerg-ring: #F2E3D3;
     --ok: #7FD39A;
     --ecg-bg: #0F1618; --ecg-minor: #1C3328; --ecg-major: #2A5238; --ecg-trace: #7FD39A; --ecg-ink: #C4F0D2;
-    --scrim: rgba(5, 8, 9, .66); --shadow: 0 12px 32px rgba(0, 0, 0, .5);
+    --scrim: rgba(5, 8, 9, .66); --shadow: var(--shadow-high);
+    --shadow-low: 0 1px 2px rgba(0, 0, 0, .3), 0 2px 8px rgba(0, 0, 0, .25);
+    --shadow-med: 0 1px 2px rgba(0, 0, 0, .35), 0 4px 14px rgba(0, 0, 0, .35);
+    --shadow-high: 0 2px 4px rgba(0, 0, 0, .4), 0 12px 32px rgba(0, 0, 0, .5);
+    --shadow-sheet: 0 -14px 34px -12px rgba(0, 0, 0, .7);
+    --shadow-glass: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px var(--glass-line), 0 8px 22px -10px rgba(0, 0, 0, .6);
+    --tab-on-bg: rgba(255, 255, 255, .16); --tab-on-fg: #F2EFFA; --shadow-tab-on: inset 0 1px 0 rgba(255, 255, 255, .25);
+    --color-overlay-hover: rgba(255, 255, 255, .06); --color-overlay-pressed: rgba(255, 255, 255, .12);
+    --color-overlay-hover-inverted: rgba(20, 18, 26, .08); --color-overlay-pressed-inverted: rgba(20, 18, 26, .16);
+    --focus-halo: rgba(167, 139, 250, .28);
+    --color-success-muted: #1E3A28; --color-on-success-muted: #A8E6BC; --color-error-muted: #3D1E1C; --color-on-error-muted: #F6B8B2;
+    --color-light-fill: rgba(20, 18, 26, .1); --color-on-light: #14121A; --on-btn-soft: rgba(20, 18, 26, .1);
+    --seg-track: #272333; --switch-knob: #FFFFFF;
     color-scheme: dark;
   }
 }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+html, body { overflow-x: clip; }  /* nothing pushes the page sideways; the ECG strip scrolls inside its own box */
 /* The page gradient sits behind everything and never scrolls, so it also works where background-attachment: fixed does not (iOS). */
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--page); }
-body { margin: 0; position: relative; color: var(--fg); font: 17px/1.5 var(--font-text); font-variant-numeric: tabular-nums; }
+body { margin: 0; position: relative; color: var(--fg); font: var(--text-body-size)/var(--line-height-body) var(--font-text); font-variant-numeric: tabular-nums; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: var(--accent); }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+:focus-visible { outline: var(--focus-outline-width) solid var(--focus); outline-offset: var(--focus-outline-offset); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-svg.icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+svg.icon { width: var(--size-icon); height: var(--size-icon); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Legal pages (#/privacy, #/terms, #/disclaimer and the static /privacy/ etc.) */
-main.legal h2 { margin-top: 1.6rem; }
-main.legal .legal-meta, main.legal .legal-links { color: var(--muted); font-size: .88rem; }
-main.legal .legal-links { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+main.legal h2 { margin-top: var(--spacing-6); text-wrap: balance; }
+main.legal .legal-meta, main.legal .legal-links { color: var(--muted); font-size: var(--text-label-size); }
+main.legal .legal-links { margin-top: var(--spacing-8); border-top: 1px solid var(--line); padding-top: var(--spacing-4); }
+/* The links between the legal pages are a row of full-size targets (44 px), not inline text. */
+main.legal .legal-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--spacing-2); }
+main.legal .legal-links a { display: inline-flex; align-items: center; min-height: var(--size-target); }

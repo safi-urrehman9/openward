@@ -50,7 +50,7 @@ export const VECTORS: Vector[] = [
     expect: { score: 1 } },
   { calc: "curb65", name: "boundaries: DBP 60 counts, SBP 90 does not", source: "lim-2003-curb65", method: "worked",
     input: { confusion: false, urea: 5, ureaUnit: "mmol/L", respiratoryRate: 18, systolicBp: 90, diastolicBp: 60, age: 40 },
-    expect: { score: 1, criteriaMet: "bloodPressure" } },
+    expect: { score: 1, criteriaMet: "Systolic under 90 or diastolic 60 mmHg or less" } },
   { calc: "curb65", name: "boundaries: SBP 90 / DBP 61 → no BP point", source: "lim-2003-curb65", method: "worked",
     input: { confusion: false, urea: 5, ureaUnit: "mmol/L", respiratoryRate: 18, systolicBp: 90, diastolicBp: 61, age: 40 },
     expect: { score: 0 } },

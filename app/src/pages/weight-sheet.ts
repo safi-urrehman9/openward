@@ -29,7 +29,7 @@ export function openWeightSheet(ctx: Ctx, root: HTMLElement, weightBtn: HTMLElem
     markChips(); stopMark = patient.subscribe(markChips);
     const done = h("button", { type: "button", class: "btn-primary big", id: "ward-w-done" }, "Done");
     done.addEventListener("click", () => { set(input.value); if (!msg.classList.contains("bad")) closeSheet(); });
-    const close = h("button", { type: "button", class: "ward-close", "aria-label": "Close weight" }, "\u00d7");
+    const close = h("button", { type: "button", class: "ward-close", "aria-label": "Close" }, "\u00d7");
     close.addEventListener("click", closeSheet);
     const scrim = h("div", { class: "ward-scrim" }); scrim.addEventListener("click", closeSheet);
     sheet = h("div", { class: "ward-sheet-wrap" }, scrim,

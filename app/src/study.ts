@@ -146,7 +146,7 @@ export class Study {
     }
     d.marks = [...new Set([...d.marks, ...inc.marks])].slice(0, MAX_ITEMS);
     if (inc.days?.length) d.days = [...new Set([...(d.days ?? []), ...inc.days])].sort((a, b) => a - b).slice(-MAX_DAYS);
-    if (!this.save(d)) return { ok: false, error: "This browser is not letting the app save." };
+    if (!this.save(d)) return { ok: false, error: "Could not save. This browser is blocking storage." };
     return { ok: true, items: Object.keys(inc.cards).length, marks: inc.marks.length };
   }
 

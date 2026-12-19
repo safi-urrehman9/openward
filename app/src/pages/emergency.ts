@@ -66,7 +66,7 @@ export function emergencyPage(ctx: Ctx): HTMLElement {
   const hits = (q: string) => {
     const found = search(q).slice(0, 8);
     return found.length ? h("ul", { class: "em-tiles em-list" }, ...found.map((c) => h("li", {}, h("a", { href: `#/c/${c.id}`, class: "em-tile row", "data-em": `#/c/${c.id}` }, h("span", {}, c.name.replace(/ \(.*\)$/, ""))))))
-      : h("p", { class: "lede" }, "No tool matches. Try a drug or a regimen in the full search.");
+      : h("p", { class: "lede" }, "No calculator matches this search.");
   };
   let seq = 0;
   box.addEventListener("input", () => {

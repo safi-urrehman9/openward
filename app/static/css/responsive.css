@@ -4,10 +4,11 @@
    width, as in the flow this app follows; on wide screens they sit in a centred strip. */
 .world .w-rail { display: none; }
 
-/* Mouse and trackpad: hover feedback, and the keyboard hint (a touch screen has no "/" key to press). */
+/* Mouse and trackpad: hover feedback, and the keyboard hint (a touch screen has no "/" key to press).
+   Cards and rows get their hover overlay from components.css; a card's colour stripe keeps its system colour. */
 @media (hover: hover) and (pointer: fine) {
   .keyhint { display: block; }
-  .calc-link:hover, .practice-card:hover, label.row:hover, .chip:hover, .menu-btn:hover { border-color: var(--accent); }
+  .practice-card:hover, label.row:hover, .chip:hover, .menu-btn:hover { border-color: var(--accent); }
   .tab:hover, .rail-tab:hover, .rail-menu:hover, .rail-more nav a:hover { color: var(--fg); }
   .rail-tab:hover, .rail-menu:hover, .rail-more nav a:hover, .palette-opt:hover { background: var(--accent-soft); }
   .top-search:hover { border-color: var(--accent); }
@@ -20,14 +21,14 @@
 
 /* Tablets and up */
 @media (min-width: 720px) {
-  main { padding-bottom: calc(var(--tabs-h) + 3rem + env(safe-area-inset-bottom)); }
+  main { padding-bottom: calc(var(--tabs-h) + var(--spacing-4) * 3 + env(safe-area-inset-bottom)); }
   main.home > input[type="search"], main.tools > input[type="search"] { max-width: var(--measure); }
   ul.calcs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   ul.practice { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   ul.abx-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ecg-cases { columns: 3; }
   .tabs { justify-content: center; grid-template-columns: repeat(6, minmax(0, 7.5rem)); }
-  .tab { font-size: .8rem; }
+  .tab { font-size: var(--text-supporting-size); }
 }
 
 /* Laptops and desktops: the calculator's answers and its result side by side, so the bar is not needed */
@@ -35,38 +36,38 @@
   /* Left rail replaces the top bar and the bottom tabs */
   :root { --tabs-h: 0px; --top-h: 0px; }
   .top, .tabs { display: none; }
-  .rail { display: flex; flex-direction: column; position: fixed; z-index: 25; top: 0; bottom: 0; left: 0; width: 15rem; padding: 1rem .75rem; background: var(--bg); border-right: 1px solid var(--line); overflow-y: auto; }
+  .rail { display: flex; flex-direction: column; position: fixed; z-index: var(--z-raised); top: 0; bottom: 0; left: 0; width: 15rem; padding: var(--spacing-4) var(--spacing-3); background: var(--bg); border-right: 1px solid var(--line); overflow-y: auto; }
   #app { padding-left: 15rem; }
-  .toast { bottom: 1rem; }
+  .toast { bottom: var(--spacing-4); }
   ul.calcs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  main.calc-page { padding-bottom: calc(var(--tabs-h) + 3rem); }
-  main.calc-page .calc-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
-  main.calc-page #out { position: sticky; top: 5rem; max-height: calc(100vh - 5rem - var(--tabs-h) - 1rem); overflow-y: auto; }
-  main.calc-page #out:empty::before { content: "Your result appears here as you answer, with its sources."; display: block; margin: 1rem 0; padding: 2rem 1rem; border: 1px dashed var(--line); border-radius: var(--r-box); color: var(--muted); text-align: center; }
-  main.calc-page .result { margin-top: 1rem; }
+  main.calc-page { padding-bottom: calc(var(--tabs-h) + var(--spacing-4) * 3); }
+  main.calc-page .calc-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--spacing-8); align-items: start; }
+  main.calc-page #out { position: sticky; top: calc(var(--spacing-4) * 5); max-height: calc(100vh - var(--spacing-4) * 5 - var(--tabs-h) - var(--spacing-4)); overflow-y: auto; }
+  main.calc-page #out:empty::before { content: "Your result appears here as you answer, with its sources."; display: block; margin: var(--spacing-4) 0; padding: var(--spacing-8) var(--spacing-4); border: 1px dashed var(--line); border-radius: var(--radius-box); color: var(--muted); text-align: center; }
+  main.calc-page .result { margin-top: var(--spacing-4); }
   main.calc-page > details, main.calc-page > h2, main.calc-page > ul, main.calc-page > .disclaimer, main.calc-page > .explainer, main.calc-page > .review { max-width: var(--measure); }
   .calc-bar { display: none; }
 }
 
-/* Large monitors: a touch more type, still a readable line length */
+/* Large monitors: a touch more type, still a readable line length. 18 px sits between two ramp steps on purpose. */
 @media (min-width: 1600px) {
-  body { font-size: 18px; }
+  body { font-size: calc(var(--text-body-size) + 1px); }
   ul.calcs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* Phones and small tablets held sideways: short screens, so a slimmer top bar and tab strip */
 @media (max-height: 520px) and (orientation: landscape) {
-  :root { --tabs-h: 52px; }
-  .top { padding-top: .35rem; padding-bottom: .35rem; }
+  :root { --tabs-h: var(--size-row); }
+  .top { padding-top: var(--spacing-1); padding-bottom: var(--spacing-1); }
   .tagline { display: none; }
-  .tab svg.icon { height: 22px; width: 22px; }
-  .tab { min-height: 44px; }
+  .tab svg.icon { height: var(--size-icon); width: var(--size-icon); }
+  .tab { min-height: var(--size-target); }
   .world .chap { min-height: 120vh; }
   .world .chap:first-of-type { min-height: 110vh; }
-  .world .panel { top: 3.5rem; padding: 1rem 1.25rem; max-width: 46rem; }
-  .world h1.display { font-size: clamp(2rem, 6vh + 1rem, 2.8rem); }
-  .world .display { font-size: clamp(1.6rem, 5vh + 1rem, 2.2rem); }
-  .world .lead { font-size: 1.02rem; margin-bottom: .8rem; }
+  .world .panel { top: calc(var(--spacing-4) * 3.5); padding: var(--spacing-4) var(--spacing-5); max-width: var(--measure); }
+  .world h1.display { font-size: clamp(var(--text-hero-size), 6vh + var(--spacing-4), var(--text-figure-size)); }
+  .world .display { font-size: clamp(var(--font-size-2xl), 5vh + var(--spacing-4), var(--font-size-4xl)); }
+  .world .lead { font-size: var(--text-body-size); margin-bottom: var(--spacing-3); }
 }
 
 @media (prefers-reduced-motion: reduce) {

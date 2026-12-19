@@ -1,5 +1,6 @@
 /** Study page: what is due for review, progress, bookmarks and a backup, all from this device. */
 import { CALCULATORS, DISCLAIMER } from "../../../src/calc.js";
+import { flashDone, slideToConfirm } from "../feel.js";
 import { TOPICS } from "../topics.js";
 import { Prefs } from "../model.js";
 import type { Ctx } from "../dom.js";
@@ -40,10 +41,11 @@ export function studyPage({ h, env, study }: Ctx): HTMLElement {
   const row = (label: string, ids: string[], key: string) => {
     const p = progress(data.cards, ids);
     return h("tr", { "data-progress": key }, h("th", { scope: "row" }, label),
-      h("td", {}, `${p.tried} of ${p.total}`), h("td", {}, String(p.right)), h("td", {}, String(p.learned)));
+      h("td", { class: "tried" }, h("progress", { max: String(p.total || 1), value: String(p.tried), "aria-hidden": "true" }), h("span", { class: "count" }, `${p.tried} of ${p.total}`)),
+      h("td", {}, String(p.right)), h("td", {}, String(p.learned)));
   };
   const progressTable = h("table", { id: "study-progress" },
-    h("thead", {}, h("tr", {}, h("th", {}, ""), h("th", {}, "Tried"), h("th", {}, "Right last time"), h("th", {}, "Learned"))),
+    h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Area"), h("th", { scope: "col" }, "Tried"), h("th", { scope: "col" }, "Right last time"), h("th", { scope: "col" }, "Learned"))),
     h("tbody", {}, row("Neurology case questions", caseIds, "cases"), row("ECG strips", ecgIds, "ecg"), row("Drug quiz", drugIds, "drugs")));
 
   const nextUp = Object.entries(data.cards).filter(([id, c]) => byId.has(id) && c.due > study.today()).sort(([, a], [, b]) => a.due - b.due)[0];
@@ -61,19 +63,18 @@ export function studyPage({ h, env, study }: Ctx): HTMLElement {
   const copyBackup = h("button", { type: "button", id: "study-export" }, "Copy backup");
   copyBackup.addEventListener("click", async () => {
     const text = study.exportText();
-    try { await env.copy(text); status.textContent = "Backup copied. Keep it somewhere safe; it holds only your progress and bookmarks."; }
-    catch { box.value = text; status.textContent = "Copy did not work here, so the backup is in the box above. Select it and copy it yourself."; }
+    try { await env.copy(text); flashDone(copyBackup); status.textContent = "Backup copied. Keep it somewhere safe; it holds only your progress and bookmarks."; }
+    catch { box.value = text; status.textContent = "Could not copy, so the backup is in the box above. Select it and copy it."; }
   });
   const restore = h("button", { type: "button", id: "study-restore" }, "Restore from backup");
   restore.addEventListener("click", () => {
     const r = study.importText(box.value.trim());
     status.textContent = r.ok ? `Restored ${r.items} item${r.items === 1 ? "" : "s"} and ${r.marks} bookmark${r.marks === 1 ? "" : "s"}. Reopen this page to see them.` : r.error;
   });
-  let armed = false;
-  const clear = h("button", { type: "button", id: "study-reset", class: "danger" }, "Clear study data");
-  clear.addEventListener("click", () => {
-    if (!armed) { armed = true; clear.textContent = "Press again to clear all progress and bookmarks"; return; }
-    study.reset(); armed = false; clear.textContent = "Clear study data"; status.textContent = "Study data cleared on this device.";
+  const clear = slideToConfirm(env.doc, {
+    id: "study-reset", label: "Slide to clear study data", name: "Clear study data",
+    armed: "Press again to clear all progress and bookmarks", done: "Study data cleared",
+    onConfirm: () => { study.reset(); status.textContent = "Study data cleared on this device."; },
   });
 
   const st = study.stats();
@@ -90,10 +91,7 @@ export function studyPage({ h, env, study }: Ctx): HTMLElement {
       h("div", {}, h("dt", {}, "day streak"), h("dd", { id: "study-streak" }, String(st.streak))),
       h("div", {}, h("dt", {}, "answered"), h("dd", {}, String(st.answers))),
       h("div", {}, h("dt", {}, "accuracy"), h("dd", {}, st.accuracy === null ? "\u2013" : `${st.accuracy}%`))),
-    h("ul", { class: "area-progress", id: "study-areas" }, ...([["Neurology cases", caseIds], ["ECG strips", ecgIds], ["Drug quiz", drugIds]] as Array<[string, string[]]>).map(([label, ids]) => {
-      const p = progress(data.cards, ids);
-      return h("li", {}, h("span", { class: "label" }, label), h("progress", { max: String(p.total || 1), value: String(p.tried), "aria-label": `${label}: ${p.tried} of ${p.total} tried` }), h("span", { class: "count" }, `${p.tried} of ${p.total}`));
-    })));
+  );
 
   return h("main", { id: "main" },
     h("h1", {}, "Study"),
@@ -115,6 +113,6 @@ export function studyPage({ h, env, study }: Ctx): HTMLElement {
     h("p", {}, `A missed item comes back the next day. Each right answer in a row pushes it further out: after ${INTERVALS.slice(1, -1).join(", ")} and then ${INTERVALS[INTERVALS.length - 1]} days. A miss starts it again at ${INTERVALS[0]} day. Leaving a question blank and checking it counts as a miss.`),
     h("h2", {}, "Backup"),
     h("p", {}, "Progress is saved in this browser only. Copy a backup to move it to another device, then paste it there and restore. A restore keeps whichever answer is newer for each item."),
-    h("div", { class: "actions" }, copyBackup), box, h("div", { class: "actions" }, restore, clear), status,
+    h("div", { class: "actions" }, copyBackup), box, h("div", { class: "actions" }, restore), clear, status,
     h("p", { class: "disclaimer" }, DISCLAIMER));
 }

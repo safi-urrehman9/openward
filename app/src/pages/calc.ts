@@ -1,5 +1,6 @@
 /** Calculator page: the form, live result bar, working, points table and sources. */
 import { CALCULATORS, CITATIONS, DISCLAIMER, ValidationError, run, type CalculatorSpec, type InputField, type Result, type Warning } from "../../../src/calc.js";
+import { flashDone } from "../feel.js";
 import { optionPoints } from "../option-points.js";
 import type { Ctx, Env, H } from "../dom.js";
 import { patient, patientFields, URGENT_CALCS, cameFromApp, watchNavigation } from "../session.js";
@@ -70,8 +71,8 @@ function resultEl(h: H, env: Env, spec: CalculatorSpec, r: Result, input: Record
         o.capped ? h("span", { class: "badge", "data-capped": "" }, "Capped at maximum") : null,
         o.capped && o.uncapped !== undefined ? h("span", { class: "uncapped" }, `weight-based ${o.uncapped}${o.unit ? " " + o.unit : ""}`) : null))));
   const status = h("p", { class: "copy-status", role: "status" });
-  const copy = async (text: string, what: string) => {
-    try { await env.copy(text); status.textContent = `${what} copied.`; }
+  const copy = async (text: string, what: string, btn?: EventTarget | null) => {
+    try { await env.copy(text); status.textContent = `${what} copied.`; if (btn instanceof env.doc.defaultView!.HTMLElement) flashDone(btn); }
     catch { status.replaceChildren(h("textarea", { readonly: true, rows: "6", "aria-label": what }, text)); }
   };
   return h("section", { id: "result", class: "result", "aria-label": "Result" },
@@ -80,11 +81,11 @@ function resultEl(h: H, env: Env, spec: CalculatorSpec, r: Result, input: Record
     ...[...r.warnings].sort((a, b) => Number(b.severity === "danger") - Number(a.severity === "danger")).map((w) => warningEl(h, w)),
     r.interpretation.length ? h("ul", { class: "interp" }, ...r.interpretation.map((t) => h("li", {}, t))) : null,
     h("div", { class: "actions" },
-      h("button", { type: "button", class: "primary", "data-action": "copy-result", onclick: () => void copy(resultAsText(spec, r, share), "Result with sources") }, "Copy result"),
+      h("button", { type: "button", class: "primary", "data-action": "copy-result", onclick: (e) => void copy(resultAsText(spec, r, share), "Result with sources", e.currentTarget) }, "Copy result"),
       h("button", { type: "button", "data-action": "show-working", onclick: () => { const d = env.doc.querySelector<HTMLDetailsElement>("details.working"); if (d) { d.open = true; d.scrollIntoView?.({ block: "start" }); d.querySelector("summary")?.focus(); } } }, "Show working"),
-      h("button", { type: "button", "data-action": "ask-ai", onclick: () => void copy(aiPrompt(spec, r, input, share), "Prompt for your AI app").then(() => { if (!status.querySelector("textarea")) status.append(" ", aiAppLinks(h)); }) }, "Ask your AI"),
-      h("button", { type: "button", "data-action": "copy-link", onclick: () => void copy(share, "Share link") }, "Share link")),
-    h("p", { class: "hint" }, "Ask your AI copies the result and its sources, ready to paste into ChatGPT, Gemini, Claude or any AI app, so it explains these numbers instead of working them out again."),
+      h("button", { type: "button", "data-action": "ask-ai", onclick: (e) => void copy(aiPrompt(spec, r, input, share), "AI prompt", e.currentTarget).then(() => { if (!status.querySelector("textarea")) status.append(" ", aiAppLinks(h)); }) }, "Ask your AI"),
+      h("button", { type: "button", "data-action": "copy-link", onclick: (e) => void copy(share, "Link", e.currentTarget) }, "Copy link")),
+    h("p", { class: "hint" }, "Ask your AI copies the result and its sources, ready to paste into ChatGPT, Gemini, Claude or another AI app. The AI then explains these numbers instead of working them out again."),
     status,
     h("p", { class: "meta" }, `Calculator ${r.calculator} ${r.calculatorVersion} · data ${r.dataVersion}`));
 }
@@ -113,7 +114,7 @@ export function calcPage(ctx: Ctx, id: string, raw: RawForm): HTMLElement {
   const typedOnly = (input: Record<string, unknown>) => Object.fromEntries(Object.entries(input).filter(([k]) => !prefilled.has(k)));
   // The bar at the foot of the screen follows the answers: how many are left, then the main result.
   const barText = h("span", { class: "bar-text" });
-  const barBtn = h("button", { type: "button", class: "bar-btn", hidden: true }, "Details");
+  const barBtn = h("button", { type: "button", class: "bar-btn", hidden: true }, "View result");
   const barWarn = h("p", { class: "bar-warn", hidden: true });
   const bar = h("div", { id: "calc-bar", class: "calc-bar", "aria-hidden": "true" }, h("div", { class: "bar-main" }, barText, barBtn), barWarn);
   barBtn.addEventListener("click", () => { const r = doc.getElementById("result"); r?.scrollIntoView?.({ block: "start" }); (r as HTMLElement | null)?.focus?.(); });
@@ -287,7 +288,7 @@ export function calcPage(ctx: Ctx, id: string, raw: RawForm): HTMLElement {
     // On wide screens the inputs and the result sit side by side, so the result stays in view while you type.
     h("div", { class: "calc-body" }, calcInput, out),
     ...(compact ? [explainer] : []),
-    ...(working.length ? [h("details", { class: "working" }, h("summary", {}, "Show working"),
+    ...(working.length ? [h("details", { class: "working" }, h("summary", {}, "Constants and sources"),
       h("p", {}, spec.summary),
       h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "Constant"), h("th", {}, "Value"), h("th", {}, "Source line"))),
         h("tbody", {}, ...working.map((w) => h("tr", {},

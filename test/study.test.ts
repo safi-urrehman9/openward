@@ -110,7 +110,7 @@ test("study: no storage (private mode) or a full store never throws", () => {
   assert.deepEqual(s.due(), []);
   const full = new Study({ getItem: () => null, setItem: () => { throw new Error("QuotaExceededError"); } }, fakeClock().clock);
   assert.doesNotThrow(() => full.record("ecg:a", true));
-  assert.deepEqual(full.importText(JSON.stringify({ v: 1, cards: {}, marks: [] })), { ok: false, error: "This browser is not letting the app save." });
+  assert.deepEqual(full.importText(JSON.stringify({ v: 1, cards: {}, marks: [] })), { ok: false, error: "Could not save. This browser is blocking storage." });
 });
 
 test("study: backup round trip, and a restore keeps the newer answer per item", () => {
@@ -180,7 +180,7 @@ test("app: answering case questions saves progress, sets the next review and lis
 
   // The case list shows progress.
   await app.render("#/cases");
-  assert.match(doc.querySelector(`[data-case-progress="${c.id}"]`)!.textContent!, new RegExp(`^1 of ${caseQuestionIds(c).length} questions right now`));
+  assert.match(doc.querySelector(`[data-case-progress="${c.id}"]`)!.textContent!, new RegExp(`^1 of ${caseQuestionIds(c).length} questions right last time`));
 
   // Today: nothing due. Tomorrow: the case is due once, with 2 questions.
   await app.render("#/study");

@@ -1,15 +1,17 @@
-/* Printing a result: plain black on white, no navigation, no 3D */
+/* Printing a result: plain black on white, no navigation, no 3D.
+   Paper is always light, so print forces the light scheme and uses the system's paper and ink colours (Canvas and
+   CanvasText) rather than colour literals. Shadows do not print, so a printed card takes a thin outline instead. */
 @media print {
   .top, .tabs, .calc-bar, .menu, .w-canvas, .w-rail, .motion, .actions, button, .keyhint, .crumb { display: none !important; }
-  #app[data-view="world"], body, html { background: #fff !important; color: #000 !important; }
+  #app[data-view="world"], body, html { color-scheme: light !important; background: Canvas !important; color: CanvasText !important; }
   main, main.calc-page, main.home { max-width: none; padding: 0; }
   main.calc-page .calc-body { display: block; }
   main.calc-page #out { position: static; max-height: none; overflow: visible; }
-  .result, details, .explainer, .calc-link, label.row { background: #fff !important; color: #000 !important; }
-  .val { color: #000 !important; }
-  .world .chap { min-height: auto !important; padding: 1rem 0 !important; background: none !important; }
+  .result, details, .explainer, .calc-link, label.row { background: Canvas !important; color: CanvasText !important; box-shadow: none !important; outline: 1px solid GrayText; }
+  .val { color: CanvasText !important; }
+  .world .chap { min-height: auto !important; padding: var(--spacing-4) 0 !important; background: none !important; }
   .world .panel { position: static !important; background: none !important; border: 0 !important; }
-  .world .display, .world .lead, .world details p, .world summary, .world .w-example-val { color: #000 !important; }
-  a { color: #000; }
+  .world .display, .world .lead, .world details p, .world summary, .world .w-example-val { color: CanvasText !important; }
+  a { color: CanvasText; }
   details { break-inside: avoid; }
 }

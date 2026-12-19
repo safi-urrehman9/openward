@@ -1,4 +1,4 @@
-# Wardo design rules (1.1 style A "Lavender"; 1.0 "Calm Study" kept as the rules this builds on)
+# Wardo design rules (2.0 tokens on the 1.2 demo look; earlier sections kept as the record of how it got here)
 
 Wardo is for the emergency ward and for daily practice by doctors and students, mostly on a phone. It should feel calm and legible: a soft lavender, mint and peach page, white cards, one violet accent, large soft shapes, big tap targets. It follows the six-tab flow mapped in docs/REFERENCE-STRUCTURE.md (structure only).
 
@@ -19,6 +19,15 @@ Wardo is for the emergency ward and for daily practice by doctors and students, 
 - Contrast (measured 19 Dec): label on card 6.7:1 Day, 7.0:1 Night; Explore heading on page 5.9:1 Day, 7.6:1 Night; hero label 12.4:1 Day, 9.3:1 Night. All above 4.5:1.
 
 Any new italic heading word or capital label outside these is still a rule break.
+
+**2.0 change, 19 Dec 2026 (reason first): one token system and one components layer.** The owner asked for the design repositories he named to be used properly, not only quoted, and for every page to be refined without changing the approved look. What changed:
+
+- `app/static/css/tokens.css` ports Astryx's token families and names (spacing in rem at .25rem steps, the 1.2 type ramp at 12, 14, 17, 20, 24, 29, 35 and 42 px, radius roles, focus ring, three duration bands with a decelerating ease and an accelerating exit ease, z-index). Wardo-only tokens (the demo's 32/44/50 px display sizes, its 300 and 800 weights, its radii and touch sizes) are marked as local, as Astryx INV8 allows. Colour, elevation and state overlays live in the three theme blocks of `styles.css`.
+- `app/static/css/components.css` owns behaviour: hover and press paint a translucent overlay over the fill and never move the target (Astryx press-feedback and design:user-states); fields get 21st's halo ring on focus; the theme switch, the mode switch and Learn/Try/Quiz share one segmented-control recipe; reduced motion removes travel but keeps colour fades.
+- Page stylesheets name tokens only. Colour literals outside the theme blocks fail Hallmark's linter (gate 48) and are gone, except the tour's own dark palette, which is now `--world-*` tokens.
+- One edge language per surface (Hallmark F24): cards have a shadow and no hairline. An area colour is a short rounded bar inside the card (`::before`), not a border bent round a 20 px corner.
+- Button feel (owner's video): `app/src/feel.ts`. Copy buttons say "Copied" with a tick in place; a button that cannot act stays focusable and prints why (ECG zoom limits); Clear study data is a slide to confirm (keyboard: press twice).
+- Hallmark linter on `app/static/index.html`: 161 FAIL before, 2 after: gate 67 on the demo's two capital labels (the documented 1.4 exception; a Floor gate, so it cannot be waived) and gate 56, which cannot read the `--top-h` sticky offset. The italic-line gates (38ii, 38iii) are waived in the stamp at the top of `styles.css`.
 
 ## Layout and flow
 

@@ -2,11 +2,12 @@
 import { CALCULATORS, DATA_VERSION, DISCLAIMER } from "../../../src/calc.js";
 import { APP_NAME, APP_VERSION, type Ctx } from "../dom.js";
 import { CONNECTOR_URL } from "../model.js";
+import { copyWithFeel } from "../feel.js";
 
 export function aboutPage({ h, env, look, install }: Ctx): HTMLElement {
   const copyNote = h("p", { class: "visually-hidden", role: "status", "aria-live": "polite" });
   const copyBtn = h("button", { type: "button", id: "connector-copy" }, "Copy address");
-  copyBtn.addEventListener("click", () => { env.copy(CONNECTOR_URL).then(() => { copyNote.textContent = "Address copied"; copyBtn.textContent = "Copied"; }, () => { copyNote.textContent = "Could not copy. Select the address and copy it."; }); });
+  copyBtn.addEventListener("click", () => { void copyWithFeel(copyBtn, env.copy, CONNECTOR_URL, () => { copyNote.textContent = "Address copied"; }, () => { copyNote.textContent = "Could not copy. Select the address and copy it."; }); });
   const reviewed = CALCULATORS.filter((c) => c.review.status === "reviewed").length;
   const sec = (id: string, title: string, ...kids: Array<HTMLElement | null>) => h("section", { class: "about-sec", "aria-labelledby": `${id}-h` }, h("h2", { id: `${id}-h` }, title), ...kids);
   return h("main", { id: "main", class: "about" },
