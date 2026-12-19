@@ -81,8 +81,20 @@ test("discovery: llms.txt lists the endpoints; openai-apps-challenge is 404 unle
   const t = await (await get("/llms.txt")).text();
   assert.match(t, /example\.test\/mcp/);
   assert.match(t, /example\.test\/openapi\.json/);
+  assert.match(t, /only open web pages/);
   assert.equal((await get("/.well-known/openai-apps-challenge")).status, 404);
   const r = await handle(new Request(`${BASE}/.well-known/openai-apps-challenge`), { OPENAI_APPS_CHALLENGE: "tok123" });
   assert.equal(await r.text(), "tok123");
   assert.equal((await get("/.well-known/oauth-protected-resource")).status, 404);
+});
+
+test("api: GET /run with query parameters matches POST (link mode for browsing-only assistants)", async () => {
+  const v = VECTORS.find((x) => x.calc === "tenecteplase-stroke") ?? VECTORS[0];
+  const qs = new URLSearchParams(Object.entries(v.input).map(([k, val]) => [k, String(val)])).toString();
+  const g = await get(`/api/v1/calculators/${v.calc}/run?${qs}`);
+  const p = await post(`/api/v1/calculators/${v.calc}/run`, v.input);
+  assert.equal(g.status, 200);
+  assert.deepEqual(await g.json(), await p.json());
+  assert.equal((await get(`/api/v1/calculators/${v.calc}/run?${[...new URLSearchParams(qs).keys()][0]}=abc`)).status, 422);
+  assert.equal((await get(`/api/v1/calculators/${v.calc}/run?bogus=1`)).status, 422);
 });

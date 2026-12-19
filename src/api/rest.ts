@@ -57,6 +57,26 @@ export async function handleApi(req: Request, url: URL): Promise<Response> {
     const spec = CALCULATORS.find((c) => c.id === seg[1]);
     if (!spec) return err(404, "unknown_calculator", `No calculator '${seg[1]}'. GET ${API_PREFIX}/calculators lists the ids.`);
     if (seg.length === 2 && get) return sized(calcSummary(spec));
+    // GET run: lets an assistant with only web browsing (no connector) compute by opening a URL. Same code path as POST.
+    if (seg.length === 3 && seg[2] === "run" && get) {
+      const inputs: Record<string, unknown> = {};
+      for (const [k, raw] of url.searchParams) {
+        const f = spec.inputs.find((i) => i.name === k);
+        if (f?.type === "number") {
+          const n = raw.trim() === "" ? NaN : Number(raw);
+          if (!Number.isFinite(n)) return err(422, "invalid_input", `${k}: must be a number`, { field: k });
+          inputs[k] = n;
+        } else if (f?.type === "boolean") {
+          if (raw !== "true" && raw !== "false") return err(422, "invalid_input", `${k}: must be true or false`, { field: k });
+          inputs[k] = raw === "true";
+        } else inputs[k] = raw;
+      }
+      try { return sized(run(spec, inputs)); }
+      catch (e) {
+        if (e instanceof ValidationError) return err(422, "invalid_input", e.message, { field: e.field });
+        return err(500, "calculation_failed", "The calculation failed. No input was stored.");
+      }
+    }
     if (seg.length === 3 && seg[2] === "run" && req.method === "POST") {
       const body = await readJson(req);
       if (!body.ok) return body.res;
@@ -69,7 +89,7 @@ export async function handleApi(req: Request, url: URL): Promise<Response> {
         return err(500, "calculation_failed", "The calculation failed. No input was stored.");
       }
     }
-    return err(405, "method_not_allowed", "Use GET to read a calculator and POST /run to compute.");
+    return err(405, "method_not_allowed", "Use GET to read a calculator; GET or POST /run to compute.");
   }
 
   if (seg[0] === "sources" && seg.length === 2 && get) {

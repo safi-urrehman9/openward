@@ -13,7 +13,7 @@ Replace `https://YOUR-HOST` below with the deployed Worker URL (workers.dev now,
 | Platform | Route | Cost to user | Guide |
 |---|---|---|---|
 | Claude (web, desktop, mobile) | Custom connector → `/mcp` | Free plan: 1 custom connector | [claude.md](claude.md) |
-| ChatGPT | Developer-mode connector → `/mcp`; or custom GPT Action → `/openapi.json` | Plus/Pro/Business/Enterprise/Edu for connectors | [chatgpt.md](chatgpt.md) |
+| ChatGPT | Free: link mode (browsing) or directory app. Paid: custom MCP app where offered. GPT Actions retired. | Free works via link mode | [chatgpt.md](chatgpt.md) |
 | Gemini | Gemini CLI `httpUrl`; Gemini app custom connector (US, 18+, personal account); API via REST | Free | [gemini.md](gemini.md) |
 | Grok | grok.com/connectors custom connector; xAI API `mcp` tool | Check plan | [grok.md](grok.md) |
 | Anything else | REST / OpenAPI | Free | [rest-api.md](rest-api.md) |

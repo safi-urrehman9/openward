@@ -1,28 +1,25 @@
 # ChatGPT
 
-Sources: OpenAI Apps SDK submission page and API MCP guide (read 2026-12-17); Developer Mode steps from a third-party guide (marked ⚠).
+Sources checked 2026-12-19: OpenAI custom-GPT retirement FAQ (help.openai.com, read); third-party guides for plan access (marked ⚠, and they disagree on Plus). OpenAI's connector help page would not load.
 
-## A. Personal connector (MCP, Developer Mode) ⚠
-Plus, Pro, Business, Enterprise, Education on the web app. Business/Enterprise: a workspace owner enables it first.
-1. Settings → Connectors → Advanced → Developer Mode on (OpenAI has moved this toggle in 2026; also look under Settings → Security).
-2. Connectors → Create → name `Wardo`, URL `https://YOUR-HOST/mcp`, authentication **No authentication**.
-3. New chat → + menu → Developer Mode → tick Wardo.
-All tools are annotated read-only, so ChatGPT should not ask for write confirmation.
+## Free plan
+Free cannot add a custom MCP link ⚠. Two routes:
+1. **Link mode (works now, unverified in a real chat).** Paste this into ChatGPT with web browsing on:
+   > Open https://YOUR-HOST/llms.txt and follow it. Use that site's calculators for any score or dose, show the sources and warnings it returns, and never make up a number.
+   ChatGPT then calls `GET /api/v1/calculators/{id}/run?field=value` by opening URLs. It depends on ChatGPT's browsing allowing those fetches; test and report.
+2. **ChatGPT app directory** (one click for everyone, including Free ⚠): [submission-chatgpt.md](submission-chatgpt.md). Needs OpenAI individual verification, a terms page, support URL, tests and a video; approval not guaranteed.
 
-## B. Custom GPT with an Action (works with OpenAPI, no MCP)
-1. Create a GPT → Configure → Actions → Import from URL → `https://YOUR-HOST/openapi.json`.
-2. Authentication: None. Privacy policy URL: `https://YOUR-HOST/privacy` (needed to publish the GPT).
-3. Suggested instruction: "For any score or dose, call listCalculators, then runCalculator. Quote the sources and warnings returned. Never invent a number. If a dose is HELD, show every source's value and choose none."
-Limits respected by the spec: operation text ≤300 chars, parameter text ≤700, responses <100,000 chars, 7 operations. Calls come from OpenAI's published IP ranges; a 429 makes ChatGPT back off.
+## Paid plans ⚠
+Business, Enterprise, Edu: custom MCP apps supported. Plus and Pro: guides disagree (one says Plus has no custom servers, one says Plus/Pro via Developer Mode). If the option exists: Settings → Connectors (or Plugins) → create → URL `https://YOUR-HOST/mcp`, authentication none. Tools are all read-only.
 
-## C. OpenAI API (Responses)
+## Custom GPT Actions: retired
+OpenAI is retiring custom GPTs (11 Dec 2026 for affected Enterprise workspaces; Actions do not migrate to plugins). `/openapi.json` stays for other tools and for API function-calling, but is no longer a ChatGPT route.
+
+## OpenAI API (Responses)
 ```json
 { "type": "mcp", "server_label": "openward", "server_url": "https://YOUR-HOST/mcp",
   "allowed_tools": ["calc_curb65", "calc_cockcroft_gault"], "require_approval": "never" }
 ```
-Streamable HTTP is supported. Use `allowed_tools`: 63 tools cost context.
+Streamable HTTP supported. Use `allowed_tools`: 63 tools cost context. Billed per API token use, not free.
 
-## D. ChatGPT app directory
-See [submission-chatgpt.md](submission-chatgpt.md). It needs a verified OpenAI organisation, so it is Safi's call.
-
-Domain verification: set the Worker variable `OPENAI_APPS_CHALLENGE` to the token OpenAI shows; `/.well-known/openai-apps-challenge` then serves it (`npx wrangler secret put OPENAI_APPS_CHALLENGE`, or `vars` in wrangler.jsonc).
+Domain verification for the directory: set the Worker variable `OPENAI_APPS_CHALLENGE`; `/.well-known/openai-apps-challenge` serves it.

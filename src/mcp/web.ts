@@ -37,6 +37,9 @@ const llmsTxt = (origin: string) => `# Wardo
 - REST API base: ${origin}${API_PREFIX}
 - Docs: ${origin}/docs
 - Privacy: ${origin}/privacy
+
+## For assistants that can only open web pages (no connector)
+Compute by opening a URL: ${origin}${API_PREFIX}/calculators lists every calculator and its input fields; then open ${origin}${API_PREFIX}/calculators/{id}/run?{field}={value}&... with numbers as digits and booleans as true or false. Show the sources and warnings in the answer and never invent a number. Educational reference only.
 `;
 
 const html = (body: string) => new Response(body, {
