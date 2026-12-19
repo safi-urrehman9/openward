@@ -18,7 +18,7 @@ const app = mount(root, {
 // install.ts loads after the first paint so the start-up download stays inside its budget.
 const installMod = import("./install.js");
 let recheckInstall: () => void = () => {};
-const show = (moveFocus: boolean) => { void app.render(location.hash).then(() => { void installMod.then((m) => { m.addFooter(document, h); recheckInstall(); }); window.scrollTo(0, 0); const m = document.getElementById("main") as HTMLElement | null; if (moveFocus && m && !m.contains(document.activeElement)) m.focus?.(); }); };
+const show = (moveFocus: boolean) => { void app.render(location.hash).then(() => { void installMod.then((m) => { m.addFooter(document, h); recheckInstall(); }); window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior }); /* a new page starts at the top at once, not with a smooth scroll */ const m = document.getElementById("main") as HTMLElement | null; if (moveFocus && m && !m.contains(document.activeElement)) m.focus?.(); }); };
 window.addEventListener("hashchange", () => show(true));
 const h = ((tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);

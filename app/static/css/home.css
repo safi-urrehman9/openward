@@ -29,7 +29,7 @@ ul.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wr
 /* The demo chip: a white pill with no visible edge (the transparent border keeps hover's accent edge from shifting it). */
 .chip { display: inline-flex; align-items: center; min-height: var(--size-control); padding: var(--spacing-2) var(--spacing-4); border-radius: var(--radius-full); background: var(--card); border: 1px solid transparent; color: var(--fg); text-decoration: none; font-size: var(--text-label-size); font-weight: var(--font-weight-semibold); }
 .chip.all { color: var(--accent); }
-.continue-card { min-height: var(--spacing-16); justify-content: center; display: flex; flex-direction: column; gap: var(--spacing-0-5); padding: var(--spacing-3) var(--spacing-4); border: 0; border-left: 4px solid var(--accent); border-radius: var(--radius-box); background: var(--card); --elev: var(--shadow-low); color: var(--fg); text-decoration: none; }
+.continue-card { position: relative; min-height: var(--spacing-16); justify-content: center; display: flex; flex-direction: column; gap: var(--spacing-0-5); padding: var(--spacing-3) var(--spacing-4) var(--spacing-3) var(--spacing-6); border: 0; border-radius: var(--radius-box); background: var(--card); --elev: var(--shadow-low); color: var(--fg); text-decoration: none; }
 .continue-card .title { font-weight: var(--font-weight-semibold); }
 .continue-card .sub { font-size: var(--text-label-size); color: var(--muted); }
 .learn-progress, .week { margin-top: var(--spacing-4); }
@@ -50,3 +50,4 @@ ol.week-strip .tick { min-height: var(--spacing-6); font-weight: var(--font-weig
 ol.week-strip li.on { background: var(--stat); }
 ol.week-strip li.on .dow { color: var(--accent-fg); }
 ol.week-strip li[aria-current="date"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.continue-card::before { content: ""; position: absolute; left: var(--spacing-2); top: var(--spacing-3); bottom: var(--spacing-3); width: 4px; border-radius: var(--radius-full); background: var(--accent); }

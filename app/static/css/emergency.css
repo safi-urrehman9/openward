@@ -15,7 +15,9 @@ ul.em-tiles.em-list { grid-template-columns: minmax(0, 1fr); margin-top: var(--s
 .em-last ul.em-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 520px) { .em-last ul.em-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* Emergency tiles keep a defined edge and no shadow: the border is their one edge language. */
-.em-tile { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); min-height: 64px; height: 100%; padding: var(--spacing-2) var(--spacing-3); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius-box); background: var(--surface); color: var(--fg); text-decoration: none; font-weight: var(--font-weight-bold); font-size: var(--text-body-size); line-height: var(--line-height-snug); overflow-wrap: anywhere; }
+.em-tile { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-2); min-height: 64px; height: 100%; position: relative; padding: var(--spacing-2) var(--spacing-3) var(--spacing-2) var(--spacing-5); border: 1px solid var(--line); border-radius: var(--radius-box); background: var(--surface); color: var(--fg); text-decoration: none; font-weight: var(--font-weight-bold); font-size: var(--text-body-size); line-height: var(--line-height-snug); overflow-wrap: anywhere; }
+/* The tile's accent is a short rounded bar inside it, not a border bent round the corner. */
+.em-tile::before { content: ""; position: absolute; left: var(--spacing-2); top: var(--spacing-3); bottom: var(--spacing-3); width: 4px; border-radius: var(--radius-full); background: var(--accent); }
 .em-tile small { color: var(--muted); font-weight: var(--font-weight-medium); font-size: var(--text-label-size); text-align: right; }
 .em-block.compact .em-tile { min-height: var(--size-tab); font-size: var(--text-body-size); }
 .em-block.compact .em-group { margin: var(--spacing-3) 0 var(--spacing-2); }

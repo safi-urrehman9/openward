@@ -96,7 +96,7 @@ export function worldPage(ctx: Ctx): HTMLElement {
       h("figcaption", {}, `Example: ${spec.name}, ${HERO_EXAMPLE.input.weightKg} kg`),
       h("p", { class: "w-example-val" }, `${out.value} ${out.unit ?? ""}`.trim()),
       h("p", { class: "w-example-src" }, `${src.title}. ${src.publisher}${src.edition ? `, ${src.edition}` : ""}.`),
-      h("a", { href: `#/c/${spec.id}` }, "Open this calculator"));
+      h("a", { href: `#/c/${spec.id}`, class: "tap" }, "Open this calculator"));
   }
 
   const pill = (href: string, label: string, primary = false) => h("a", { href, class: primary ? "pill primary" : "pill" }, label);

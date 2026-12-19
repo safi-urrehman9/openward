@@ -6,15 +6,17 @@
 /* ---- Lists of tools: cards with a colour edge for their system ---- */
 ul.calcs, ol.calcs { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--spacing-2); }
 ul.calcs > li, ol.calcs > li { display: flex; }
-.calc-link { flex: 1; display: block; padding: var(--spacing-3) var(--spacing-4); border: 0; border-left: 4px solid var(--c-calcs); border-radius: var(--radius-box); background: var(--card); --elev: var(--shadow-low); text-decoration: none; color: var(--fg); }
+/* The area colour is a short rounded bar inside the card, not a border bent round the corner. */
+.calc-link { --stripe: var(--c-calcs); position: relative; flex: 1; display: block; padding: var(--spacing-3) var(--spacing-4) var(--spacing-3) var(--spacing-6); border: 0; border-radius: var(--radius-box); background: var(--card); --elev: var(--shadow-low); text-decoration: none; color: var(--fg); }
 /* A card link outside a pressable list still shows its shadow; components.css takes over where it lists the link. */
 :where(.calc-link) { box-shadow: var(--elev); }
+.calc-link::before { content: ""; position: absolute; left: var(--spacing-2); top: var(--spacing-3); bottom: var(--spacing-3); width: 4px; border-radius: var(--radius-full); background: var(--stripe); }
 .calc-link .name { display: block; font-weight: var(--font-weight-semibold); color: var(--fg); }
 .calc-link .sub { display: block; margin-top: var(--spacing-0-5); font-size: var(--text-label-size); color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.calc-link[data-cat="stroke"], .calc-link[data-cat="neurology"], .calc-link[data-cat="cases"] { border-left-color: var(--c-cases); }
-.calc-link[data-cat="cardiology"] { border-left-color: var(--c-ecg); }
-.calc-link[data-cat="infectious-disease"], .calc-link[data-cat="abx"], .calc-link[data-cat="toxicology"] { border-left-color: var(--c-abx); }
-.calc-link[data-cat="electrolytes"], .calc-link[data-cat="renal"], .calc-link[data-cat="acid-base"] { border-left-color: var(--c-fluids); }
+.calc-link[data-cat="stroke"], .calc-link[data-cat="neurology"], .calc-link[data-cat="cases"] { --stripe: var(--c-cases); }
+.calc-link[data-cat="cardiology"] { --stripe: var(--c-ecg); }
+.calc-link[data-cat="infectious-disease"], .calc-link[data-cat="abx"], .calc-link[data-cat="toxicology"] { --stripe: var(--c-abx); }
+.calc-link[data-cat="electrolytes"], .calc-link[data-cat="renal"], .calc-link[data-cat="acid-base"] { --stripe: var(--c-fluids); }
 .group-label { margin-top: var(--spacing-6); font-size: var(--text-body-size); color: var(--c-calcs); }
 .group-label[data-cat="stroke"], .group-label[data-cat="neurology"] { color: var(--c-cases); }
 .group-label[data-cat="cardiology"] { color: var(--c-ecg); }
@@ -50,9 +52,10 @@ button.fav { margin: 0; min-height: var(--size-target); padding: var(--spacing-1
 button.fav[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .calc-bar { position: fixed; z-index: calc(var(--z-bar) - 1); left: max(var(--spacing-3), env(safe-area-inset-left)); right: max(var(--spacing-3), env(safe-area-inset-right)); bottom: calc(var(--tabs-h) + var(--spacing-2) + env(safe-area-inset-bottom));
   max-width: 38.5rem; margin: 0 auto; display: flex; align-items: center; gap: var(--spacing-3); min-height: var(--size-tab); padding: var(--spacing-2) var(--spacing-2) var(--spacing-2) var(--spacing-4);
-  border-radius: var(--radius-box); background: var(--bar-bg); color: var(--bar-fg); box-shadow: var(--shadow-high); font-weight: var(--font-weight-semibold); }
+  border-radius: var(--radius-container); background: var(--btn); color: var(--btn-fg); box-shadow: var(--shadow-high); font-weight: var(--font-weight-semibold); }
 .calc-bar .bar-text { flex: 1; min-width: 0; font-variant-numeric: tabular-nums; }
-.calc-bar .bar-btn { min-height: 42px; background: var(--bar-btn); color: var(--bar-btn-fg); border-color: var(--bar-btn); }
+/* The result bar is the demo's dark card; its button is the light pill of the Home "Open" card. */
+.calc-bar .bar-btn { min-height: var(--size-target); padding: 0 var(--spacing-4); border: 0; border-radius: var(--radius-full); background: var(--color-light-fill); color: var(--color-on-light); font-size: var(--text-label-size); --hover: var(--color-overlay-hover); --press: var(--color-overlay-pressed); flex: none; }
 .calc-bar .bar-btn[hidden] { display: none; }
 .calc-bar.has-danger { border-left: 8px solid var(--danger-line); }
 main.calc-page { padding-bottom: calc(var(--tabs-h) + var(--spacing-4) * 6 + env(safe-area-inset-bottom)); }
@@ -128,7 +131,7 @@ html:has(.calc-page) { scroll-padding-bottom: calc(var(--tabs-h) + var(--spacing
 .calc-page.urgent .warn { font-size: var(--text-body-size); }
 
 /* ---- Patient strip: weight and age for this session only ---- */
-.patient { margin: var(--spacing-4) 0 0; padding: var(--spacing-3) var(--spacing-4); border: 0; border-left: 4px solid var(--accent); border-radius: var(--radius-box); background: var(--card); box-shadow: var(--shadow-low); }
+.patient { margin: var(--spacing-4) 0 0; padding: var(--spacing-3) var(--spacing-4); border: 0; border-radius: var(--radius-box); background: var(--card); box-shadow: var(--shadow-low); }
 .patient h2 { margin: 0 0 var(--spacing-2); font-size: var(--text-body-size); }
 .p-fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-2); align-items: end; }
 .p-field label { display: block; font-weight: var(--font-weight-bold); margin-bottom: var(--spacing-1); }
@@ -152,7 +155,7 @@ html:has(.calc-page) { scroll-padding-bottom: calc(var(--tabs-h) + var(--spacing
 .cat-chips::-webkit-scrollbar { display: none; }
 .cat-chip { min-height: var(--size-control); padding: var(--spacing-2) var(--spacing-4); font-size: var(--text-body-size); scroll-snap-align: start; }
 ul.calcs, ol.calcs { gap: var(--spacing-2); }
-.calc-link { display: flex; flex-direction: column; justify-content: center; gap: var(--spacing-0-5); min-height: 64px; padding: var(--spacing-3) var(--spacing-4); }
+.calc-link { display: flex; flex-direction: column; justify-content: center; gap: var(--spacing-0-5); min-height: 64px; padding: var(--spacing-3) var(--spacing-4) var(--spacing-3) var(--spacing-6); }
 .calc-link .name { font-size: var(--text-body-size); line-height: var(--line-height-snug); }
 .calc-link .sub { font-size: var(--text-label-size); margin: 0; }
 .calc-link .nr { align-self: flex-start; margin-top: var(--spacing-1); padding: var(--spacing-0-5) var(--spacing-2); border: 1px solid var(--caution-line); border-radius: var(--radius-inner); background: var(--caution-bg); color: var(--fg); font-size: var(--text-supporting-size); font-weight: var(--font-weight-bold); }

@@ -5,15 +5,15 @@ Saved copies of the repositories the owner named on 19 Dec 2026, so the project 
 | Folder | Source | What it is | What Wardo took |
 | --- | --- | --- | --- |
 | `hallmark/` | github.com/nutlope/hallmark, v2.0.0 | A design skill with hard rules ("the Floor"), softer defaults and finish checks | The container and gutter rule, the spacing scale, the two breakpoints, the page invariants (one container width, one column gap). Applied in `app/static/css/layout.css`. |
-| `astryx/` | github.com/meta/astryx (README only) | Meta's React and StyleX design system | The convention of tokens instead of raw lengths and `gap` for siblings. Its components need React, which the 130 KB start-up budget rules out. |
+| `astryx/` | github.com/meta/astryx (README here; source read at commit cloned 19 Dec 2026) | Meta's React and StyleX design system | Since 2.0: the token families and names (`packages/core/src/theme/tokens.stylex.ts`), rem spacing (INV9), the 1.2 type ramp, motion durations and eases, the focus ring, and the press rules (`docs/architecture/press-feedback.md`, `docs/design/user-states.md`, `reduced-motion.md`) in `app/static/css/tokens.css` and `components.css`. Its React components are not used (no React here). |
 | `hairline/` | github.com/lucasmarkes/hairline (README only) | 33 interactive isometric line figures, as React components or plain DOM | Nothing yet. It draws figures; it has no layout rules. Candidate for a hero figure on About. |
-| `21st/` | github.com/serafimcloud/21st (README only) | A registry of React, Tailwind and shadcn components | Nothing. The registry installs React components; the app is plain TypeScript. Its advice to keep colours in CSS variables and support light and dark already holds here. |
+| `21st/` | github.com/serafimcloud/21st (README here; `apps/web/components/ui` read 19 Dec 2026) | A registry of React, Tailwind and shadcn components | Since 2.0, the look of its primitives redone in plain CSS: the field halo ring on focus, segmented tabs with the chosen item raised, quiet one-edge cards, colour-only transitions. |
 
 Also named, not saved here: the `unslop` writing skill (a plugin on the owner's account). It was applied to the text in `docs/LAYOUT.md` and this file; the app's own strings have not had a full pass yet.
 
 ## What was not done
 
-- Hallmark's `sloplint.mjs` and `theme.mjs` were not run: they are third-party scripts aimed at marketing pages, and nothing here needs them to be executed to follow the rules. Run it only after reading it.
+- Hallmark's `sloplint.mjs` was read (it only reads files and, with `--before`, writes `.hallmark/`) and run on 19 Dec 2026: `node sloplint.mjs app/static/index.html --scope app --genre modern-minimal`. 161 FAIL before 2.0, 2 after (see docs/DESIGN.md 2.0). `theme.mjs` was not run.
 - The Astryx spacing and token documents sit behind its CLI (`astryx docs tokens`) and were not readable without installing it, so its exact scale is not recorded. Only the base unit of 4 px (`--spacing-4` is 16 px) was confirmed from its core README.
 - Hairline's "ten rules" are not in its README. They may be on its docs site; they are not recorded here.
 - Two Hallmark Floor rules clash with the approved demo: no italic word inside a roman heading (the demo's "What is *happening?*") and no labels in tracked capitals (the demo's "CONTINUE", "ANSWERED", "EXPLORE"). The demo look is unchanged until the owner decides.
