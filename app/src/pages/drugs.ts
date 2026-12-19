@@ -5,11 +5,12 @@
  */
 import { DISCLAIMER } from "../../../src/calc.js";
 import { DRUGS } from "../../../src/modules/clinical/drugs/data.js";
-import { DRUG_NOTE, HELD_NOTE, FAMILY_ORDER, drugFamily, factCounts, formatDose, getDrug, isHeld, readAt, searchDrugs, statusLabel, type DoseFact, type DrugPage } from "../../../src/modules/clinical/drugs/index.js";
+import { DRUG_NOTE, HELD_NOTE, FAMILY_ORDER, drugFamily, factCounts, formatDose, getDrug, isHeld, readAt, renderDrug, searchDrugs, statusLabel, type DoseFact, type DrugPage } from "../../../src/modules/clinical/drugs/index.js";
 import { searchGuide } from "../../../src/modules/clinical/guides/antibiotics.js";
 import type { Ctx } from "../dom.js";
 import { drugItemId } from "../study-items.js";
 import { abxSegmented } from "./drugs-nav.js";
+import { askAiBlock, drugPrompt } from "../ask-ai.js";
 
 type DrugRoute = { mode: "list"; q: string } | { mode: "page"; id: string } | { mode: "compare"; ids: string[] } | { mode: "quiz"; id?: string };
 
@@ -171,7 +172,9 @@ function drugPage(ctx: Ctx, d: DrugPage): HTMLElement {
       h("ul", { class: "chips" },
         h("li", {}, h("a", { href: `#/drugs/quiz?id=${d.id}`, class: "chip" }, "Quiz me on this drug")),
         h("li", {}, h("a", { href: `#/drugs/compare?ids=${d.id}`, class: "chip" }, "Compare with another drug")),
-        guideRows ? h("li", {}, h("a", { href: `#/abx?q=${encodeURIComponent(d.name.split(/[ -]/)[0])}`, class: "chip" }, "In the antibiotic guide")) : null)),
+        guideRows ? h("li", {}, h("a", { href: `#/abx?q=${encodeURIComponent(d.name.split(/[ -]/)[0])}`, class: "chip" }, "In the antibiotic guide")) : null),
+      askAiBlock(ctx, () => drugPrompt(d.name, renderDrug(d), d.disclaimer, `${ctx.env.baseUrl}#/drugs/${d.id}`),
+        "Ask your AI copies this page, held doses included, ready to paste into any AI app, so it explains the page instead of quoting doses from memory.")),
     h("p", { class: "disclaimer" }, DISCLAIMER));
   watchSections(ctx, main, strip);
   return main;

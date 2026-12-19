@@ -3,6 +3,7 @@ import { CALCULATORS, CITATIONS, DISCLAIMER, ValidationError, run, type Calculat
 import { optionPoints } from "../option-points.js";
 import type { Ctx, Env, H } from "../dom.js";
 import { patient, patientFields, URGENT_CALCS, cameFromApp, watchNavigation } from "../session.js";
+import { aiAppLinks } from "../ai-apps.js";
 import { aiPrompt, encodeShare, fieldHint, parseForm, resultAsText, showWorking, type RawForm } from "../model.js";
 
 /** Indian units by default; the user can switch, and a share link keeps whatever they chose. */
@@ -81,7 +82,7 @@ function resultEl(h: H, env: Env, spec: CalculatorSpec, r: Result, input: Record
     h("div", { class: "actions" },
       h("button", { type: "button", class: "primary", "data-action": "copy-result", onclick: () => void copy(resultAsText(spec, r, share), "Result with sources") }, "Copy result"),
       h("button", { type: "button", "data-action": "show-working", onclick: () => { const d = env.doc.querySelector<HTMLDetailsElement>("details.working"); if (d) { d.open = true; d.scrollIntoView?.({ block: "start" }); d.querySelector("summary")?.focus(); } } }, "Show working"),
-      h("button", { type: "button", "data-action": "ask-ai", onclick: () => void copy(aiPrompt(spec, r, input, share), "Prompt for your AI app") }, "Ask your AI"),
+      h("button", { type: "button", "data-action": "ask-ai", onclick: () => void copy(aiPrompt(spec, r, input, share), "Prompt for your AI app").then(() => { if (!status.querySelector("textarea")) status.append(" ", aiAppLinks(h)); }) }, "Ask your AI"),
       h("button", { type: "button", "data-action": "copy-link", onclick: () => void copy(share, "Share link") }, "Share link")),
     h("p", { class: "hint" }, "Ask your AI copies the result and its sources, ready to paste into ChatGPT, Gemini, Claude or any AI app, so it explains these numbers instead of working them out again."),
     status,

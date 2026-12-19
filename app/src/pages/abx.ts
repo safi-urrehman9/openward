@@ -1,8 +1,9 @@
 /** Antibiotic guide page, loaded when first opened. */
 import { CITATIONS, DISCLAIMER } from "../../../src/calc.js";
-import { ANTIBIOTIC_GUIDE, GUIDE_CITATION, GUIDE_VERSION, NOT_CHECKED_WARNING, CHECKED_NOTE, searchGuide, type GuideRow, type Option as GuideOption } from "../../../src/modules/clinical/guides/antibiotics.js";
+import { ANTIBIOTIC_GUIDE, GUIDE_CITATION, GUIDE_VERSION, NOT_CHECKED_WARNING, CHECKED_NOTE, renderRow, searchGuide, type GuideRow, type Option as GuideOption } from "../../../src/modules/clinical/guides/antibiotics.js";
 import type { Ctx } from "../dom.js";
 import { abxSegmented } from "./drugs-nav.js";
+import { askAiBlock, abxPrompt } from "../ask-ai.js";
 
 export function abxPage(ctx: Ctx, q: string): HTMLElement {
   const { h, env } = ctx;
@@ -20,7 +21,9 @@ export function abxPage(ctx: Ctx, q: string): HTMLElement {
       r.comments?.length ? h("ul", { class: "notes" }, ...r.comments.map((c) => h("li", {}, "Guideline comment (our summary): ", c))) : null,
       r.flags.length ? h("div", { class: "warn caution" }, h("strong", {}, "Check"), h("ul", {}, ...r.flags.map((f) => h("li", {}, f)))) : null,
       r.page ? h("p", { class: "sub" }, `Printed page ${r.page}`) : null,
-      r.verification !== "checked" ? h("p", { class: "warn info" }, NOT_CHECKED_WARNING) : null);
+      r.verification !== "checked" ? h("p", { class: "warn info" }, NOT_CHECKED_WARNING) : null,
+      askAiBlock(ctx, () => abxPrompt(r.condition, renderRow(r), `${env.baseUrl}#/abx?q=${encodeURIComponent(r.condition)}`),
+        "Copies this regimen as printed, ready to paste into any AI app for an explanation."));
   }
 
     const src = CITATIONS[GUIDE_CITATION];
